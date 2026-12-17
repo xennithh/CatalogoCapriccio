@@ -387,6 +387,40 @@ body {
   padding-top: 0.35mm;
 }
 .precio { display: block; }
+/* Tamaños propios de un plato (p. ej. Mate o Té: Pequeño / Grande) */
+.precios.medidas {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 3.4mm;
+}
+.precio.medida { white-space: nowrap; }
+.precio.medida small {
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-size: 6pt;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 1mm;
+}
+/* Distintivo corto junto al nombre (p. ej. «Caliente») */
+.etiqueta {
+  display: inline-block;
+  margin-left: 2.2mm;
+  padding: 0.5mm 1.5mm 0.35mm;
+  border: 0.35pt solid rgba(138, 46, 68, 0.45);
+  border-radius: 1mm;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 600;
+  font-size: 6.2pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vino);
+  vertical-align: 0.22em;
+  line-height: 1;
+  white-space: nowrap;
+}
 /* Precio: serifa fina del catálogo de tortas.
    «S/» pequeño y centrado en vertical; importe grande con dos decimales (19.50). */
 .monto {
@@ -650,10 +684,12 @@ body {
   flex: 1;
   text-align: center;
   font-size: 5.95pt;
+  line-height: 1.42;
   letter-spacing: 0.03em;
   color: var(--muted);
   opacity: 0.95;
 }
+.p-legal span { display: block; }
 .p-folio {
   font-family: "Cormorant", serif;
   font-style: italic;

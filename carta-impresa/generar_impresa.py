@@ -37,12 +37,14 @@ marca = datos["marca"]
 ANIO = str(date.today().year)
 
 # Ajustes propios de la edición impresa (no se tocan datos.json ni la web):
-#   · «Mate o Té» (M y G) pasa de Bebidas (11) a Tés (15).
-#   · «Adicional chantilly» pasa de Bebidas (11) a Cafés (13).
+#   · «Mate o Té» pasa de Bebidas (11) a Tés (15), con tamaños Pequeño/Grande.
+#   · «Adicional chantilly» pasa de Bebidas (11) a Cafés (13), a S/ 2.00.
+#   · «Chicha Morada» ya no se ofrece en la carta impresa.
 MOVER_IMPRESOS = {
     "Mate o Té": "tes",
     "Adicional chantilly": "cafes",
 }
+QUITAR_IMPRESOS = {"Chicha Morada"}
 TEXTO_IMPRESO = {
     "bebidas": {
         "kicker": "11 · Frías y batidos",
@@ -51,15 +53,36 @@ TEXTO_IMPRESO = {
     "cafes": {
         "nota": "Café pasado al momento, en tres tamaños.",
     },
+    "tes": {
+        "nota": "Los demás tés se sirven calientes o fríos.",
+    },
 }
 # Precios propios de la edición impresa (no se toca datos.json ni la web).
 PRECIOS_IMPRESOS = {
     "Adicional chantilly": [2.0],
 }
+# Correcciones puntuales de la edición impresa: descripción, tamaños, precio
+# (None = no disponible en esa columna) y distintivo junto al nombre.
+CAMPOS_IMPRESOS = {
+    "Milkshake Capriccio": {
+        "d": "Con helado de fresa o mango, tú eliges.",
+    },
+    "Especial (Frutos secos)": {
+        "p": [None, 12.0],
+        "tag": "Caliente",
+    },
+    "Mate o Té": {
+        "p": [],
+        "medidas": [("Pequeño", 4.0), ("Grande", 5.0)],
+    },
+}
 
 
 def _cats_impresos(categorias: list[dict]) -> dict[str, dict]:
     cats = {c["id"]: copy.deepcopy(c) for c in categorias}
+    for cat in cats.values():
+        cat["items"] = [it for it in cat["items"]
+                        if it.get("g") or it.get("n") not in QUITAR_IMPRESOS]
     for nombre, destino in MOVER_IMPRESOS.items():
         movido = None
         for cat in cats.values():
@@ -78,6 +101,18 @@ def _cats_impresos(categorias: list[dict]) -> dict[str, dict]:
             for it in cat["items"]:
                 if not it.get("g") and it["n"] == nombre:
                     it["p"] = list(precio)
+    for nombre, cambios in CAMPOS_IMPRESOS.items():
+        hallado = False
+        for cat in cats.values():
+            for it in cat["items"]:
+                if not it.get("g") and it["n"] == nombre:
+                    it.update(cambios)
+                    hallado = True
+                    break
+            if hallado:
+                break
+        if not hallado:
+            raise KeyError(f"No existe el plato a corregir: {nombre}")
     for cid, cambios in TEXTO_IMPRESO.items():
         cats[cid].update(cambios)
     return cats
@@ -229,20 +264,30 @@ def _fila_html(it: dict, n: int, con_precio: bool = True) -> str:
     extra = bool(it.get("extra"))
     precios = it.get("p") or []
     if con_precio:
-        n_item = max(n, len(precios))
-        estilo_item = (f' style="--n: {n_item}; --pw: {min(21 / n_item, 12):g}mm"'
-                       if n_item > n else "")
-        celdas = []
-        for i in range(n_item):
-            v = precios[i] if i < len(precios) else None
-            celdas.append(f'<span class="precio">{money(v, extra)}</span>')
-        precios_html = f'<div class="precios"{estilo_item}>{"".join(celdas)}</div>'
+        if it.get("medidas"):
+            # tamaños propios del plato (p. ej. Mate o Té: Pequeño / Grande)
+            celdas = "".join(
+                f'<span class="precio medida"><small>{escape(etiqueta)}</small>'
+                f"{money(v, extra)}</span>"
+                for etiqueta, v in it["medidas"]
+            )
+            precios_html = f'<div class="precios medidas">{celdas}</div>'
+        else:
+            n_item = max(n, len(precios))
+            estilo_item = (f' style="--n: {n_item}; --pw: {min(21 / n_item, 12):g}mm"'
+                           if n_item > n else "")
+            celdas = []
+            for i in range(n_item):
+                v = precios[i] if i < len(precios) else None
+                celdas.append(f'<span class="precio">{money(v, extra)}</span>')
+            precios_html = f'<div class="precios"{estilo_item}>{"".join(celdas)}</div>'
     else:
         precios_html = ""
     desc = f'<p class="desc">{escape(it["d"])}</p>' if it.get("d") else ""
+    tag = f'<span class="etiqueta">{escape(it["tag"])}</span>' if it.get("tag") else ""
     clases = "plato extra" if extra else "plato"
     return (
-        f'<div class="{clases}"><div class="tx"><h3>{escape(it["n"])}</h3>{desc}</div>'
+        f'<div class="{clases}"><div class="tx"><h3>{escape(it["n"])}{tag}</h3>{desc}</div>'
         f'{precios_html}</div>'
     )
 
@@ -340,7 +385,8 @@ def pie(folio: int) -> str:
         '<footer class="pie-hoja">'
         '<span class="p-marca"><img class="p-logo-mini" src="assets/logo-script.png" '
         'alt="Capriccio"><span>· Carta de comidas</span></span>'
-        f'<span class="p-legal">{escape(datos["legal"])}</span>'
+        f'<span class="p-legal"><span>{escape(datos["legal"])}</span>'
+        f'<span>{escape(datos["alergia"])}</span></span>'
         f'<span class="p-folio">{folio}</span>'
         "</footer>"
     )
@@ -533,8 +579,7 @@ def cinta_web() -> str:
         '<p class="cw-kicker">Carta viva</p>'
         '<p class="cw-texto">Carta web '
         '<span class="cw-url">cartacapriccio.web.app/carta-comidas</span></p>'
-        '<p class="cw-nota">Fotos, secciones y precios actualizados en tu celular · '
-        'Escanea el QR de la contraportada.</p>'
+        '<p class="cw-nota">Escanea el QR de la contraportada.</p>'
         "</aside>"
     )
 
@@ -591,8 +636,7 @@ def contraportada() -> str:
         '<p class="c-over">Carta viva</p>'
         '<img class="c-logo" src="assets/logo-script.png" alt="Capriccio">'
         f'<p class="c-sub">Carta de comidas <em>· {escape(marca["ciudad"])}</em></p>'
-        '<p class="c-bajada">Escanea el código y lleva la carta siempre contigo: '
-        'fotos, secciones y precios actualizados en tu celular.</p>'
+        '<p class="c-bajada">Escanea el código y lleva la carta siempre contigo.</p>'
         '<div class="c-qrs">'
         '<div class="c-qr-caja">'
         '<img src="assets/qr-carta.png" alt="Código QR de la carta de comidas">'
