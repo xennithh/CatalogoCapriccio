@@ -28,7 +28,6 @@ IMP = PCS / "carta-impresa" / "assets"
 TENUE_SRC = IMP / "fotos"
 FUENTES = IMP / "fuentes"
 RENDERS = BASE / "extraccion" / "carta30" / "hojas-render"
-QR_SRC = PCS / "grok_1797529928368.png"
 ASSETS = BASE / "assets"
 HOSTING = Path(r"C:\Users\ALMC-RL\Documents\catalogo\web\carta-comidas")
 
@@ -212,19 +211,6 @@ def preparar_deco() -> None:
         print("  flor:", dst_name, cut.size, f"{dst.stat().st_size / 1024:.0f} KB")
 
 
-def preparar_qr_carta() -> None:
-    """QR de la carta web (pcs\\grok_1797529928368.png) como asset del pie."""
-    dst = ASSETS / "qr-carta.png"
-    if not QR_SRC.exists():
-        if not dst.exists():
-            print("  falta QR:", QR_SRC)
-        return
-    if dst.exists() and dst.stat().st_mtime >= QR_SRC.stat().st_mtime:
-        return
-    shutil.copy2(QR_SRC, dst)
-    print("  qr:", dst.name, f"{dst.stat().st_size / 1024:.0f} KB")
-
-
 def _gradiente(lum: np.ndarray, paradas: list[tuple[float, tuple[float, float, float]]]) -> np.ndarray:
     out = np.zeros(lum.shape + (3,), dtype=np.float32)
     for (p0, c0), (p1, c1) in zip(paradas[:-1], paradas[1:]):
@@ -293,7 +279,6 @@ def limpiar_assets() -> None:
     esperados |= {f"fuentes/{dst}" for dst in FUENTES_WEB.values()}
     esperados |= {f"deco/{dst}" for dst in DECO_FUENTES}
     esperados |= {f"deco/{dst}" for dst in DECO_FLORES}
-    esperados.add("qr-carta.png")
     esperados |= {
         f"tenue/{tema}-{_stem_tenue(src)}.webp" for tema, src in tenues_usados()
     }
@@ -315,7 +300,6 @@ def preparar_assets() -> None:
     preparar_fotos()
     preparar_fuentes()
     preparar_deco()
-    preparar_qr_carta()
     preparar_tenues()
     limpiar_assets()
 
@@ -394,7 +378,8 @@ def construir_seccion(cat: dict, indice: int) -> str:
 
         cuerpo.append(
             f'<article class="{clases}">'
-            f'<div class="plato-txt"><h3>{escape(it["n"])}{tag}</h3>{desc}</div>'
+            f'<div class="plato-txt"><div class="fila-nom"><h3>{escape(it["n"])}{tag}</h3>'
+            f'<span class="guia" aria-hidden="true"></span></div>{desc}</div>'
             f"{precios_html}</article>"
         )
 

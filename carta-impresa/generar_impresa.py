@@ -18,7 +18,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-import qrcode
+from PIL import Image, ImageChops
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -29,7 +29,7 @@ BUILD = BASE / "build"
 HTML_OUT = BASE / "carta-impresa.html"
 PDF_OUT = BASE / "Carta Capriccio - Impresa A4.pdf"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-URL_CARTA = "https://cartacapriccio.web.app/carta-comidas/"
+QR_COMIDAS = Path(r"C:\Users\ALMC-RL\Documents\pcs\grok_1797529928368.png")
 
 # ------------------------------------------------------------------ datos
 datos = json.loads(DATOS.read_text(encoding="utf-8"))
@@ -330,8 +330,9 @@ def bloque(cat_id: str, pw: float | None = None, extra_clase: str = "") -> str:
         if parte["grupo"] is not None:
             precio = (f'<span class="g-precio">{money(parte["precio"])}</span>'
                       if parte["precio"] is not None else "")
+            clase_g = "gbloque g-especial" if parte["precio"] is not None else "gbloque"
             filas.append(
-                f'<div class="gbloque"><p class="grupo">{escape(parte["grupo"])}{precio}</p>'
+                f'<div class="{clase_g}"><p class="grupo">{escape(parte["grupo"])}{precio}</p>'
             )
             abierto = True
         else:
@@ -669,13 +670,39 @@ def contraportada() -> str:
 
 
 def preparar_qr() -> None:
-    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,
-                       box_size=40, border=2)
-    qr.add_data(URL_CARTA)
-    qr.make(fit=True)
-    img = qr.make_image(fill_color="#4a2a24", back_color="#fffaf2").convert("RGB")
-    img.save(ASSETS / "qr-carta.png")
-    print("QR:", img.size, URL_CARTA)
+    """QR de comidas enviado por el cliente, con margen de silencio para impresión.
+
+    La imagen original viene recortada al borde del símbolo: se le añaden cuatro
+    módulos de margen del mismo color de fondo para que escanee bien en papel.
+    """
+    if not QR_COMIDAS.exists():
+        raise FileNotFoundError(f"Falta el QR de comidas: {QR_COMIDAS}")
+    im = Image.open(QR_COMIDAS).convert("RGB")
+    colores = im.getcolors(im.width * im.height) or [(0, (255, 255, 255))]
+    fondo = max(colores)[1]
+    dif = ImageChops.difference(im, Image.new("RGB", im.size, fondo)).convert("L")
+    mascara = dif.point(lambda v: 255 if v > 60 else 0)
+    caja = mascara.getbbox() or (0, 0, im.width, im.height)
+    # Tamaño de módulo: el tramo más corto de un módulo en las filas altas del
+    # símbolo (se descartan el marco decorativo del borde y el logo central).
+    tramos: list[int] = []
+    tope = min(caja[3], caja[1] + 200)
+    for y in range(caja[1], tope, 5):
+        fila = mascara.crop((0, y, im.width, y + 1)).tobytes()
+        largo = 0
+        for v in fila + b"\x00":
+            if v:
+                largo += 1
+            elif largo:
+                if 5 <= largo <= im.width // 2:
+                    tramos.append(largo)
+                largo = 0
+    modulo = float(min(tramos)) if tramos else im.width / 45
+    margen = int(round(4 * modulo))
+    lienzo = Image.new("RGB", (im.width + 2 * margen, im.height + 2 * margen), fondo)
+    lienzo.paste(im, (margen, margen))
+    lienzo.save(ASSETS / "qr-carta.png", optimize=True)
+    print("QR:", lienzo.size, f"módulo {modulo:.2f}px · margen {margen}px")
 
 
 # ------------------------------------------------------------------ main

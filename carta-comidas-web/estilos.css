@@ -917,7 +917,8 @@ html[data-tema="noche"] .sec-fondo::after {
   grid-template-columns: repeat(var(--cols, 1), var(--pw));
   gap: 2px;
   flex-shrink: 0;
-  padding-bottom: 2px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
   text-align: center;
 }
 .cols-cab span {
@@ -927,11 +928,10 @@ html[data-tema="noche"] .sec-fondo::after {
   font-family: var(--sc);
   font-weight: 600;
   font-size: 10.5px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   line-height: 1.2;
   text-transform: uppercase;
-  color: var(--ink);
-  opacity: 0.86;
+  color: var(--accent);
 }
 .cols-cab small {
   font-family: var(--sans);
@@ -1062,11 +1062,25 @@ html[data-tema="noche"] .figura img { filter: brightness(0.93) saturate(0.95); }
 }
 
 /* Precios */
+.fila-nom {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+.fila-nom h3 { min-width: 0; }
+.guia {
+  flex: 1 1 14px;
+  min-width: 14px;
+  align-self: baseline;
+  border-bottom: 1px dotted color-mix(in srgb, var(--ink) 30%, transparent);
+  opacity: 0.6;
+}
 .precios {
   display: grid;
   grid-template-columns: repeat(var(--cols, 1), var(--pw));
   gap: 2px;
-  padding-top: 3px;
+  padding-top: 2px;
   text-align: center;
 }
 .precio {
@@ -1074,7 +1088,7 @@ html[data-tema="noche"] .figura img { filter: brightness(0.93) saturate(0.95); }
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 .precio.vacio { visibility: hidden; }
@@ -1083,35 +1097,40 @@ html[data-tema="noche"] .figura img { filter: brightness(0.93) saturate(0.95); }
   font-family: var(--sc);
   font-weight: 600;
   font-size: 9.5px;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.14em;
   line-height: 1.2;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
+  opacity: 0.85;
 }
 .monto {
   font-family: var(--serif);
-  font-weight: 500;
-  font-size: 21px;
+  font-weight: 600;
+  font-size: 21.5px;
   line-height: 1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
   color: var(--ink);
   white-space: nowrap;
   font-variant-numeric: lining-nums tabular-nums;
 }
 .monto .cur {
   display: inline-block;
-  margin-right: 2px;
+  margin-right: 1.5px;
   font-family: var(--sc);
   font-weight: 600;
-  font-size: 0.48em;
+  font-size: 0.52em;
   line-height: 1;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.05em;
   color: var(--accent);
-  opacity: 0.92;
-  vertical-align: 0.36em;
+  vertical-align: 0.3em;
 }
-.monto .ent { letter-spacing: 0.01em; }
-.monto .dec { font-size: 0.72em; font-weight: 500; letter-spacing: 0.01em; }
+.monto .ent { letter-spacing: 0.005em; }
+.monto .dec {
+  font-size: 0.64em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--ink) 58%, var(--bg));
+}
 .monto.vacio { color: var(--muted); opacity: 0.4; }
 
 .precios.medidas {
@@ -1128,8 +1147,9 @@ html[data-tema="noche"] .figura img { filter: brightness(0.93) saturate(0.95); }
   justify-content: flex-end;
   text-align: center;
 }
-.plato.extra .monto { font-size: 18.5px; color: var(--accent); }
+.plato.extra .monto { font-size: 19px; color: var(--accent); }
 .plato.extra .monto .cur { color: var(--accent); }
+.plato.extra .monto .dec { color: var(--accent); opacity: 0.75; }
 .plato.extra .plato-txt h3 { font-size: 16.5px; font-style: italic; }
 
 /* Buscador: estados */
@@ -1171,7 +1191,7 @@ html[data-tema="noche"] .figura img { filter: brightness(0.93) saturate(0.95); }
 /* ---------------- Pie ---------------- */
 .pie {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr) auto;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
   gap: clamp(20px, 3vw, 44px);
   align-items: start;
   margin-top: clamp(28px, 4vw, 50px);
@@ -1207,49 +1227,6 @@ html[data-tema="noche"] .figura img { filter: brightness(0.93) saturate(0.95); }
   text-transform: uppercase;
 }
 .pie-legal { margin: 0; max-width: 58ch; text-shadow: 0 0 12px var(--bg), 0 0 4px var(--bg); }
-.pie-qr {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  justify-self: end;
-}
-.pie-qr-caja {
-  flex-shrink: 0;
-  padding: 8px;
-  border-radius: 12px;
-  background: #fdf3f6;
-  box-shadow: var(--shadow-soft), 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
-}
-.pie-qr-caja img {
-  display: block;
-  width: 112px;
-  height: 112px;
-  border-radius: 4px;
-}
-.pie-qr-txt {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  max-width: 190px;
-}
-.pie-qr-txt strong {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 17px;
-  line-height: 1.2;
-  color: var(--ink);
-}
-.pie-qr-txt span { font-size: 12px; line-height: 1.45; }
-.pie-qr-txt .pie-qr-url {
-  margin-top: 2px;
-  font-family: var(--sans);
-  font-size: 10px;
-  line-height: 1.35;
-  letter-spacing: 0.01em;
-  color: var(--accent);
-  white-space: nowrap;
-}
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 1180px) {
@@ -1322,12 +1299,6 @@ html[data-tema="noche"] .figura img { filter: brightness(0.93) saturate(0.95); }
 
 @media (max-width: 1000px) {
   .marca-sub { display: none; }
-}
-
-@media (max-width: 1040px) {
-  .pie { grid-template-columns: minmax(0, 1fr) auto; }
-  .pie-qr { grid-column: 2; grid-row: 1; }
-  .pie-legal { grid-column: 1 / -1; grid-row: 2; max-width: none; }
 }
 
 /* Topbar móvil */
@@ -1436,6 +1407,7 @@ html[data-tema="noche"] .figura img { filter: brightness(0.93) saturate(0.95); }
   }
   .plato-txt h3 { font-size: 19.5px; gap: 7px; }
   .plato-txt .desc { margin-top: 3px; font-size: 13px; }
+  .guia { display: none; }
   .precios,
   .precios.medidas,
   .precios.unico {
@@ -1469,7 +1441,6 @@ html[data-tema="noche"] .figura img { filter: brightness(0.93) saturate(0.95); }
     gap: 18px;
     padding-bottom: 34px;
   }
-  .pie-qr { grid-column: auto; grid-row: auto; justify-self: start; }
   .pie-legal { grid-column: auto; grid-row: auto; }
 }
 
@@ -1536,5 +1507,4 @@ html[data-tema="noche"] .figura img { filter: brightness(0.93) saturate(0.95); }
   .plato { break-inside: avoid; }
   .pie { color: #333; border-top-color: #ccc; padding-bottom: 0; grid-template-columns: 1fr; }
   .pie .script { color: #6c2134 !important; }
-  .pie-qr { display: none; }
 }

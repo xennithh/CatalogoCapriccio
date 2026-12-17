@@ -839,6 +839,53 @@ body {
 .p6 .col:first-child .dock-precio .monto { font-size: 16.5pt; }
 .p6 .col:first-child .dock-desc { font-size: 9.2pt; margin-top: 0.6mm; }
 
+/* P6 · Jugos verdes: tarjeta propia con el precio único en un sello */
+.g-especial {
+  position: relative;
+  margin-top: 4.6mm;
+  padding: 3.1mm 3.4mm 1.6mm;
+  background: linear-gradient(155deg, rgba(255, 250, 245, 0.74), rgba(255, 242, 237, 0.4));
+  border: 0.4pt solid rgba(138, 46, 68, 0.3);
+  border-radius: 2.6mm;
+}
+.g-especial::before {
+  content: "";
+  position: absolute;
+  inset: 1.1mm;
+  border: 0.3pt solid rgba(176, 138, 87, 0.5);
+  border-radius: 1.9mm;
+  pointer-events: none;
+}
+.g-especial .grupo {
+  margin: 0 0 0.4mm;
+  padding: 0 0 1.7mm;
+  font-size: 12.6pt;
+  background: none;
+  border-left: 0;
+  border-bottom: 0.3pt solid rgba(176, 138, 87, 0.45);
+  border-radius: 0;
+}
+.g-especial .grupo::after { border-top-color: rgba(122, 62, 84, 0.32); }
+.g-especial .g-precio {
+  padding: 0.95mm 2.7mm 0.75mm;
+  background: var(--vino);
+  border-radius: 999px;
+}
+.g-especial .g-precio .monto { font-size: 12.6pt; color: #fff6ef; }
+.g-especial .g-precio .monto .cur { color: #fff6ef; opacity: 0.82; }
+.g-especial .g-precio .monto .dec { color: #fff6ef; opacity: 0.82; }
+.p6 .g-especial .plato { padding: 2mm 0 1.9mm; }
+.p6 .g-especial .plato:last-child { padding-bottom: 0.6mm; border-bottom: 0; }
+.g-especial .tx h3 { font-size: 12.9pt; }
+.g-especial .tx h3::before {
+  content: "✦";
+  margin-right: 1.9mm;
+  font-size: 8pt;
+  color: var(--oro);
+  vertical-align: 0.14em;
+}
+.g-especial .desc { padding-left: 4.7mm; font-size: 8.8pt; line-height: 1.2; }
+
 /* P3 · Fríos y pizzetas arriba; piqueos como banda completa abajo */
 .p3 .rejilla { flex: none; }
 .p3 .banda-caja {
