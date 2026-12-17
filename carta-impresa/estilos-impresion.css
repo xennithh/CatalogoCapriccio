@@ -729,11 +729,16 @@ body {
 /* P8 · Intifraps y Tés: fotos tenues, solo de fondo */
 .p8b .ff-a { top: 152mm; width: 106mm; }
 .p8b .ff-b { top: 160mm; width: 106mm; }
-/* P8 · tres columnas: Intifraps | Frappuccino | Tés */
-.p8b .rejilla-3 { grid-template-columns: 1.1fr 1.1fr 1fr; align-items: start; }
-.p8b .col { padding-right: 3.4mm; }
-.p8b .col + .col { padding-left: 3.4mm; }
-.p8b .bloque { --pw: 10.5mm !important; }
+/* P8 · dos columnas arriba (14 parte 1 + 15) y la 2.ª parte de 14 centrada abajo */
+.p8b .cuerpo-hoja { top: 21mm; }
+.p8b .rejilla-b { grid-template-columns: 1fr 1fr; align-items: start; }
+.p8b .span-2 {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 128mm;
+  margin: 7mm auto 0;
+}
+.p8b .bloque { --pw: 12mm !important; }
 .p8b .monto { font-size: 14.5pt; }
 .p8b .cab h2 { font-size: 26pt; }
 .p8b .cols { font-size: 6.6pt; letter-spacing: 0.12em; }

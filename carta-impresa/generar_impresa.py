@@ -443,10 +443,10 @@ def pagina_intifraps() -> str:
     grupos = [i for i, it in enumerate(items) if it.get("g")]
     corte = grupos[1] if len(grupos) > 1 else (len(items) + 1) // 2
     contenido = (
-        '<div class="rejilla rejilla-3">'
+        '<div class="rejilla rejilla-b">'
         f'<div class="col">{bloque_rango("frappes", 0, corte)}</div>'
-        f'<div class="col">{bloque_rango("frappes", corte, len(items), cabecera=False)}</div>'
         f'<div class="col">{bloque("tes")}</div>'
+        f'<div class="span-2">{bloque_rango("frappes", corte, len(items), cabecera=False)}</div>'
         "</div>"
     )
     return hoja(contenido, 8, "izq", "p8b", deco("izq"),
