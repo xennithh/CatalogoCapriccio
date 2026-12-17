@@ -52,6 +52,10 @@ TEXTO_IMPRESO = {
         "nota": "Café pasado al momento, en tres tamaños.",
     },
 }
+# Precios propios de la edición impresa (no se toca datos.json ni la web).
+PRECIOS_IMPRESOS = {
+    "Adicional chantilly": [2.0],
+}
 
 
 def _cats_impresos(categorias: list[dict]) -> dict[str, dict]:
@@ -69,6 +73,11 @@ def _cats_impresos(categorias: list[dict]) -> dict[str, dict]:
         if movido is None:
             raise KeyError(f"No existe el plato a mover: {nombre}")
         cats[destino]["items"].append(movido)
+    for nombre, precio in PRECIOS_IMPRESOS.items():
+        for cat in cats.values():
+            for it in cat["items"]:
+                if not it.get("g") and it["n"] == nombre:
+                    it["p"] = list(precio)
     for cid, cambios in TEXTO_IMPRESO.items():
         cats[cid].update(cambios)
     return cats
