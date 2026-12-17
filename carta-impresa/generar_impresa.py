@@ -37,16 +37,24 @@ CATS = {c["id"]: c for c in datos["categorias"]}
 ANIO = str(date.today().year)
 
 # Destacados de la carta impresa: tarjetas dentro de su grupo.
-# (categoría, grupo) -> (título de la tarjeta, productos que van dentro)
+# (categoría, grupo) -> cómo se presenta la tarjeta y qué productos incluye
 DOCKS = {
-    ("bebidas", "Frías"): ("Destacado", ["Milkshake Capriccio"]),
-    ("bebidas", "Calientes"): ("Adicionales", ["Adicional chantilly"]),
-    ("helados", "Helados Capriccio · según disponibilidad de sabores"):
-        ("Tamaños", ["1 bola", "2 bolas"]),
-    ("ensaladas", "Acompaña tu mini ensalada con un filete de"):
-        ("Elige tu proteína", ["Lomo", "Pollo", "Hamburguesa"]),
-    ("jugos", "Jugos"): ("Adicionales", ["Adicional leche", "Adicional frozen"]),
-    ("pizzetas", "Ingredientes adicionales"): ("Ingredientes", ["Ingredientes adicionales"]),
+    ("bebidas", "Frías"): {"kicker": "Destacado", "items": ["Milkshake Capriccio"]},
+    ("bebidas", "Calientes"): {"kicker": "Adicionales", "items": ["Adicional chantilly"]},
+    ("helados", "Helados Capriccio · según disponibilidad de sabores"): {
+        "kicker": "Helados Capriccio",
+        "nota": "Según disponibilidad de sabores",
+        "items": ["1 bola", "2 bolas"],
+    },
+    ("ensaladas", "Acompaña tu mini ensalada con un filete de"): {
+        "kicker": "Elige tu proteína",
+        "items": ["Lomo", "Pollo", "Hamburguesa"],
+    },
+    ("jugos", "Jugos"): {"kicker": "Adicionales", "items": ["Adicional leche", "Adicional frozen"]},
+    ("pizzetas", "Ingredientes adicionales"): {
+        "kicker": "Adicionales",
+        "items": ["Ingredientes adicionales"],
+    },
 }
 # Grupos que muestran un único precio en la cabecera (sin repetirlo por ítem)
 GRUPO_PRECIO = {("jugos", "Jugos verdes")}
@@ -64,149 +72,213 @@ def money(v, extra: bool = False) -> str:
             f'<span class="ent">{ent}</span>{dec_txt}</span>')
 
 
-def bloque(cat_id: str) -> str:
-    cat = CATS[cat_id]
+def _num_kicker(cat: dict) -> tuple[str, str]:
+    num, _, resto = (cat.get("kicker") or "").partition("·")
+    return num.strip(), resto.strip()
+
+
+def _columnas(cat: dict, pw: float | None = None) -> tuple[str, str, int]:
+    """Estilo en línea (ancho de columna de precio), clase y nº de columnas."""
+    n = len(cat.get("cols") or [])
+    if not n:
+        return "--pw: 21mm; --n: 1;", "p-simple", 1
+    if n == 2:
+        ancho = pw or 16.5
+        return f"--pw: {ancho:g}mm; --n: 2;", "p-cols-2", 2
+    ancho = pw or 17.5
+    return f"--pw: {ancho:g}mm; --n: 3;", "p-cols-3", 3
+
+
+def _columnas_html(cat: dict) -> str:
     cols = cat.get("cols") or []
-    sub = cat.get("sub") or []
-    n = len(cols) if cols else 1
     if not cols:
-        estilo, clase = "--pw: 21mm; --n: 1;", "p-simple"
-    elif n == 2:
-        estilo, clase = "--pw: 16.5mm; --n: 2;", "p-cols-2"
-    else:
-        estilo, clase = "--pw: 15mm; --n: 3;", "p-cols-3"
+        return ""
+    sub = cat.get("sub") or []
+    celdas = []
+    for i, c in enumerate(cols):
+        s = f"<small>{escape(sub[i])}</small>" if i < len(sub) else ""
+        celdas.append(f"<span>{escape(c)}{s}</span>")
+    return f'<div class="cols" aria-hidden="true">{"".join(celdas)}</div>'
 
-    # kicker: "01 · Del pan ciabatta"
-    kicker = cat.get("kicker", "")
-    num, _, resto = kicker.partition("·")
-    num, resto = num.strip(), resto.strip()
 
-    cols_html = ""
-    if cols:
-        celdas = []
-        for i, c in enumerate(cols):
-            s = f"<small>{escape(sub[i])}</small>" if i < len(sub) else ""
-            celdas.append(f"<span>{escape(c)}{s}</span>")
-        cols_html = f'<div class="cols" aria-hidden="true">{"".join(celdas)}</div>'
+def _cabecera(cat: dict, num: str, resto: str, cols_html: str = "") -> str:
+    nota = cat.get("nota") or ""
+    pie = ""
+    if nota or cols_html:
+        pie = f'<div class="cab-pie"><p class="nota">{escape(nota)}</p>{cols_html}</div>'
+    return (
+        '<header class="cab">'
+        f'<p class="kicker"><span class="k-num">{escape(num)}</span>'
+        f'<span class="k-line"></span>{escape(resto)}</p>'
+        f'<h2>{escape(cat["nombre"])}</h2>{pie}'
+        '<div class="filete"></div>'
+        '</header>'
+    )
 
-    # grupos de la sección (para precios compartidos y tarjetas destacadas)
-    grupo_de, grupos = {}, {}
-    g_actual = None
-    for it in cat["items"]:
-        if it.get("g"):
-            g_actual = it["g"]
-            grupos[g_actual] = []
-        else:
-            grupo_de[it["n"]] = g_actual
-            grupos.setdefault(g_actual, []).append(it)
 
+def _partes(cat_id: str) -> list[dict]:
+    """Divide una sección en subbloques en su orden original.
+
+    Cada subbloque: grupo (o None), filas de platos, tarjeta destacada (o None)
+    y precio compartido del grupo (o None).
+    """
+    cat = CATS[cat_id]
+    docks = {g: cfg for (cid, g), cfg in DOCKS.items() if cid == cat_id}
+    en_dock = {nom for cfg in docks.values() for nom in cfg["items"]}
+
+    # precio compartido por grupo (si todos sus platos tienen un único precio igual)
     precio_grupo = {}
     for cid, g in GRUPO_PRECIO:
         if cid != cat_id:
             continue
-        vals = {round(float(it["p"][0]), 2)
-                for it in grupos.get(g, []) if len(it.get("p") or []) == 1}
-        if len(vals) == 1:
-            precio_grupo[g] = vals.pop()
+        actual, vals = None, []
+        for it in cat["items"]:
+            if it.get("g"):
+                actual = it["g"]
+            elif actual == g and not it.get("extra"):
+                precios = [v for v in (it.get("p") or []) if v is not None]
+                vals.append(round(float(precios[0]), 2) if len(precios) == 1 else None)
+        if vals and vals[0] is not None and all(v == vals[0] for v in vals):
+            precio_grupo[g] = vals[0]
 
-    docks = {g: cfg for (cid, g), cfg in DOCKS.items() if cid == cat_id}
-    en_dock = {nom for _, noms in docks.values() for nom in noms}
-    por_nombre = {it["n"]: it for it in cat["items"] if not it.get("g")}
+    partes = []
+    grupo, filas = None, []
 
-    def dock_html(g: str) -> str:
-        titulo, nombres = docks[g]
-        lineas = []
-        for nom in nombres:
-            it = por_nombre.get(nom)
-            if not it:
-                continue
-            extra = bool(it.get("extra"))
-            precios = [v for v in (it.get("p") or []) if v is not None]
-            p = '<span class="dock-sep">·</span>'.join(money(v, extra) for v in precios)
-            desc = f'<p class="dock-desc">{escape(it["d"])}</p>' if it.get("d") else ""
-            lineas.append(
-                '<div class="dock-item">'
-                f'<div class="dock-linea"><span class="dock-nombre">{escape(nom)}</span>'
-                f'<span class="dock-puntos"></span><span class="dock-precio">{p}</span></div>'
-                f"{desc}</div>"
-            )
-        if not lineas:
-            return ""
-        return (f'<aside class="dock"><p class="dock-kicker">{escape(titulo)}</p>'
-                f'{"".join(lineas)}</aside>')
+    def cerrar():
+        nonlocal grupo, filas
+        if grupo is None and not filas:
+            return
+        cfg = docks.get(grupo) if grupo is not None else None
+        # si todo el grupo vive en su tarjeta, no se repite la banda con el nombre
+        titulo = None if (cfg and not filas) else grupo
+        partes.append({
+            "grupo": titulo,
+            "items": filas,
+            "dock": cfg,
+            "precio": precio_grupo.get(grupo),
+        })
+        grupo, filas = None, []
 
-    filas = []
-    g_actual = None
     for it in cat["items"]:
         if it.get("g"):
-            if g_actual in docks:
-                filas.append(dock_html(g_actual))
-            g_actual = it["g"]
-            precio = (f'<span class="g-precio">{money(precio_grupo[g_actual])}</span>'
-                      if g_actual in precio_grupo else "")
-            filas.append(f'<p class="grupo">{escape(it["g"])}{precio}</p>')
+            cerrar()
+            grupo = it["g"]
+        elif it["n"] in en_dock:
             continue
-        if it["n"] in en_dock:
-            continue
-        extra = bool(it.get("extra"))
-        precios = it.get("p") or []
-        if g_actual in precio_grupo:
-            precios_html = ""
         else:
-            n_item = max(n, len(precios))
-            estilo_item = (f' style="--n: {n_item}; --pw: {min(21 / n_item, 12):g}mm"'
-                           if n_item > n else "")
-            celdas = []
-            for i in range(n_item):
-                v = precios[i] if i < len(precios) else None
-                celdas.append(f'<span class="precio">{money(v, extra)}</span>')
-            precios_html = f'<div class="precios"{estilo_item}>{"".join(celdas)}</div>'
-        desc = f'<p class="desc">{escape(it["d"])}</p>' if it.get("d") else ""
-        clases = "plato extra" if extra else "plato"
-        filas.append(
-            f'<div class="{clases}">'
-            f'<div class="tx"><h3>{escape(it["n"])}</h3>{desc}</div>'
-            f"{precios_html}"
-            f"</div>"
-        )
-    if g_actual in docks:
-        filas.append(dock_html(g_actual))
+            filas.append(it)
+    cerrar()
+    return partes
 
+
+def _fila_html(it: dict, n: int, con_precio: bool = True) -> str:
+    extra = bool(it.get("extra"))
+    precios = it.get("p") or []
+    if con_precio:
+        n_item = max(n, len(precios))
+        estilo_item = (f' style="--n: {n_item}; --pw: {min(21 / n_item, 12):g}mm"'
+                       if n_item > n else "")
+        celdas = []
+        for i in range(n_item):
+            v = precios[i] if i < len(precios) else None
+            celdas.append(f'<span class="precio">{money(v, extra)}</span>')
+        precios_html = f'<div class="precios"{estilo_item}>{"".join(celdas)}</div>'
+    else:
+        precios_html = ""
+    desc = f'<p class="desc">{escape(it["d"])}</p>' if it.get("d") else ""
+    clases = "plato extra" if extra else "plato"
     return (
-        f'<section class="bloque {clase}" style="{estilo}">'
-        f'<header class="cab">'
-        f'<p class="kicker"><span class="k-num">{escape(num)}</span>'
-        f'<span class="k-line"></span>{escape(resto)}</p>'
-        f'<h2>{escape(cat["nombre"])}</h2>'
-        f'<div class="cab-pie"><p class="nota">{escape(cat.get("nota", ""))}</p>{cols_html}</div>'
-        f'<div class="filete"></div>'
-        f"</header>"
-        f'<div class="lista">{"".join(filas)}</div>'
-        f"</section>"
+        f'<div class="{clases}"><div class="tx"><h3>{escape(it["n"])}</h3>{desc}</div>'
+        f'{precios_html}</div>'
     )
 
 
-def bloque_rango(cat_id: str, desde: int, hasta: int, cabecera: bool = True) -> str:
-    """Renderiza solo un tramo de los ítems de una sección (para repartirla
-    entre dos columnas sin repetir la cabecera)."""
+def _dock_html(cfg: dict, por_nombre: dict) -> str:
+    lineas = []
+    for nom in cfg["items"]:
+        it = por_nombre.get(nom)
+        if not it:
+            continue
+        extra = bool(it.get("extra"))
+        precios = [v for v in (it.get("p") or []) if v is not None]
+        p = '<span class="dock-sep">·</span>'.join(money(v, extra) for v in precios)
+        desc = f'<p class="dock-desc">{escape(it["d"])}</p>' if it.get("d") else ""
+        lineas.append(
+            '<div class="dock-item">'
+            '<div class="dock-linea">'
+            f'<span class="dock-nombre">{escape(nom)}</span>'
+            f'<span class="dock-puntos"></span><span class="dock-precio">{p}</span></div>'
+            f'{desc}</div>'
+        )
+    if not lineas:
+        return ""
+    nota = f'<p class="dock-nota">{escape(cfg["nota"])}</p>' if cfg.get("nota") else ""
+    return (
+        f'<aside class="dock"><p class="dock-kicker">{escape(cfg["kicker"])}</p>{nota}'
+        f'{"".join(lineas)}</aside>'
+    )
+
+
+def bloque(cat_id: str, pw: float | None = None, extra_clase: str = "") -> str:
     cat = CATS[cat_id]
-    original = cat["items"]
-    grupo = None
-    for it in original[:desde]:
-        if it.get("g"):
-            grupo = it["g"]
-    items = list(original[desde:hasta])
-    if grupo and (not items or not items[0].get("g")):
-        items.insert(0, {"g": grupo})
-    cat["items"] = items
-    try:
-        html = bloque(cat_id)
-    finally:
-        cat["items"] = original
-    if not cabecera:
-        html = html.replace('<header class="cab">',
-                            '<header class="cab cab-oculta">', 1)
-    return html
+    num, resto = _num_kicker(cat)
+    estilo, clase, n = _columnas(cat, pw)
+    cols_html = _columnas_html(cat)
+    por_nombre = {it["n"]: it for it in cat["items"] if not it.get("g")}
+
+    filas, abierto = [], False
+    for parte in _partes(cat_id):
+        if parte["grupo"] is not None:
+            precio = (f'<span class="g-precio">{money(parte["precio"])}</span>'
+                      if parte["precio"] is not None else "")
+            filas.append(
+                f'<div class="gbloque"><p class="grupo">{escape(parte["grupo"])}{precio}</p>'
+            )
+            abierto = True
+        else:
+            abierto = False
+        con_precio = parte["precio"] is None
+        for it in parte["items"]:
+            filas.append(_fila_html(it, n, con_precio))
+        if parte["dock"]:
+            filas.append(_dock_html(parte["dock"], por_nombre))
+        if abierto:
+            filas.append("</div>")
+
+    extra = f" {extra_clase}" if extra_clase else ""
+    return (
+        f'<section class="bloque {clase}{extra}" style="{estilo}">'
+        f'{_cabecera(cat, num, resto, cols_html)}'
+        f'<div class="lista">{"".join(filas)}</div>'
+        f'</section>'
+    )
+
+
+def bloque_paneles(cat_id: str, pw: float | None = None) -> str:
+    """Sección con sus grupos en tarjetas lado a lado (misma cabecera y columnas)."""
+    cat = CATS[cat_id]
+    num, resto = _num_kicker(cat)
+    estilo, clase, n = _columnas(cat, pw)
+    cols_html = _columnas_html(cat)
+    paneles = []
+    for parte in _partes(cat_id):
+        filas = "".join(
+            _fila_html(it, n, parte["precio"] is None) for it in parte["items"]
+        )
+        grupo = (f'<p class="grupo">{escape(parte["grupo"])}</p>'
+                 if parte["grupo"] is not None else "")
+        paneles.append(
+            '<div class="panel">'
+            f'{grupo}<div class="panel-cols">{cols_html}</div>'
+            f'<div class="lista">{filas}</div>'
+            '</div>'
+        )
+    return (
+        f'<section class="bloque {clase} paneles-bloque" style="{estilo}">'
+        f'{_cabecera(cat, num, resto)}'
+        f'<div class="paneles">{"".join(paneles)}</div>'
+        f'</section>'
+    )
 
 
 def pie(folio: int) -> str:
@@ -324,14 +396,12 @@ def pagina_sandwiches() -> str:
 
 
 def pagina_casa() -> str:
-    n_piqueos = len([it for it in CATS["piqueos"]["items"] if not it.get("g")])
-    mitad = (n_piqueos + 1) // 2
     contenido = (
         '<div class="rejilla">'
-        f'<div class="col">{bloque("frios")}{bloque_rango("piqueos", 0, mitad)}</div>'
-        f'<div class="col">{bloque("pizzetas")}'
-        f'{bloque_rango("piqueos", mitad, n_piqueos, cabecera=False)}</div>'
+        f'<div class="col">{bloque("frios")}</div>'
+        f'<div class="col">{bloque("pizzetas")}</div>'
         "</div>"
+        f'{bloque("piqueos", extra_clase="banda-2 banda-caja")}'
     )
     return hoja(contenido, 3, "der", "p3", deco("der"),
                 (("tenue-cafes-v-izq.jpg", "ff-a"),
@@ -351,7 +421,7 @@ def pagina_frescas() -> str:
 
 
 def dock_llevar() -> str:
-    """Destacado «12 · Descartables» con los ítems de la sección Para llevar."""
+    """Destacado «10 · Descartables» con los ítems de la sección Para llevar."""
     cat = CATS.get("llevar")
     if not cat:
         return ""
@@ -402,23 +472,26 @@ def pagina_dulce() -> str:
                  ("tenue-postres-v-der.jpg", "ff-b")))
 
 
-def pagina_bebidas() -> str:
-    pedido = (
-        '<aside class="destaque pedido">'
-        '<p class="d-kicker">Carta viva</p>'
-        "<ul>"
-        '<li><span class="d-nombre">Carta web</span>'
-        '<span class="d-precio"><span class="d-url">cartacapriccio.web.app/carta-comidas</span></span></li>'
-        "</ul>"
-        '<p class="d-nota">Fotos, secciones y precios actualizados en tu celular. '
-        "Escanea el QR de la contraportada.</p>"
+def cinta_web() -> str:
+    """Franja de cierre de la hoja de bebidas: invita a la carta web."""
+    return (
+        '<aside class="cinta-web">'
+        '<p class="cw-kicker">Carta viva</p>'
+        '<p class="cw-texto">Carta web '
+        '<span class="cw-url">cartacapriccio.web.app/carta-comidas</span></p>'
+        '<p class="cw-nota">Fotos, secciones y precios actualizados en tu celular · '
+        'Escanea el QR de la contraportada.</p>'
         "</aside>"
     )
+
+
+def pagina_bebidas() -> str:
     contenido = (
         '<div class="rejilla">'
         f'<div class="col">{bloque("bebidas")}</div>'
-        f'<div class="col">{bloque("jugos")}{pedido}</div>'
+        f'<div class="col">{bloque("jugos")}</div>'
         "</div>"
+        f"{cinta_web()}"
     )
     return hoja(contenido, 6, "izq", "p6", deco("izq"),
                 (("tenue-bebidas-v-izq.jpg", "ff-a"),
@@ -428,7 +501,7 @@ def pagina_bebidas() -> str:
 def pagina_cafe() -> str:
     contenido = (
         '<div class="rejilla una-col">'
-        f'<div class="col">{bloque("cafes")}</div>'
+        f'<div class="col">{bloque("cafes", pw=18)}</div>'
         "</div>"
     )
     ramo_izq = ('<img class="deco" src="assets/corner-floral.png" alt="" '
@@ -439,17 +512,11 @@ def pagina_cafe() -> str:
 
 
 def pagina_intifraps() -> str:
-    items = CATS["frappes"]["items"]
-    grupos = [i for i, it in enumerate(items) if it.get("g")]
-    corte = grupos[1] if len(grupos) > 1 else (len(items) + 1) // 2
     contenido = (
-        '<div class="rejilla rejilla-b">'
-        f'<div class="col">{bloque_rango("frappes", 0, corte)}</div>'
-        f'<div class="col">{bloque("tes")}</div>'
-        f'<div class="span-2">{bloque_rango("frappes", corte, len(items), cabecera=False)}</div>'
-        "</div>"
+        f'<div class="frappes">{bloque_paneles("frappes", pw=13.5)}</div>'
+        f'<div class="tes">{bloque("tes", pw=18)}</div>'
     )
-    return hoja(contenido, 8, "izq", "p8b", deco("izq"),
+    return hoja(contenido, 8, "izq", "p8", deco("izq"),
                 (("tenue-bebidas-v-izq.jpg", "ff-a"),
                  ("tenue-bebidas-v-der.jpg", "ff-b")))
 
