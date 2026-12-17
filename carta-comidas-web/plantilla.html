@@ -4,54 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITULO}} · Capriccio {{CIUDAD}}</title>
-<script>document.documentElement.className = "js";</script>
 <meta name="description" content="{{BAJADA}}">
-<meta name="theme-color" content="#fbf4ec">
+<meta name="theme-color" content="#f9eee8">
+<meta name="color-scheme" content="light dark">
 <meta property="og:title" content="{{TITULO}} · Capriccio {{CIUDAD}}">
 <meta property="og:description" content="{{BAJADA}}">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c2f45'/%3E%3Ctext x='32' y='45' font-family='Georgia' font-style='italic' font-size='38' fill='%23fbf4ec' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238a2e44'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23fff6ef' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fuentes/PinyonScript-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fuentes/CormorantGaramond.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/ensalada_verde.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="estilos.css">
+<script>
+  document.documentElement.className = "js";
+  try {
+    var t = localStorage.getItem("carta-tema");
+    if (t === "noche" || t === "jardin" || t === "salon") document.documentElement.setAttribute("data-tema", t);
+  } catch (e) {}
+</script>
 </head>
 <body>
 <a class="saltar" href="#secciones">Saltar a la carta</a>
-<div class="fondo" aria-hidden="true"></div>
-<div class="jardin" aria-hidden="true">
-  <img class="j-ramo" src="assets/deco-ramo.webp" alt="">
-  <img class="j-hojas" src="assets/deco-hojas.webp" alt="">
-</div>
+
+<div class="fondo" aria-hidden="true">{{FONDOS}}</div>
 <div class="grano" aria-hidden="true"></div>
 
-<header class="topbar">
-  <a class="marca" href="#inicio" aria-label="Capriccio, ir al inicio">
-    <span class="script">Capriccio</span>
-    <span class="marca-sub">{{TITULO}} · {{CIUDAD}}</span>
-  </a>
-
-  <div class="top-acciones">
-    <div class="buscador">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <label class="saltar" for="buscar">Buscar en la carta</label>
-      <input id="buscar" type="search" placeholder="Buscar plato, bebida o precio…" autocomplete="off">
-      <kbd>/</kbd>
-    </div>
-
-    <div class="temas" role="group" aria-label="Elegir tema visual">
-      <button type="button" data-tema-btn="salon" aria-pressed="true"><span class="punto" style="background:#8c2f45"></span><span class="txt">Salón</span></button>
-      <button type="button" data-tema-btn="noche" aria-pressed="false"><span class="punto" style="background:#e0b26a"></span><span class="txt">Noche</span></button>
-      <button type="button" data-tema-btn="jardin" aria-pressed="false"><span class="punto" style="background:#5b7150"></span><span class="txt">Jardín</span></button>
-    </div>
-
-    <a class="btn btn-wa" href="{{WA_URL}}" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.5.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2Z"/></svg>
-      <span>Pedir</span>
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="marca" href="#inicio" aria-label="Capriccio, ir al inicio">
+      <span class="script">Capriccio</span>
+      <span class="marca-sub">{{TITULO}} · {{CIUDAD}}</span>
     </a>
+
+    <div class="top-acciones">
+      <div class="buscador" id="buscador">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <label class="saltar" for="buscar">Buscar en la carta</label>
+        <input id="buscar" type="search" placeholder="Buscar plato, bebida o precio…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" class="cerrar-buscar" id="cerrar-buscar" aria-label="Cerrar búsqueda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <button type="button" class="btn-buscar" id="abrir-buscar" aria-label="Buscar en la carta" aria-expanded="false" aria-controls="buscador">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      </button>
+
+      <div class="temas" role="group" aria-label="Tema visual">
+        <button type="button" data-tema-btn="salon" aria-pressed="true" aria-label="Tema Salón" title="Salón"><span class="punto p-salon"></span><span class="txt">Salón</span></button>
+        <button type="button" data-tema-btn="noche" aria-pressed="false" aria-label="Tema Noche" title="Noche"><span class="punto p-noche"></span><span class="txt">Noche</span></button>
+        <button type="button" data-tema-btn="jardin" aria-pressed="false" aria-label="Tema Jardín" title="Jardín"><span class="punto p-jardin"></span><span class="txt">Jardín</span></button>
+      </div>
+
+      <a class="btn btn-wa btn-top" href="{{WA_URL}}" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 0-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.5.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2Z"/></svg>
+        <span>Pedir</span>
+      </a>
+    </div>
   </div>
 </header>
 
-<div class="chips-movil" aria-label="Categorías">
+<nav class="chips-movil" id="chips" aria-label="Secciones de la carta">
   {{CHIPS}}
-</div>
+</nav>
 
 <div class="marco">
   <aside class="rail" aria-label="Índice de la carta">
@@ -60,23 +76,34 @@
       {{NAV}}
     </nav>
     <div class="rail-pie">
-      <strong>{{TOTAL_PLATOS}} platos</strong> en {{TOTAL_SECCIONES}} secciones.<br>
-      Precios con impuestos.<br><br>
-      {{WA_DISPLAY}}<br>
+      <strong>{{TOTAL_PLATOS}} platos y bebidas</strong><br>
+      en {{TOTAL_SECCIONES}} secciones.<br>
+      <span>Precios con impuestos incluidos.</span>
+      <span class="rail-linea" aria-hidden="true"></span>
+      <span class="rail-wa">Pedidos · {{WA_DISPLAY}}</span><br>
       {{CIUDAD}} · Perú
     </div>
   </aside>
 
   <div class="contenido">
     <section class="hero" id="inicio">
-      <img class="hero-flor" src="assets/deco-flor-a.webp" alt="" aria-hidden="true">
+      <div class="hero-deco" aria-hidden="true">
+        <img class="deco-tema d-salon" src="assets/deco/flores-rosa.webp" alt="">
+        <img class="deco-tema d-noche" src="assets/deco/magnolias.webp" alt="">
+        <img class="deco-tema d-jardin" src="assets/deco/amarillas.webp" alt="">
+        <img class="deco-tema d-jardin d-colibri" src="assets/deco/colibri.webp" alt="">
+      </div>
+
       <div class="hero-texto">
-        <p class="hero-kicker">{{CIUDAD}} · Cocina de casa</p>
-        <h1>{{TITULO}}<span class="script">Capriccio</span></h1>
+        <p class="hero-kicker">{{CIUDAD}} <span aria-hidden="true">·</span> Cocina de casa</p>
+        <h1><span class="t1">{{TITULO}}</span><span class="script">Capriccio</span></h1>
         <p class="bajada">{{BAJADA}}</p>
         <div class="hero-acciones">
-          <a class="btn btn-wa" href="{{WA_URL}}" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-          <a class="btn btn-fantasma" href="#secciones">Ver la carta</a>
+          <a class="btn btn-wa btn-lg" href="{{WA_URL}}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 0-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.5.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2Z"/></svg>
+            Pedir por WhatsApp
+          </a>
+          <a class="btn btn-fantasma btn-lg" href="#secciones">Ver la carta <span class="flecha" aria-hidden="true">↓</span></a>
         </div>
         <ul class="hero-datos">
           <li><b>{{TOTAL_PLATOS}}</b><span>platos y bebidas</span></li>
@@ -87,15 +114,15 @@
 
       <div class="hero-fotos" aria-hidden="true">
         <figure class="f1">
-          <img src="assets/ensalada_verde.webp" alt="" loading="eager">
+          <img src="assets/ensalada_verde.webp" alt="" width="800" height="1000" fetchpriority="high" decoding="async">
           <figcaption>ensalada con palta</figcaption>
         </figure>
         <figure class="f2">
-          <img src="assets/combo.webp" alt="" loading="lazy">
+          <img src="assets/combo.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
           <figcaption>torta + café</figcaption>
         </figure>
         <figure class="f3">
-          <img src="assets/pizza.webp" alt="" loading="lazy">
+          <img src="assets/pizza.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
           <figcaption>pizzetas al horno</figcaption>
         </figure>
         <div class="hero-sello"><span><b>2026</b>carta viva</span></div>
@@ -107,23 +134,31 @@
       <button type="button" id="limpiar-busqueda">Limpiar</button>
     </div>
 
-    <main id="secciones">
+    <main id="secciones" class="secciones">
       {{SECCIONES}}
 
       <div class="sin-resultados" id="sin-resultados">
         <strong>Sin resultados</strong>
-        Prueba con otra palabra: “pollo”, “café”, “torta” o “jugo”.
+        <p id="sin-resultados-texto">Prueba con otra palabra: “pollo”, “café”, “jugo” o “helado”.</p>
+        <div class="sugerencias" aria-label="Búsquedas sugeridas">
+          <button type="button" data-sugerencia="cafe">café</button>
+          <button type="button" data-sugerencia="pollo">pollo</button>
+          <button type="button" data-sugerencia="jugo">jugo</button>
+          <button type="button" data-sugerencia="helado">helado</button>
+          <button type="button" data-sugerencia="combo">combo</button>
+        </div>
       </div>
     </main>
 
     <footer class="pie">
-      <div>
+      <div class="pie-marca">
         <span class="script">Capriccio</span>
-        <p class="pie-legal">
-          {{LEGAL}}<br>
-          {{ALERGIA}}
-        </p>
+        <p class="pie-bajada">Cocina de casa, hecha al momento.</p>
       </div>
+      <p class="pie-legal">
+        {{LEGAL}}<br>
+        {{ALERGIA}}
+      </p>
       <div class="pie-acciones">
         <a class="btn btn-wa" href="{{WA_URL}}" target="_blank" rel="noopener">Pedidos · {{WA_DISPLAY}}</a>
         <small>{{CIUDAD}} · Perú · {{ANIO}}</small>
@@ -133,7 +168,7 @@
 </div>
 
 <a class="wa-flotante" href="{{WA_URL}}" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.5.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2Z"/></svg>
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 0-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.5.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2Z"/></svg>
   <span>WhatsApp</span>
 </a>
 

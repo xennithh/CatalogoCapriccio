@@ -597,30 +597,43 @@
       ]
     },
     {
-      "id": "bebidas",
-      "nombre": "Bebidas",
-      "kicker": "11 · Calientes y frías",
-      "nota": "Café, chocolate y bebidas frescas para acompañar.",
-      "foto": "bebidas",
+      "id": "llevar",
+      "nombre": "Para llevar",
+      "kicker": "10 · Descartables",
+      "nota": "Empaques y descartables para tu pedido.",
       "cols": [],
       "items": [
         {
-          "g": "Calientes"
-        },
-        {
-          "n": "Mate o Té",
+          "n": "Costo de vaso",
           "p": [
-            4.0,
-            5.0
-          ]
-        },
-        {
-          "n": "Adicional chantilly",
-          "p": [
-            2.5
+            1
           ],
           "extra": true
         },
+        {
+          "n": "Costo de taper",
+          "p": [
+            1
+          ],
+          "extra": true
+        },
+        {
+          "n": "Bolsa de papel",
+          "p": [
+            1
+          ],
+          "extra": true
+        }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "nombre": "Bebidas",
+      "kicker": "11 · Frías y batidos",
+      "nota": "Bebidas frescas, milkshakes y limonadas para acompañar.",
+      "foto": "bebidas",
+      "cols": [],
+      "items": [
         {
           "g": "Frías"
         },
@@ -649,12 +662,6 @@
           ]
         },
         {
-          "n": "Chicha Morada",
-          "p": [
-            7.0
-          ]
-        },
-        {
           "n": "Limonada",
           "p": [
             9.0
@@ -668,7 +675,7 @@
         },
         {
           "n": "Milkshake Capriccio",
-          "d": "Con helado de fresa y mango.",
+          "d": "Con helado de fresa o mango, tú eliges.",
           "p": [
             18.0
           ],
@@ -777,40 +784,10 @@
       ]
     },
     {
-      "id": "llevar",
-      "nombre": "Para llevar",
-      "kicker": "10 · Descartables",
-      "nota": "Empaques y descartables para tu pedido.",
-      "cols": [],
-      "items": [
-        {
-          "n": "Costo de vaso",
-          "p": [
-            1
-          ],
-          "extra": true
-        },
-        {
-          "n": "Costo de taper",
-          "p": [
-            1
-          ],
-          "extra": true
-        },
-        {
-          "n": "Bolsa de papel",
-          "p": [
-            1
-          ],
-          "extra": true
-        }
-      ]
-    },
-    {
       "id": "cafes",
       "nombre": "Cafés Calientes",
       "kicker": "13 · Barra de café",
-      "nota": "Café pasado al momento. Adicional de crema + S/ 2.50.",
+      "nota": "Café pasado al momento, en tres tamaños.",
       "foto": "cafes",
       "cols": [
         "Pequeño",
@@ -948,6 +925,13 @@
             12.0,
             15.0
           ]
+        },
+        {
+          "n": "Adicional chantilly",
+          "p": [
+            2.0
+          ],
+          "extra": true
         }
       ]
     },
@@ -1092,7 +1076,7 @@
       "id": "tes",
       "nombre": "Tés",
       "kicker": "15 · Calientes y fríos",
-      "nota": "Infusiones servidas en taza o vaso, según prefieras.",
+      "nota": "Los demás tés se sirven calientes o fríos.",
       "cols": [
         "Mediano",
         "Grande"
@@ -1105,8 +1089,10 @@
         {
           "n": "Especial (Frutos secos)",
           "p": [
+            null,
             12.0
-          ]
+          ],
+          "tag": "Caliente"
         },
         {
           "n": "Ice Tea Clásico",
@@ -1134,6 +1120,19 @@
           "p": [
             10,
             12
+          ]
+        },
+        {
+          "n": "Mate o Té",
+          "medidas": [
+            [
+              "Pequeño",
+              4.0
+            ],
+            [
+              "Grande",
+              5.0
+            ]
           ]
         }
       ]
