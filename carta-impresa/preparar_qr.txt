@@ -1,0 +1,10 @@
+def preparar_qr() -> None:
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,
+                       box_size=40, border=2)
+    qr.add_data(URL_CARTA)
+    qr.make(fit=True)
+    img = qr.make_image(fill_color="#4a2a24", back_color="#fffaf2").convert("RGB")
+    img.save(ASSETS / "qr-carta.png")
+    print("QR:", img.size, URL_CARTA)
+
+

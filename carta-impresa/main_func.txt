@@ -1,0 +1,45 @@
+# ------------------------------------------------------------------ main
+def main() -> None:
+    solo_html = "--solo-html" in sys.argv
+    ASSETS.mkdir(exist_ok=True)
+    BUILD.mkdir(exist_ok=True)
+    preparar_qr()
+
+    hojas = [
+        portada(),
+        pagina_sandwiches(),
+        pagina_casa(),
+        pagina_frescas(),
+        pagina_dulce(),
+        pagina_bebidas(),
+        pagina_cafe(),
+        contraportada(),
+    ]
+    html = (
+        "<!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n"
+        "<title>Capriccio · Carta de comidas — Edición impresa</title>\n"
+        '<link rel="stylesheet" href="estilos-impresion.css">\n'
+        "</head>\n<body>\n" + "\n".join(hojas) + "\n</body>\n</html>\n"
+    )
+    HTML_OUT.write_text(html, encoding="utf-8")
+    print(f"HTML -> {HTML_OUT} ({len(html) / 1024:.0f} KB)")
+
+    if solo_html:
+        return
+    if PDF_OUT.exists():
+        PDF_OUT.unlink()
+    cmd = [EDGE, "--headless=new", "--disable-gpu", "--no-first-run",
+           "--no-default-browser-check", "--no-pdf-header-footer",
+           "--virtual-time-budget=60000", f"--print-to-pdf={PDF_OUT}",
+           HTML_OUT.as_uri()]
+    res = subprocess.run(cmd, capture_output=True, text=True,
+                         encoding="utf-8", errors="replace", timeout=180)
+    print("edge exit:", res.returncode)
+    if res.returncode != 0 or not PDF_OUT.exists():
+        print(res.stderr[-1500:])
+        raise SystemExit("No se generó el PDF")
+    print(f"PDF -> {PDF_OUT} ({PDF_OUT.stat().st_size / 1048576:.2f} MB)")
+
+
+if __name__ == "__main__":
+    main()

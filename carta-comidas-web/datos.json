@@ -1,0 +1,1142 @@
+{
+  "marca": {
+    "nombre": "Capriccio",
+    "ciudad": "Juliaca",
+    "titulo": "Carta de comidas",
+    "bajada": "Cocina de casa, hecha al momento. Del pan ciabatta al café de especialidad.",
+    "whatsapp": "51951500324",
+    "wa_display": "951 500 324",
+    "wa_texto": "Hola Capriccio, quiero hacer un pedido de la carta de comidas"
+  },
+  "legal": "Los precios expresados incluyen los impuestos y recargos de acuerdo a la ley.",
+  "alergia": "Si presenta alguna alergia alimentaria, por favor comuníquelo a nuestro personal.",
+  "categorias": [
+    {
+      "id": "especiales",
+      "nombre": "Sandwiches Especiales",
+      "kicker": "01 · Del pan ciabatta",
+      "nota": "Nuestros clásicos de la casa, servidos en pan ciabatta.",
+      "cols": [
+        "Reg",
+        "Mini"
+      ],
+      "items": [
+        {
+          "n": "Pollito Anticuchero",
+          "d": "Combinación de pechuga de pollo con salsa de anticucho, cebolla, lechuga, pimiento y queso en pan ciabatta.",
+          "p": [
+            25.0,
+            15.0
+          ],
+          "tag": "Favorito"
+        },
+        {
+          "n": "Beef Stroganoff",
+          "d": "Trozos de lomo, champiñones y mozzarella con nuestra salsa especial.",
+          "p": [
+            28.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Pollo Clásico",
+          "d": "Filete de pechuga de pollo a la plancha, queso, tomate y lechuga en pan ciabatta.",
+          "p": [
+            19.5
+          ]
+        },
+        {
+          "n": "Lomo Capriccio",
+          "d": "Lomo fileteado, aros de cebolla, tocino, queso y lechuga en pan ciabatta.",
+          "p": [
+            28.5
+          ]
+        },
+        {
+          "n": "Lomo Pampero",
+          "d": "Lomo fino, rodajas de palta, tomate, chimichurri picantón y queso en pan ciabatta.",
+          "p": [
+            29.0
+          ]
+        },
+        {
+          "n": "Pancho Villa",
+          "d": "Pechuga de pollo deshilachada, palta y tocino, servido sobre pan ciabatta cubierto con queso derretido y mayonesa.",
+          "p": [
+            29.0,
+            17.0
+          ]
+        },
+        {
+          "n": "Club Sandwich",
+          "d": "Jamón inglés, queso, pollo crocante, tocino, huevo, lechuga, tomate y mayonesa.",
+          "p": [
+            28.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calientes",
+      "nombre": "Sandwiches Calientes",
+      "kicker": "02 · A la plancha",
+      "nota": "Servidos calientes, con queso derretido y pan recién tostado.",
+      "cols": [
+        "Reg",
+        "Mini"
+      ],
+      "items": [
+        {
+          "n": "Hamburguesa Clásica",
+          "d": "Servida con lechuga, tomate, aros de cebolla, tocino y queso derretido.",
+          "p": [
+            27.0
+          ]
+        },
+        {
+          "n": "Hamburguesa Francesa",
+          "d": "Servida con lechuga, tomate, champiñones salteados y queso derretido.",
+          "p": [
+            29.0
+          ]
+        },
+        {
+          "n": "Mozzarella de Aceitunas",
+          "d": "Servido con aceitunas, trocitos de ají y cebollita china, cubierto con queso mozzarella.",
+          "p": [
+            28.0,
+            17.0
+          ]
+        },
+        {
+          "n": "Mozzarella de Pollo",
+          "d": "Pechuga de pollo deshilachada con tocino y mayonesa en pan de molde, cubierto de queso mozzarella.",
+          "p": [
+            22.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Mozzarella Especial",
+          "d": "Pechuga de pollo, espárragos, champiñones y queso mozzarella.",
+          "p": [
+            25.0,
+            17.0
+          ]
+        },
+        {
+          "n": "Lomo Saltado",
+          "d": "Lomo saltado a la criolla servido sobre pan ciabatta gratinado con queso mozzarella.",
+          "p": [
+            32.0,
+            20.0
+          ],
+          "tag": "Favorito"
+        },
+        {
+          "n": "Pollo Crocante",
+          "d": "Espinaca, tocino frito, pollo crocante y pasas con mayonesa de la casa y curry, servido en pan pita.",
+          "p": [
+            24.0
+          ]
+        },
+        {
+          "n": "Mixto Completo",
+          "d": "Jamón, queso y huevo en pan de molde.",
+          "p": [
+            18.0
+          ]
+        },
+        {
+          "n": "Mixto Caliente",
+          "d": "Servido en pan de molde, mantequilla, jamón y queso derretido.",
+          "p": [
+            17.0
+          ]
+        },
+        {
+          "n": "Croissant Jamón y Queso",
+          "d": "Croissant de mantequilla con jamón y queso fundido.",
+          "p": [
+            17.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frios",
+      "nombre": "Sandwiches Fríos y Especialidades",
+      "kicker": "03 · Para compartir",
+      "nota": "Fríos de vitrina y las especialidades de la casa.",
+      "cols": [
+        "Reg",
+        "Mini"
+      ],
+      "items": [
+        {
+          "g": "Sandwiches fríos"
+        },
+        {
+          "n": "Croissant de Pollo",
+          "d": "Pechuga de pollo, pecanas y mayonesa.",
+          "p": [
+            19.0
+          ]
+        },
+        {
+          "n": "Sándwich de Pollo y Apio",
+          "d": "Pechuga de pollo deshilachada, mayonesa y apio en pan de molde.",
+          "p": [
+            13.0,
+            9.0
+          ]
+        },
+        {
+          "n": "Triples",
+          "d": "Un triángulo. Palta, huevo y tomate · pollo y palta · pollo y durazno o piña · aceituna negra y huevo · jamón y queso.",
+          "p": [
+            13.0,
+            10.0
+          ]
+        },
+        {
+          "g": "Especialidades de la casa"
+        },
+        {
+          "n": "Timbal",
+          "d": "Finas capas de crepes con pollo, palta, jamón y queso.",
+          "p": [
+            20.0
+          ]
+        },
+        {
+          "n": "Crepe Stroganoff",
+          "d": "Crepe relleno de lomo fino y champiñones.",
+          "p": [
+            30.0
+          ]
+        },
+        {
+          "n": "Crepe de Pollo",
+          "d": "Crepe relleno de pollo jugoso y champiñones salteados.",
+          "p": [
+            24.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pizzetas",
+      "nombre": "Pizzetas y Lasagna",
+      "kicker": "04 · Del horno",
+      "nota": "Masa artesanal, queso mozzarella y toppings generosos.",
+      "foto": "pizza",
+      "cols": [],
+      "items": [
+        {
+          "g": "Pizzetas"
+        },
+        {
+          "n": "Jamón",
+          "d": "Jamón, mozzarella, parmesano y tomate.",
+          "p": [
+            24.0
+          ]
+        },
+        {
+          "n": "Jamón y Champiñones",
+          "d": "Tomate, mozzarella, champiñones y jamón.",
+          "p": [
+            26.5
+          ]
+        },
+        {
+          "n": "Jamón, Cebolla y Tocino",
+          "d": "Jamón, cebolla, tocino y mozzarella.",
+          "p": [
+            24.0
+          ]
+        },
+        {
+          "n": "Hawaiana",
+          "d": "Piña, jamón y mozzarella.",
+          "p": [
+            24.0
+          ]
+        },
+        {
+          "g": "Ingredientes adicionales"
+        },
+        {
+          "n": "Ingredientes adicionales",
+          "d": "Agrega el topping que prefieras.",
+          "p": [
+            3.0
+          ],
+          "extra": true
+        },
+        {
+          "g": "Lasagna"
+        },
+        {
+          "n": "Lasagna Capriccio",
+          "d": "De pollo, con salsa de la casa y queso gratinado.",
+          "p": [
+            25.0
+          ],
+          "tag": "De la casa"
+        }
+      ]
+    },
+    {
+      "id": "piqueos",
+      "nombre": "Piqueos y Entradas",
+      "kicker": "05 · Para empezar",
+      "nota": "Ideales para compartir al centro de la mesa.",
+      "cols": [],
+      "items": [
+        {
+          "n": "Champiñones Rellenas",
+          "d": "Con jamón y queso.",
+          "p": [
+            20.0
+          ]
+        },
+        {
+          "n": "Bolitas de Yuca",
+          "d": "Rellenas con queso mantecoso y servidas con salsa huancaína y guacamole.",
+          "p": [
+            19.5
+          ]
+        },
+        {
+          "n": "Tequeños",
+          "d": "Masa de wantán rellena de queso, servido con salsa huancaína y guacamole.",
+          "p": [
+            20.0
+          ]
+        },
+        {
+          "n": "Rollitos de Pollo",
+          "d": "Rellenos con jamón y queso.",
+          "p": [
+            30.0
+          ]
+        },
+        {
+          "n": "Piqueo Mini Sandwich",
+          "d": "Para 2 personas: triple, pollo y jamón con queso.",
+          "p": [
+            32.5
+          ]
+        },
+        {
+          "n": "Piqueo Mixto",
+          "d": "Para 2 personas: bolitas de yuca, rollitos de pollo y tequeños.",
+          "p": [
+            34.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ensaladas",
+      "nombre": "Ensaladas",
+      "kicker": "06 · Frescas",
+      "nota": "Lechuga fresca, ingredientes de estación y aderezos de la casa.",
+      "foto": "ensalada_verde",
+      "cols": [
+        "Reg",
+        "Mini"
+      ],
+      "items": [
+        {
+          "n": "Mediterránea",
+          "d": "Lechuga, tomate, espinaca, queso, maíz dulce, tocino, aceitunas negras, palta, huevo y vinagreta de la casa.",
+          "p": [
+            32.0,
+            20.0
+          ]
+        },
+        {
+          "n": "Hawaiana",
+          "d": "Lechuga, pollo, choclo, palta piña y naranja, colantao y salta dulce de naranja.",
+          "p": [
+            30.0,
+            20.0
+          ]
+        },
+        {
+          "n": "Vegetariana",
+          "d": "Lechuga, tomate, champiñones, aros de cebolla, aceitunas verdes y chips de queso con vinagreta balsámica.",
+          "p": [
+            27.0,
+            20.0
+          ]
+        },
+        {
+          "n": "Cobb",
+          "d": "Lechuga, pollo, manzana picada, palta, queso paria, tocino, champiñones, tomate, huevo y choclo en vinagreta dijón.",
+          "p": [
+            32.0,
+            21.0
+          ]
+        },
+        {
+          "n": "Cesar",
+          "d": "Lechuga, tocino, crutones, parmesano y su tradicional aderezo.",
+          "p": [
+            28.0,
+            20.0
+          ]
+        },
+        {
+          "n": "Suiza",
+          "d": "Lechuga, espárragos, palta, naranja, queso, tomate, ajonjolí y vinagreta clásica.",
+          "p": [
+            28.0,
+            20.0
+          ]
+        },
+        {
+          "g": "Acompaña tu mini ensalada con un filete de"
+        },
+        {
+          "n": "Lomo",
+          "p": [
+            24.0
+          ]
+        },
+        {
+          "n": "Pollo",
+          "p": [
+            12.0
+          ]
+        },
+        {
+          "n": "Hamburguesa",
+          "p": [
+            10.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combos",
+      "nombre": "Combos",
+      "kicker": "07 · Mejor juntos",
+      "nota": "La combinación perfecta para el almuerzo o la tarde.",
+      "foto": "combo",
+      "cols": [],
+      "items": [
+        {
+          "n": "Combo Dely",
+          "d": "Porción de torta + 01 gaseosa personal.",
+          "p": [
+            13.0
+          ]
+        },
+        {
+          "n": "Súper Combo",
+          "d": "Miniplet + porción de torta + 01 gaseosa personal.",
+          "p": [
+            23.0
+          ]
+        },
+        {
+          "n": "Combo Diet",
+          "d": "1/2 ensalada vegetariana + 1/2 ensalada de frutas + 01 agua sin gas.",
+          "p": [
+            34.0
+          ]
+        },
+        {
+          "n": "Combo Club",
+          "d": "Club sandwich + 01 gaseosa personal.",
+          "p": [
+            30.0
+          ]
+        },
+        {
+          "n": "Combo Piqueo",
+          "d": "1 piqueo mixto o 1 piqueo mini sandwich + 1 gaseosa personal.",
+          "p": [
+            33.0
+          ]
+        },
+        {
+          "n": "Combo Café",
+          "d": "Porción de torta + café chico americano, capuccino, latte o mate.",
+          "p": [
+            17.0
+          ]
+        },
+        {
+          "n": "Súper Combo Café",
+          "d": "Miniplet + porción de torta + café chico: americano, capuccino, latte o mate.",
+          "p": [
+            28.0
+          ]
+        },
+        {
+          "n": "Combo Club Café",
+          "d": "Club sandwich + 2 cafés chicos: americanos, capuccino, latte o mate.",
+          "p": [
+            41.0
+          ]
+        },
+        {
+          "n": "Combo Piqueo Café",
+          "d": "1 piqueo mixto o 1 piqueo minisandwich + 2 cafés chicos: americano, capuccino, latte o mate.",
+          "p": [
+            47.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "helados",
+      "nombre": "Helados",
+      "kicker": "08 · Fríos",
+      "nota": "Para cerrar con algo dulce y fresco.",
+      "foto": "helados",
+      "cols": [],
+      "items": [
+        {
+          "n": "Crepe Souchard",
+          "d": "Crepe relleno de helado de vainilla, fudge y crema chantilly.",
+          "p": [
+            16.0
+          ]
+        },
+        {
+          "n": "Helado Crocante",
+          "d": "Merengue amelcochado con pecanas, manzanas cocidas, helados de vainilla y fudge.",
+          "p": [
+            16.0
+          ]
+        },
+        {
+          "n": "Sundae de Chocolate",
+          "d": "Copa de helado de vainilla cubierto con fudge y crema chantilly.",
+          "p": [
+            16.0
+          ]
+        },
+        {
+          "n": "Sundae de Oreo",
+          "d": "Helado de vainilla, galleta Oreo en trozos, fudge y crema chantilly.",
+          "p": [
+            18.0
+          ]
+        },
+        {
+          "n": "Copa Éxtasis",
+          "d": "Helado de vainilla, durazno al jugo, fresas frescas, trozos de merengue y crema chantilly.",
+          "p": [
+            15.0
+          ],
+          "tag": "Recomendado"
+        },
+        {
+          "g": "Helados Capriccio · según disponibilidad de sabores"
+        },
+        {
+          "n": "1 bola",
+          "p": [
+            7.5
+          ]
+        },
+        {
+          "n": "2 bolas",
+          "p": [
+            11.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "postres",
+      "nombre": "Postres",
+      "kicker": "09 · Dulce final",
+      "nota": "Frutas de estación y repostería de la casa.",
+      "foto": "postres",
+      "cols": [
+        "Reg",
+        "Mini"
+      ],
+      "items": [
+        {
+          "n": "Ensalada de Frutas",
+          "d": "Frutas de estación picadas al momento.",
+          "p": [
+            18.0,
+            12.0
+          ]
+        },
+        {
+          "n": "Ensalada de Fruta Light",
+          "d": "Frutas de estación bañadas con yogurt, salpicado con granola.",
+          "p": [
+            19.0
+          ]
+        },
+        {
+          "n": "Crepe Carolina",
+          "d": "Crepes rellenos de crema pastelera y durazno al Grand Marnier y praliné.",
+          "p": [
+            21.0
+          ]
+        },
+        {
+          "n": "Porción de Tostadas",
+          "p": [
+            7.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "nombre": "Bebidas",
+      "kicker": "11 · Calientes y frías",
+      "nota": "Café, chocolate y bebidas frescas para acompañar.",
+      "foto": "bebidas",
+      "cols": [],
+      "items": [
+        {
+          "g": "Calientes"
+        },
+        {
+          "n": "Mate o Té",
+          "p": [
+            4.0,
+            5.0
+          ]
+        },
+        {
+          "n": "Adicional chantilly",
+          "p": [
+            2.5
+          ],
+          "extra": true
+        },
+        {
+          "g": "Frías"
+        },
+        {
+          "n": "Gaseosa Personal",
+          "p": [
+            4.0
+          ]
+        },
+        {
+          "n": "Milkshake",
+          "p": [
+            16.0
+          ]
+        },
+        {
+          "n": "Milkshake Oreo",
+          "p": [
+            18.0
+          ]
+        },
+        {
+          "n": "Agua Mineral",
+          "p": [
+            3.5
+          ]
+        },
+        {
+          "n": "Chicha Morada",
+          "p": [
+            7.0
+          ]
+        },
+        {
+          "n": "Limonada",
+          "p": [
+            9.0
+          ]
+        },
+        {
+          "n": "Limonada Frozen",
+          "p": [
+            12.0
+          ]
+        },
+        {
+          "n": "Milkshake Capriccio",
+          "d": "Con helado de fresa y mango.",
+          "p": [
+            18.0
+          ],
+          "tag": "De la casa"
+        }
+      ]
+    },
+    {
+      "id": "jugos",
+      "nombre": "Jugos y Jugos Verdes",
+      "kicker": "12 · Naturales",
+      "nota": "Frutas y verduras frescas, sin conservantes.",
+      "foto": "jugos",
+      "cols": [],
+      "items": [
+        {
+          "g": "Jugos"
+        },
+        {
+          "n": "Fresa",
+          "p": [
+            11.0
+          ]
+        },
+        {
+          "n": "Piña",
+          "p": [
+            11.0
+          ]
+        },
+        {
+          "n": "Papaya",
+          "p": [
+            12.0
+          ]
+        },
+        {
+          "n": "Fresa con Leche",
+          "p": [
+            13.0
+          ]
+        },
+        {
+          "n": "Chirimoya",
+          "p": [
+            13.0
+          ]
+        },
+        {
+          "n": "Surtido",
+          "p": [
+            12.0
+          ]
+        },
+        {
+          "n": "Zumo de Naranja",
+          "p": [
+            13.0
+          ]
+        },
+        {
+          "n": "Adicional leche",
+          "p": [
+            2.0
+          ],
+          "extra": true
+        },
+        {
+          "n": "Adicional frozen",
+          "p": [
+            2.0
+          ],
+          "extra": true
+        },
+        {
+          "g": "Jugos verdes"
+        },
+        {
+          "n": "Green Day",
+          "d": "La combinación perfecta de espinaca, piña y manzana verde.",
+          "p": [
+            12.0
+          ]
+        },
+        {
+          "n": "Summer Love",
+          "d": "Albahaca, fresa y maracuyá.",
+          "p": [
+            12.0
+          ]
+        },
+        {
+          "n": "Elixir Energizante",
+          "d": "Naranja, kiwi y zanahoria.",
+          "p": [
+            12.0
+          ]
+        },
+        {
+          "n": "Citrus",
+          "d": "Apio, piña y naranja.",
+          "p": [
+            12.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llevar",
+      "nombre": "Para llevar",
+      "kicker": "10 · Descartables",
+      "nota": "Empaques y descartables para tu pedido.",
+      "cols": [],
+      "items": [
+        {
+          "n": "Costo de vaso",
+          "p": [
+            1
+          ],
+          "extra": true
+        },
+        {
+          "n": "Costo de taper",
+          "p": [
+            1
+          ],
+          "extra": true
+        },
+        {
+          "n": "Bolsa de papel",
+          "p": [
+            1
+          ],
+          "extra": true
+        }
+      ]
+    },
+    {
+      "id": "cafes",
+      "nombre": "Cafés Calientes",
+      "kicker": "13 · Barra de café",
+      "nota": "Café pasado al momento. Adicional de crema + S/ 2.50.",
+      "foto": "cafes",
+      "cols": [
+        "Pequeño",
+        "Mediano",
+        "Grande"
+      ],
+      "sub": [
+        "230 ml",
+        "350 ml",
+        "470 ml"
+      ],
+      "items": [
+        {
+          "n": "Expreso",
+          "p": [
+            4.5,
+            6.0
+          ]
+        },
+        {
+          "n": "Expreso Especial",
+          "p": [
+            5.0,
+            6.5
+          ]
+        },
+        {
+          "n": "Americano",
+          "p": [
+            7.0,
+            9.0,
+            10.0
+          ]
+        },
+        {
+          "n": "Capuccino",
+          "p": [
+            9.0,
+            11.0,
+            12.0
+          ]
+        },
+        {
+          "n": "Intikoffee",
+          "p": [
+            10.0,
+            13.0,
+            15.0
+          ]
+        },
+        {
+          "n": "Café Latte",
+          "p": [
+            9.0,
+            12.0,
+            15.0
+          ]
+        },
+        {
+          "n": "Vainilla Coffee",
+          "p": [
+            10.0,
+            12.0,
+            15.0
+          ]
+        },
+        {
+          "n": "Caramel Macciato",
+          "p": [
+            10.0,
+            12.0,
+            15.0
+          ]
+        },
+        {
+          "n": "Café Moca",
+          "p": [
+            10.0,
+            12.0,
+            15.0
+          ]
+        },
+        {
+          "n": "Café Menta",
+          "p": [
+            10.0,
+            12.0,
+            15.0
+          ]
+        },
+        {
+          "n": "Café Irlandés",
+          "p": [
+            10.0,
+            12.0,
+            15.0
+          ]
+        },
+        {
+          "n": "Café Peruano",
+          "p": [
+            10.0,
+            12.0,
+            15.0
+          ]
+        },
+        {
+          "n": "Café con Baileys",
+          "p": [
+            10.0,
+            12.0,
+            15.0
+          ]
+        },
+        {
+          "n": "Café Spice Berry Latte",
+          "p": [
+            10.0,
+            12.0,
+            15.0
+          ]
+        },
+        {
+          "n": "Café Raspberry Latte",
+          "p": [
+            10.0,
+            12.0,
+            15.0
+          ]
+        },
+        {
+          "n": "Chocolate Caliente",
+          "p": [
+            10.0,
+            12.0,
+            15.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frappes",
+      "nombre": "Frappuccino",
+      "kicker": "14 · Intifraps",
+      "nota": "Granizados cremosos, también en versión fría o caliente.",
+      "foto": "frappe",
+      "cols": [
+        "Mediano",
+        "Grande",
+        "Gigante"
+      ],
+      "sub": [
+        "350 ml",
+        "470 ml",
+        "590 ml"
+      ],
+      "items": [
+        {
+          "g": "Intifraps"
+        },
+        {
+          "n": "Moca",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Vainilla",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Caramel",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Chocolate Chip",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Cookies and Cream",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Moca Menta",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Tentación (Baileys/whisky)",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "g": "Frappuccino"
+        },
+        {
+          "n": "Afogato",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Expreso",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Menta",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Raspberry (Frutos rojos)",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Banana",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Mango",
+          "p": [
+            12.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "n": "Strawberry (Fresa)",
+          "p": [
+            12,
+            14,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tes",
+      "nombre": "Tés",
+      "kicker": "15 · Calientes y fríos",
+      "nota": "Infusiones servidas en taza o vaso, según prefieras.",
+      "cols": [
+        "Mediano",
+        "Grande"
+      ],
+      "sub": [
+        "350 ml",
+        "470 ml"
+      ],
+      "items": [
+        {
+          "n": "Especial (Frutos secos)",
+          "p": [
+            12.0
+          ]
+        },
+        {
+          "n": "Ice Tea Clásico",
+          "p": [
+            8.5,
+            10.0
+          ]
+        },
+        {
+          "n": "Passion Fruit (Maracuyá)",
+          "p": [
+            10.0,
+            12.0
+          ]
+        },
+        {
+          "n": "Raspberry (Frutos rojos)",
+          "p": [
+            10.0,
+            12.0
+          ]
+        },
+        {
+          "n": "Strawberry (Fresa)",
+          "p": [
+            10,
+            12
+          ]
+        }
+      ]
+    }
+  ]
+}

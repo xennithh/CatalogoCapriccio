@@ -1,0 +1,1606 @@
+{
+ "fuente": "CARTA CAPRICCIO PROPUESTA -30-10-2026 CORREGIDA FINAL.pdf",
+ "paginas": 14,
+ "hojas": [
+  {
+   "hoja": 1,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "",
+   "bloques": [],
+   "imagenes": [
+    {
+     "xref": 17,
+     "ancho": 1653,
+     "alto": 2116,
+     "archivo": "p01_x17_1653x2116.png"
+    },
+    {
+     "xref": 16,
+     "ancho": 1653,
+     "alto": 2116,
+     "archivo": "p01_x16_1653x2116.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-01.jpg"
+  },
+  {
+   "hoja": 2,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "Pollito Anticuchero \nCombinación de pechuga de pollo con salsa de anticucho, \ncebolla, lechuga, pimiento y queso en pan ciabatta.\n25.00\n15.00\nBEEF STROGONOFF\nTrozos de lomo, champiñones y mozzarella con nuestra \nsalsa especial.\n28.00\n16.00\nPOLLO CLÁSICO\nFilete de pechuga de pollo a la plancha, queso, tomate y \nlechuga en pan ciabatta.\n19.50\nLOMO CAPRICCIO\nLomo ﬁleteado, aros de cebolla, tocino, \nqueso y lechuga en pan ciabatta.\n28.50\nLOMO PAMPERO\nLomo ﬁno, rodajas de palta, tomate, \nchimichurri picantón y queso en pan ciabatta.\n28.50\nPANCHO VILLA\nPechuga de pollo deshilachada, palta y tocino, servido sobre \npan ciabatta cubierto con queso derretido y mayonesa.\nCLUB SANDWICH\nJamón inglés, queso, pollo crocante, tocino, huevo, \nlechuga, tomate y mayonesa.\n28.00\n30.00\n18.00\n",
+   "bloques": [
+    {
+     "x0": 78.1,
+     "y0": 105.2,
+     "x1": 393.3,
+     "y1": 157.0,
+     "texto": "Pollito Anticuchero \nCombinación de pechuga de pollo con salsa de anticucho, \ncebolla, lechuga, pimiento y queso en pan ciabatta."
+    },
+    {
+     "x0": 420.9,
+     "y0": 105.2,
+     "x1": 530.6,
+     "y1": 123.6,
+     "texto": "25.00\n15.00"
+    },
+    {
+     "x0": 77.4,
+     "y0": 169.6,
+     "x1": 374.4,
+     "y1": 221.4,
+     "texto": "BEEF STROGONOFF\nTrozos de lomo, champiñones y mozzarella con nuestra \nsalsa especial."
+    },
+    {
+     "x0": 420.2,
+     "y0": 169.7,
+     "x1": 530.0,
+     "y1": 188.0,
+     "texto": "28.00\n16.00"
+    },
+    {
+     "x0": 77.7,
+     "y0": 233.3,
+     "x1": 380.6,
+     "y1": 285.1,
+     "texto": "POLLO CLÁSICO\nFilete de pechuga de pollo a la plancha, queso, tomate y \nlechuga en pan ciabatta."
+    },
+    {
+     "x0": 420.2,
+     "y0": 233.3,
+     "x1": 465.2,
+     "y1": 251.3,
+     "texto": "19.50"
+    },
+    {
+     "x0": 77.4,
+     "y0": 301.5,
+     "x1": 288.1,
+     "y1": 353.3,
+     "texto": "LOMO CAPRICCIO\nLomo ﬁleteado, aros de cebolla, tocino, \nqueso y lechuga en pan ciabatta."
+    },
+    {
+     "x0": 420.2,
+     "y0": 301.6,
+     "x1": 465.2,
+     "y1": 319.6,
+     "texto": "28.50"
+    },
+    {
+     "x0": 77.4,
+     "y0": 366.2,
+     "x1": 321.9,
+     "y1": 418.0,
+     "texto": "LOMO PAMPERO\nLomo ﬁno, rodajas de palta, tomate, \nchimichurri picantón y queso en pan ciabatta."
+    },
+    {
+     "x0": 420.2,
+     "y0": 366.3,
+     "x1": 465.2,
+     "y1": 384.3,
+     "texto": "28.50"
+    },
+    {
+     "x0": 420.2,
+     "y0": 431.3,
+     "x1": 530.0,
+     "y1": 449.7,
+     "texto": "30.00\n18.00"
+    },
+    {
+     "x0": 75.0,
+     "y0": 432.3,
+     "x1": 401.6,
+     "y1": 484.1,
+     "texto": "PANCHO VILLA\nPechuga de pollo deshilachada, palta y tocino, servido sobre \npan ciabatta cubierto con queso derretido y mayonesa."
+    },
+    {
+     "x0": 418.1,
+     "y0": 501.4,
+     "x1": 463.2,
+     "y1": 519.4,
+     "texto": "28.00"
+    },
+    {
+     "x0": 75.6,
+     "y0": 501.5,
+     "x1": 348.8,
+     "y1": 553.1,
+     "texto": "CLUB SANDWICH\nJamón inglés, queso, pollo crocante, tocino, huevo, \nlechuga, tomate y mayonesa."
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 191,
+     "ancho": 1076,
+     "alto": 748,
+     "archivo": "p02_x191_1076x748.png"
+    },
+    {
+     "xref": 190,
+     "ancho": 1076,
+     "alto": 748,
+     "archivo": "p02_x190_1076x748.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-02.jpg"
+  },
+  {
+   "hoja": 3,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "MOZZARELLA DE ACEITUNAS  ......................\nServido con aceitunas, trocitos de ají y cebollita china, cubierto con \nqueso mozzarella.\n29.50\n18.00\nHAMBURGUESA FRANCESA     ......................\nServida con lechuga, tomate, champiñones salteados y queso \nderretido.\n29.00\nMOZZARELLA DE POLLO   .................................\nPechuga de pollo deshilachada con tocino y mayonesa en pan de \nmolde, cubierto de queso mozzarella.\n22.00\n16.00\nLOMO SALTADO         .............................................\nLomo saltado a la criolla servido sobre pan ciabatta gratinado con \nqueso mozzarella.\n33.00\n21.50\nMOZZARELLA ESPECIAL   .................................\nPechuga de pollo, espárragos, champiñones y queso mozzarella\n25.00\n18.00\nPOLLO CROCANTE  .............................................\nEspinaca, tocino frito, pollo crocante y pasas con mayonesa de la casa \ny curry, servido en pan pita.\n24.00\nMIXTO CALIENTE       ............................................\nServido en pan de molde, mantequilla, jamón y queso derretido.\n18.00\nMIXTO COMPLETO    ............................................\nJamón, queso y huevo en pan de molde.\n15.00\nCROISSANT JAMÓN Y QUESO     .................\n16.50\nHAMBURGUESA CLÁSICA     ...........................\nServida con lechuga, tomate, aros de cebolla, tocino y queso \nderretido.\n27.50\n",
+   "bloques": [
+    {
+     "x0": 69.8,
+     "y0": 81.3,
+     "x1": 400.5,
+     "y1": 130.4,
+     "texto": "HAMBURGUESA CLÁSICA     ...........................\nServida con lechuga, tomate, aros de cebolla, tocino y queso \nderretido."
+    },
+    {
+     "x0": 412.8,
+     "y0": 81.8,
+     "x1": 457.9,
+     "y1": 99.8,
+     "texto": "27.50"
+    },
+    {
+     "x0": 69.8,
+     "y0": 139.4,
+     "x1": 402.6,
+     "y1": 185.8,
+     "texto": "HAMBURGUESA FRANCESA     ......................\nServida con lechuga, tomate, champiñones salteados y queso \nderretido."
+    },
+    {
+     "x0": 412.8,
+     "y0": 140.0,
+     "x1": 457.9,
+     "y1": 158.0,
+     "texto": "29.00"
+    },
+    {
+     "x0": 69.8,
+     "y0": 197.3,
+     "x1": 402.4,
+     "y1": 243.7,
+     "texto": "MOZZARELLA DE ACEITUNAS  ......................\nServido con aceitunas, trocitos de ají y cebollita china, cubierto con \nqueso mozzarella."
+    },
+    {
+     "x0": 412.6,
+     "y0": 197.4,
+     "x1": 522.4,
+     "y1": 215.8,
+     "texto": "29.50\n18.00"
+    },
+    {
+     "x0": 69.9,
+     "y0": 250.5,
+     "x1": 405.0,
+     "y1": 296.9,
+     "texto": "MOZZARELLA DE POLLO   .................................\nPechuga de pollo deshilachada con tocino y mayonesa en pan de \nmolde, cubierto de queso mozzarella."
+    },
+    {
+     "x0": 412.7,
+     "y0": 250.5,
+     "x1": 522.5,
+     "y1": 268.9,
+     "texto": "22.00\n16.00"
+    },
+    {
+     "x0": 412.7,
+     "y0": 305.1,
+     "x1": 522.4,
+     "y1": 323.7,
+     "texto": "25.00\n18.00"
+    },
+    {
+     "x0": 69.9,
+     "y0": 305.3,
+     "x1": 402.8,
+     "y1": 337.0,
+     "texto": "MOZZARELLA ESPECIAL   .................................\nPechuga de pollo, espárragos, champiñones y queso mozzarella"
+    },
+    {
+     "x0": 69.8,
+     "y0": 350.5,
+     "x1": 401.0,
+     "y1": 396.9,
+     "texto": "LOMO SALTADO         .............................................\nLomo saltado a la criolla servido sobre pan ciabatta gratinado con \nqueso mozzarella."
+    },
+    {
+     "x0": 412.6,
+     "y0": 350.6,
+     "x1": 523.0,
+     "y1": 369.5,
+     "texto": "33.00\n21.50"
+    },
+    {
+     "x0": 69.8,
+     "y0": 407.7,
+     "x1": 399.3,
+     "y1": 454.1,
+     "texto": "POLLO CROCANTE  .............................................\nEspinaca, tocino frito, pollo crocante y pasas con mayonesa de la casa \ny curry, servido en pan pita."
+    },
+    {
+     "x0": 412.6,
+     "y0": 407.7,
+     "x1": 457.6,
+     "y1": 425.7,
+     "texto": "24.00"
+    },
+    {
+     "x0": 70.2,
+     "y0": 464.2,
+     "x1": 398.5,
+     "y1": 495.9,
+     "texto": "MIXTO COMPLETO    ............................................\nJamón, queso y huevo en pan de molde."
+    },
+    {
+     "x0": 412.9,
+     "y0": 464.3,
+     "x1": 457.9,
+     "y1": 482.3,
+     "texto": "15.00"
+    },
+    {
+     "x0": 69.8,
+     "y0": 504.3,
+     "x1": 397.7,
+     "y1": 536.0,
+     "texto": "MIXTO CALIENTE       ............................................\nServido en pan de molde, mantequilla, jamón y queso derretido."
+    },
+    {
+     "x0": 412.6,
+     "y0": 504.3,
+     "x1": 457.6,
+     "y1": 522.3,
+     "texto": "18.00"
+    },
+    {
+     "x0": 69.4,
+     "y0": 544.4,
+     "x1": 457.2,
+     "y1": 562.9,
+     "texto": "CROISSANT JAMÓN Y QUESO     .................\n16.50"
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 686,
+     "ancho": 1656,
+     "alto": 1616,
+     "archivo": "p03_x686_1656x1616.png"
+    },
+    {
+     "xref": 685,
+     "ancho": 1656,
+     "alto": 1616,
+     "archivo": "p03_x685_1656x1616.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-03.jpg"
+  },
+  {
+   "hoja": 4,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "CROISSANT DE POLLO   \nPechuga de pollo, pecanas y mayonesa.\n20.00\n13.00\n8.50\n12.50\n9.50\n20.00\nSÁNDWICHES EN PAN DE MOLDE:\nPechuga de pollo deshilachada, mayonesa y apio en pan \nde molde.\nPOLLO Y APIO\n30.00\n24.00\n26.00\nCrepe relleno de lomo ﬁno y champiñones.\nCrepe relleno de pollo jugoso y champiñones salteados.\n",
+   "bloques": [
+    {
+     "x0": 410.9,
+     "y0": 96.4,
+     "x1": 455.9,
+     "y1": 114.4,
+     "texto": "20.00"
+    },
+    {
+     "x0": 80.0,
+     "y0": 98.8,
+     "x1": 296.1,
+     "y1": 131.0,
+     "texto": "CROISSANT DE POLLO   \nPechuga de pollo, pecanas y mayonesa."
+    },
+    {
+     "x0": 410.6,
+     "y0": 144.5,
+     "x1": 510.1,
+     "y1": 162.6,
+     "texto": "13.00\n8.50"
+    },
+    {
+     "x0": 81.2,
+     "y0": 146.6,
+     "x1": 299.6,
+     "y1": 161.0,
+     "texto": "SÁNDWICHES EN PAN DE MOLDE:"
+    },
+    {
+     "x0": 81.2,
+     "y0": 161.6,
+     "x1": 172.2,
+     "y1": 176.0,
+     "texto": "POLLO Y APIO"
+    },
+    {
+     "x0": 81.7,
+     "y0": 176.1,
+     "x1": 389.9,
+     "y1": 206.1,
+     "texto": "Pechuga de pollo deshilachada, mayonesa y apio en pan \nde molde."
+    },
+    {
+     "x0": 411.9,
+     "y0": 206.2,
+     "x1": 511.4,
+     "y1": 224.4,
+     "texto": "12.50\n9.50"
+    },
+    {
+     "x0": 411.3,
+     "y0": 319.0,
+     "x1": 456.3,
+     "y1": 337.0,
+     "texto": "20.00"
+    },
+    {
+     "x0": 411.3,
+     "y0": 364.5,
+     "x1": 456.3,
+     "y1": 382.5,
+     "texto": "26.00"
+    },
+    {
+     "x0": 410.7,
+     "y0": 434.4,
+     "x1": 455.8,
+     "y1": 452.4,
+     "texto": "30.00"
+    },
+    {
+     "x0": 79.8,
+     "y0": 458.6,
+     "x1": 306.3,
+     "y1": 471.0,
+     "texto": "Crepe relleno de lomo ﬁno y champiñones."
+    },
+    {
+     "x0": 411.3,
+     "y0": 474.4,
+     "x1": 456.3,
+     "y1": 492.4,
+     "texto": "24.00"
+    },
+    {
+     "x0": 79.2,
+     "y0": 497.6,
+     "x1": 376.3,
+     "y1": 509.9,
+     "texto": "Crepe relleno de pollo jugoso y champiñones salteados."
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 871,
+     "ancho": 1653,
+     "alto": 1479,
+     "archivo": "p04_x871_1653x1479.png"
+    },
+    {
+     "xref": 870,
+     "ancho": 1653,
+     "alto": 1479,
+     "archivo": "p04_x870_1653x1479.jpg"
+    },
+    {
+     "xref": 869,
+     "ancho": 900,
+     "alto": 901,
+     "archivo": "p04_x869_900x901.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-04.jpg"
+  },
+  {
+   "hoja": 5,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "25.00\n23.50\n20.00\n26.50\n",
+   "bloques": [
+    {
+     "x0": 462.9,
+     "y0": 114.6,
+     "x1": 508.0,
+     "y1": 132.6,
+     "texto": "25.00"
+    },
+    {
+     "x0": 462.5,
+     "y0": 168.4,
+     "x1": 507.6,
+     "y1": 186.4,
+     "texto": "26.50"
+    },
+    {
+     "x0": 464.2,
+     "y0": 220.9,
+     "x1": 509.2,
+     "y1": 238.9,
+     "texto": "20.00"
+    },
+    {
+     "x0": 464.3,
+     "y0": 251.7,
+     "x1": 509.4,
+     "y1": 269.7,
+     "texto": "23.50"
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 1049,
+     "ancho": 1670,
+     "alto": 1629,
+     "archivo": "p05_x1049_1670x1629.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-05.jpg"
+  },
+  {
+   "hoja": 6,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "34.00 20.00\n20.00\n27.00 20.00\n32.00 21.00\n34.00 20.00\n31.00 20.00\n29.00 21.00\n29.00\n21.00\n20.00\n12.00\n10.00\nLechuga, pollo, manzana picada, palta, queso paria, tocino\nchampiñones, tomate, huevo y choclo en vinagreta dijón. \n",
+   "bloques": [
+    {
+     "x0": 415.3,
+     "y0": 97.8,
+     "x1": 517.8,
+     "y1": 115.9,
+     "texto": "34.00 20.00"
+    },
+    {
+     "x0": 415.3,
+     "y0": 97.8,
+     "x1": 517.8,
+     "y1": 115.9,
+     "texto": "34.00 20.00"
+    },
+    {
+     "x0": 414.4,
+     "y0": 152.1,
+     "x1": 515.8,
+     "y1": 170.5,
+     "texto": "31.00 20.00"
+    },
+    {
+     "x0": 470.8,
+     "y0": 152.5,
+     "x1": 515.8,
+     "y1": 170.5,
+     "texto": "20.00"
+    },
+    {
+     "x0": 414.0,
+     "y0": 207.9,
+     "x1": 516.5,
+     "y1": 226.0,
+     "texto": "27.00 20.00"
+    },
+    {
+     "x0": 413.7,
+     "y0": 268.2,
+     "x1": 516.2,
+     "y1": 286.3,
+     "texto": "32.00 21.00"
+    },
+    {
+     "x0": 77.2,
+     "y0": 296.9,
+     "x1": 392.0,
+     "y1": 326.9,
+     "texto": "Lechuga, pollo, manzana picada, palta, queso paria, tocino\nchampiñones, tomate, huevo y choclo en vinagreta dijón."
+    },
+    {
+     "x0": 411.8,
+     "y0": 326.5,
+     "x1": 515.5,
+     "y1": 344.5,
+     "texto": "29.00 21.00"
+    },
+    {
+     "x0": 410.9,
+     "y0": 385.0,
+     "x1": 515.4,
+     "y1": 403.1,
+     "texto": "29.00\n21.00"
+    },
+    {
+     "x0": 467.3,
+     "y0": 454.0,
+     "x1": 512.5,
+     "y1": 513.8,
+     "texto": "20.00\n12.00\n10.00"
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 1192,
+     "ancho": 1653,
+     "alto": 1834,
+     "archivo": "p06_x1192_1653x1834.png"
+    },
+    {
+     "xref": 1191,
+     "ancho": 1653,
+     "alto": 1834,
+     "archivo": "p06_x1191_1653x1834.jpg"
+    },
+    {
+     "xref": 1190,
+     "ancho": 1661,
+     "alto": 1423,
+     "archivo": "p06_x1190_1661x1423.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-06.jpg"
+  },
+  {
+   "hoja": 7,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "21.00\n19.50\n20.00\n30.00\n32.50\n30.00\n",
+   "bloques": [
+    {
+     "x0": 461.7,
+     "y0": 110.6,
+     "x1": 506.8,
+     "y1": 128.6,
+     "texto": "21.00"
+    },
+    {
+     "x0": 460.5,
+     "y0": 163.0,
+     "x1": 505.5,
+     "y1": 181.0,
+     "texto": "19.50"
+    },
+    {
+     "x0": 461.3,
+     "y0": 228.0,
+     "x1": 506.4,
+     "y1": 246.0,
+     "texto": "20.00"
+    },
+    {
+     "x0": 460.5,
+     "y0": 303.4,
+     "x1": 505.5,
+     "y1": 321.4,
+     "texto": "30.00"
+    },
+    {
+     "x0": 460.9,
+     "y0": 360.0,
+     "x1": 505.9,
+     "y1": 378.0,
+     "texto": "32.50"
+    },
+    {
+     "x0": 461.7,
+     "y0": 413.0,
+     "x1": 506.8,
+     "y1": 431.0,
+     "texto": "30.00"
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 1367,
+     "ancho": 1653,
+     "alto": 1924,
+     "archivo": "p07_x1367_1653x1924.png"
+    },
+    {
+     "xref": 1366,
+     "ancho": 1653,
+     "alto": 1924,
+     "archivo": "p07_x1366_1653x1924.jpg"
+    },
+    {
+     "xref": 1377,
+     "ancho": 900,
+     "alto": 901,
+     "archivo": "p07_x1377_900x901.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-07.jpg"
+  },
+  {
+   "hoja": 8,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "15.00\n24.00\n26.50\n30.00\n32.50\n15.00\n21.50\n36.00\n35.50\n",
+   "bloques": [
+    {
+     "x0": 468.0,
+     "y0": 110.5,
+     "x1": 513.1,
+     "y1": 128.5,
+     "texto": "15.00"
+    },
+    {
+     "x0": 467.3,
+     "y0": 149.8,
+     "x1": 512.4,
+     "y1": 167.8,
+     "texto": "24.00"
+    },
+    {
+     "x0": 468.0,
+     "y0": 186.3,
+     "x1": 513.1,
+     "y1": 204.3,
+     "texto": "26.50"
+    },
+    {
+     "x0": 468.0,
+     "y0": 238.3,
+     "x1": 513.1,
+     "y1": 256.3,
+     "texto": "30.00"
+    },
+    {
+     "x0": 467.9,
+     "y0": 272.8,
+     "x1": 513.0,
+     "y1": 290.8,
+     "texto": "32.50"
+    },
+    {
+     "x0": 466.9,
+     "y0": 323.4,
+     "x1": 511.9,
+     "y1": 341.4,
+     "texto": "15.00"
+    },
+    {
+     "x0": 467.6,
+     "y0": 374.0,
+     "x1": 512.6,
+     "y1": 392.0,
+     "texto": "21.50"
+    },
+    {
+     "x0": 467.6,
+     "y0": 426.9,
+     "x1": 512.6,
+     "y1": 444.9,
+     "texto": "36.00"
+    },
+    {
+     "x0": 467.8,
+     "y0": 475.6,
+     "x1": 512.8,
+     "y1": 493.6,
+     "texto": "35.50"
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 1564,
+     "ancho": 1657,
+     "alto": 1054,
+     "archivo": "p08_x1564_1657x1054.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-08.jpg"
+  },
+  {
+   "hoja": 9,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "7.50\n10.50\n15.00\n17.00\n14.00\n15.00\n15.00\n",
+   "bloques": [
+    {
+     "x0": 475.7,
+     "y0": 112.3,
+     "x1": 520.7,
+     "y1": 130.3,
+     "texto": "15.00"
+    },
+    {
+     "x0": 476.7,
+     "y0": 164.5,
+     "x1": 521.7,
+     "y1": 182.5,
+     "texto": "15.00"
+    },
+    {
+     "x0": 475.1,
+     "y0": 231.3,
+     "x1": 520.1,
+     "y1": 249.3,
+     "texto": "15.00"
+    },
+    {
+     "x0": 473.2,
+     "y0": 287.5,
+     "x1": 518.2,
+     "y1": 305.5,
+     "texto": "17.00"
+    },
+    {
+     "x0": 473.1,
+     "y0": 342.1,
+     "x1": 518.1,
+     "y1": 360.1,
+     "texto": "14.00"
+    },
+    {
+     "x0": 513.1,
+     "y0": 595.4,
+     "x1": 558.1,
+     "y1": 638.4,
+     "texto": "7.50\n10.50"
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 1738,
+     "ancho": 1024,
+     "alto": 718,
+     "archivo": "p09_x1738_1024x718.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-09.jpg"
+  },
+  {
+   "hoja": 10,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "21.00\n7.00\n17.00\n19.00\n11.00\n",
+   "bloques": [
+    {
+     "x0": 473.0,
+     "y0": 122.9,
+     "x1": 516.7,
+     "y1": 140.9,
+     "texto": "11.00"
+    },
+    {
+     "x0": 413.7,
+     "y0": 123.2,
+     "x1": 458.8,
+     "y1": 141.2,
+     "texto": "17.00"
+    },
+    {
+     "x0": 413.3,
+     "y0": 170.5,
+     "x1": 458.4,
+     "y1": 188.5,
+     "texto": "19.00"
+    },
+    {
+     "x0": 412.8,
+     "y0": 252.5,
+     "x1": 457.9,
+     "y1": 270.5,
+     "texto": "21.00"
+    },
+    {
+     "x0": 412.1,
+     "y0": 339.7,
+     "x1": 447.1,
+     "y1": 357.7,
+     "texto": "7.00"
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 1863,
+     "ancho": 1666,
+     "alto": 1948,
+     "archivo": "p10_x1863_1666x1948.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-10.jpg"
+  },
+  {
+   "hoja": 11,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "Bebidas\nCalientes\nFrias\nMILKSHAKE CAPRICCIO \n( Con helado de fresa y mango)\n  \n16.00\n  1.00\nCosto de VASO\n",
+   "bloques": [
+    {
+     "x0": 80.0,
+     "y0": 98.8,
+     "x1": 199.9,
+     "y1": 134.7,
+     "texto": "Bebidas"
+    },
+    {
+     "x0": 80.0,
+     "y0": 170.0,
+     "x1": 173.5,
+     "y1": 194.2,
+     "texto": "Calientes"
+    },
+    {
+     "x0": 80.0,
+     "y0": 341.9,
+     "x1": 127.1,
+     "y1": 366.1,
+     "texto": "Frias"
+    },
+    {
+     "x0": 290.9,
+     "y0": 486.0,
+     "x1": 321.5,
+     "y1": 500.0,
+     "texto": "16.00"
+    },
+    {
+     "x0": 79.1,
+     "y0": 486.9,
+     "x1": 238.6,
+     "y1": 513.9,
+     "texto": "MILKSHAKE CAPRICCIO \n( Con helado de fresa y mango)"
+    },
+    {
+     "x0": 199.5,
+     "y0": 522.8,
+     "x1": 318.2,
+     "y1": 536.8,
+     "texto": "1.00\nCosto de VASO"
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 2130,
+     "ancho": 1668,
+     "alto": 2211,
+     "archivo": "p11_x2130_1668x2211.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-11.jpg"
+  },
+  {
+   "hoja": 12,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "10.00\n10.00\n13.00\n13.00\n12.00\n13.00\nS/.  11.00\n11.00\n",
+   "bloques": [
+    {
+     "x0": 309.0,
+     "y0": 145.2,
+     "x1": 354.1,
+     "y1": 182.6,
+     "texto": "10.00\n10.00"
+    },
+    {
+     "x0": 309.0,
+     "y0": 189.2,
+     "x1": 352.8,
+     "y1": 207.2,
+     "texto": "11.00"
+    },
+    {
+     "x0": 309.0,
+     "y0": 207.6,
+     "x1": 354.1,
+     "y1": 289.1,
+     "texto": "13.00\n13.00\n12.00\n13.00"
+    },
+    {
+     "x0": 301.6,
+     "y0": 403.6,
+     "x1": 377.7,
+     "y1": 421.6,
+     "texto": "S/.  11.00"
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 2223,
+     "ancho": 1766,
+     "alto": 1634,
+     "archivo": "p12_x2223_1766x1634.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-12.jpg"
+  },
+  {
+   "hoja": 13,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "Expreso                        \nExpreso Especial           \nAmericano                   \nCapuccino (*)\nIntikoffee\nCafé Late\nVainilla Coffee\nCaramel Macciato\n4.50\n5.00       \n5.00\n 7.00\n8.00\n7.00\n8.00\n8.00\n6.00\n6.50\n7.00\n9.00\n11.00\n10.00\n11.00\n10.00\n8.00\n10.50\n13.00\n13.00\n13.00\n13.00\nCafé Moca\nCafé Menta\nCafé Irlandés\nCafé Peruano\nCafé c/baileys\nCafé c/Spice Berry Latte\nCafé c/Raspberry Latte\nChocolate Caliente\n8.00\n8.00\n8.00\n8.00\n8.00\n8.00\n8.00\n7.00\n10.00\n11.00\n11.00\n11.00\n11.00\n11.00\n11.00\n9.00\n13.00\n13.00\n13.00\n13.00\n13.00\n13.00\n13.00\n12.00\nCALIENTES\nPEQUEÑO\n230 ml\nMEDIANO\n350 ml\nGRANDE\n470 ml\nPEQUEÑO\n230 ml \nMEDIANO\n350 ml\nGRANDE\n470 ml\n(*)\n (CREMA) + 2.50\n Adicional\n",
+   "bloques": [
+    {
+     "x0": 59.3,
+     "y0": 65.1,
+     "x1": 178.5,
+     "y1": 100.6,
+     "texto": "CALIENTES"
+    },
+    {
+     "x0": 173.3,
+     "y0": 127.4,
+     "x1": 249.4,
+     "y1": 150.2,
+     "texto": "230 ml\nMEDIANO"
+    },
+    {
+     "x0": 217.1,
+     "y0": 127.4,
+     "x1": 287.0,
+     "y1": 149.6,
+     "texto": "350 ml\nGRANDE"
+    },
+    {
+     "x0": 437.4,
+     "y0": 127.4,
+     "x1": 513.5,
+     "y1": 150.2,
+     "texto": "230 ml \nMEDIANO"
+    },
+    {
+     "x0": 481.3,
+     "y0": 127.4,
+     "x1": 551.2,
+     "y1": 149.6,
+     "texto": "350 ml\nGRANDE"
+    },
+    {
+     "x0": 167.6,
+     "y0": 128.0,
+     "x1": 205.9,
+     "y1": 138.1,
+     "texto": "PEQUEÑO"
+    },
+    {
+     "x0": 256.9,
+     "y0": 128.0,
+     "x1": 470.0,
+     "y1": 149.6,
+     "texto": "470 ml\nPEQUEÑO"
+    },
+    {
+     "x0": 521.1,
+     "y0": 139.5,
+     "x1": 548.0,
+     "y1": 149.6,
+     "texto": "470 ml"
+    },
+    {
+     "x0": 435.5,
+     "y0": 159.9,
+     "x1": 457.5,
+     "y1": 192.0,
+     "texto": "8.00\n8.00"
+    },
+    {
+     "x0": 479.4,
+     "y0": 159.9,
+     "x1": 507.7,
+     "y1": 192.0,
+     "texto": "10.00\n11.00"
+    },
+    {
+     "x0": 515.1,
+     "y0": 160.0,
+     "x1": 543.4,
+     "y1": 192.2,
+     "texto": "13.00\n13.00"
+    },
+    {
+     "x0": 48.6,
+     "y0": 160.2,
+     "x1": 162.2,
+     "y1": 173.2,
+     "texto": "Expreso"
+    },
+    {
+     "x0": 172.1,
+     "y0": 160.2,
+     "x1": 216.1,
+     "y1": 192.4,
+     "texto": "4.50\n5.00"
+    },
+    {
+     "x0": 216.0,
+     "y0": 160.2,
+     "x1": 238.0,
+     "y1": 192.4,
+     "texto": "6.00\n6.50"
+    },
+    {
+     "x0": 312.1,
+     "y0": 160.6,
+     "x1": 363.6,
+     "y1": 173.6,
+     "texto": "Café Moca"
+    },
+    {
+     "x0": 48.6,
+     "y0": 179.5,
+     "x1": 164.3,
+     "y1": 192.5,
+     "texto": "Expreso Especial"
+    },
+    {
+     "x0": 312.1,
+     "y0": 179.8,
+     "x1": 366.3,
+     "y1": 192.8,
+     "texto": "Café Menta"
+    },
+    {
+     "x0": 435.5,
+     "y0": 198.4,
+     "x1": 457.5,
+     "y1": 211.4,
+     "texto": "8.00"
+    },
+    {
+     "x0": 479.4,
+     "y0": 198.4,
+     "x1": 507.7,
+     "y1": 211.4,
+     "texto": "11.00"
+    },
+    {
+     "x0": 515.1,
+     "y0": 198.5,
+     "x1": 543.4,
+     "y1": 211.5,
+     "texto": "13.00"
+    },
+    {
+     "x0": 172.1,
+     "y0": 198.8,
+     "x1": 194.1,
+     "y1": 211.7,
+     "texto": "5.00"
+    },
+    {
+     "x0": 216.0,
+     "y0": 198.8,
+     "x1": 238.0,
+     "y1": 211.7,
+     "texto": "7.00"
+    },
+    {
+     "x0": 48.6,
+     "y0": 198.9,
+     "x1": 159.9,
+     "y1": 211.9,
+     "texto": "Americano"
+    },
+    {
+     "x0": 257.3,
+     "y0": 198.9,
+     "x1": 279.3,
+     "y1": 211.9,
+     "texto": "8.00"
+    },
+    {
+     "x0": 312.1,
+     "y0": 199.3,
+     "x1": 374.4,
+     "y1": 212.3,
+     "texto": "Café Irlandés"
+    },
+    {
+     "x0": 435.5,
+     "y0": 218.0,
+     "x1": 457.5,
+     "y1": 231.0,
+     "texto": "8.00"
+    },
+    {
+     "x0": 479.4,
+     "y0": 218.0,
+     "x1": 507.7,
+     "y1": 231.0,
+     "texto": "11.00"
+    },
+    {
+     "x0": 515.1,
+     "y0": 218.2,
+     "x1": 543.4,
+     "y1": 231.2,
+     "texto": "13.00"
+    },
+    {
+     "x0": 169.1,
+     "y0": 218.4,
+     "x1": 194.2,
+     "y1": 231.4,
+     "texto": "7.00"
+    },
+    {
+     "x0": 216.0,
+     "y0": 218.4,
+     "x1": 238.0,
+     "y1": 231.4,
+     "texto": "9.00"
+    },
+    {
+     "x0": 251.7,
+     "y0": 218.5,
+     "x1": 280.0,
+     "y1": 231.5,
+     "texto": "10.50"
+    },
+    {
+     "x0": 48.6,
+     "y0": 218.6,
+     "x1": 117.0,
+     "y1": 231.6,
+     "texto": "Capuccino (*)"
+    },
+    {
+     "x0": 312.1,
+     "y0": 219.0,
+     "x1": 376.3,
+     "y1": 232.0,
+     "texto": "Café Peruano"
+    },
+    {
+     "x0": 435.5,
+     "y0": 237.7,
+     "x1": 457.5,
+     "y1": 250.6,
+     "texto": "8.00"
+    },
+    {
+     "x0": 479.4,
+     "y0": 237.7,
+     "x1": 507.7,
+     "y1": 250.6,
+     "texto": "11.00"
+    },
+    {
+     "x0": 515.1,
+     "y0": 237.8,
+     "x1": 543.4,
+     "y1": 250.8,
+     "texto": "13.00"
+    },
+    {
+     "x0": 312.1,
+     "y0": 238.7,
+     "x1": 379.5,
+     "y1": 251.7,
+     "texto": "Café c/baileys"
+    },
+    {
+     "x0": 172.1,
+     "y0": 238.8,
+     "x1": 194.1,
+     "y1": 251.8,
+     "texto": "8.00"
+    },
+    {
+     "x0": 209.7,
+     "y0": 238.8,
+     "x1": 237.9,
+     "y1": 251.8,
+     "texto": "11.00"
+    },
+    {
+     "x0": 251.6,
+     "y0": 238.9,
+     "x1": 279.9,
+     "y1": 251.9,
+     "texto": "13.00"
+    },
+    {
+     "x0": 48.6,
+     "y0": 239.2,
+     "x1": 92.1,
+     "y1": 252.2,
+     "texto": "Intikoffee"
+    },
+    {
+     "x0": 435.5,
+     "y0": 257.3,
+     "x1": 457.5,
+     "y1": 270.3,
+     "texto": "8.00"
+    },
+    {
+     "x0": 479.4,
+     "y0": 257.3,
+     "x1": 507.7,
+     "y1": 270.3,
+     "texto": "11.00"
+    },
+    {
+     "x0": 515.1,
+     "y0": 257.4,
+     "x1": 543.4,
+     "y1": 270.4,
+     "texto": "13.00"
+    },
+    {
+     "x0": 172.1,
+     "y0": 258.4,
+     "x1": 194.1,
+     "y1": 271.4,
+     "texto": "7.00"
+    },
+    {
+     "x0": 210.0,
+     "y0": 258.4,
+     "x1": 238.3,
+     "y1": 271.4,
+     "texto": "10.00"
+    },
+    {
+     "x0": 312.1,
+     "y0": 258.4,
+     "x1": 422.5,
+     "y1": 271.4,
+     "texto": "Café c/Spice Berry Latte"
+    },
+    {
+     "x0": 251.7,
+     "y0": 258.6,
+     "x1": 280.0,
+     "y1": 271.5,
+     "texto": "13.00"
+    },
+    {
+     "x0": 48.6,
+     "y0": 258.9,
+     "x1": 93.7,
+     "y1": 271.9,
+     "texto": "Café Late"
+    },
+    {
+     "x0": 435.5,
+     "y0": 276.9,
+     "x1": 457.5,
+     "y1": 289.9,
+     "texto": "8.00"
+    },
+    {
+     "x0": 479.4,
+     "y0": 276.9,
+     "x1": 507.7,
+     "y1": 289.9,
+     "texto": "11.00"
+    },
+    {
+     "x0": 515.1,
+     "y0": 277.1,
+     "x1": 543.4,
+     "y1": 290.0,
+     "texto": "13.00"
+    },
+    {
+     "x0": 172.1,
+     "y0": 278.0,
+     "x1": 194.1,
+     "y1": 291.0,
+     "texto": "8.00"
+    },
+    {
+     "x0": 209.6,
+     "y0": 278.0,
+     "x1": 237.8,
+     "y1": 291.0,
+     "texto": "11.00"
+    },
+    {
+     "x0": 312.1,
+     "y0": 278.1,
+     "x1": 416.6,
+     "y1": 291.1,
+     "texto": "Café c/Raspberry Latte"
+    },
+    {
+     "x0": 251.9,
+     "y0": 278.2,
+     "x1": 280.2,
+     "y1": 291.2,
+     "texto": "13.00"
+    },
+    {
+     "x0": 48.6,
+     "y0": 278.6,
+     "x1": 115.9,
+     "y1": 291.6,
+     "texto": "Vainilla Coffee"
+    },
+    {
+     "x0": 312.1,
+     "y0": 297.6,
+     "x1": 400.9,
+     "y1": 310.6,
+     "texto": "Chocolate Caliente"
+    },
+    {
+     "x0": 172.1,
+     "y0": 297.7,
+     "x1": 194.1,
+     "y1": 310.6,
+     "texto": "8.00"
+    },
+    {
+     "x0": 210.4,
+     "y0": 297.7,
+     "x1": 238.7,
+     "y1": 310.6,
+     "texto": "10.00"
+    },
+    {
+     "x0": 435.5,
+     "y0": 297.7,
+     "x1": 457.5,
+     "y1": 310.7,
+     "texto": "7.00"
+    },
+    {
+     "x0": 485.3,
+     "y0": 297.7,
+     "x1": 507.3,
+     "y1": 310.7,
+     "texto": "9.00"
+    },
+    {
+     "x0": 251.3,
+     "y0": 297.8,
+     "x1": 279.6,
+     "y1": 310.8,
+     "texto": "13.00"
+    },
+    {
+     "x0": 515.1,
+     "y0": 297.9,
+     "x1": 543.4,
+     "y1": 310.9,
+     "texto": "12.00"
+    },
+    {
+     "x0": 48.6,
+     "y0": 298.3,
+     "x1": 135.2,
+     "y1": 311.3,
+     "texto": "Caramel Macciato"
+    },
+    {
+     "x0": 80.5,
+     "y0": 342.1,
+     "x1": 255.1,
+     "y1": 356.2,
+     "texto": "(*)\n (CREMA) + 2.50\n Adicional"
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 2418,
+     "ancho": 1671,
+     "alto": 1648,
+     "archivo": "p13_x2418_1671x1648.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-13.jpg"
+  },
+  {
+   "hoja": 14,
+   "ancho_pt": 595.3,
+   "alto_pt": 841.9,
+   "texto_plano": "FRAPPUCCINO\nIntifraps\nMoca\nVainilla\nCaramel\nChocolate Chip\nCookies and Cream\nMoca Menta\nTentación (Baileys/whisky)\n10.00\n10.00\n10.00\n10.00\n10.00\n10.00\n10.00\n10.00\n12.00\n12.00\n12.00\n12.00\n12.00\n12.00\n12.00\n12.00\n14.00\n14.00\n14.00\n14.00\n14.00\n14.00\n14.00\n14.00\nAfogato\nExpreso\nMenta\nSpice Berry (Cereza)\nRaspberry (Frutos rojos)\nBanana\nMango\n10.00\n10.00\n10.00\n10.00\n10.00\n10.00\n10.00\n12.00\n12.00\n12.00\n12.00\n12.00\n12.00\n12.00\n14.00\n14.00\n14.00\n14.00\n14.00\n14.00\n14.00\nMEDIANO\n350 ml\nGRANDE\n470.ml\nGIGANTE\n590 ml\nMEDIANO\n350 ml\nGRANDE\n470.ml\nGIGANTE\n590 ml\n(CALIENTES Y FRÍOS)\nEspecial (Frutos secos)\nIce Tea Clásico\nSpiceberry (Cereza)\nPassion Fruit (Maracuya)\nRaspberry (Frutos rojos)\n6.50\n8.00\n8.00\n8.00\n10.00\n8.00\n10.00\n10.00\n10.00\nTÉ\nMEDIANO\n350.ml\nGRANDE\n470 ml\n",
+   "bloques": [
+    {
+     "x0": 59.3,
+     "y0": 65.8,
+     "x1": 215.3,
+     "y1": 101.3,
+     "texto": "FRAPPUCCINO"
+    },
+    {
+     "x0": 172.9,
+     "y0": 110.7,
+     "x1": 245.0,
+     "y1": 130.6,
+     "texto": "350 ml\nGRANDE"
+    },
+    {
+     "x0": 214.9,
+     "y0": 110.7,
+     "x1": 288.7,
+     "y1": 130.9,
+     "texto": "470.ml\nGIGANTE"
+    },
+    {
+     "x0": 436.8,
+     "y0": 110.7,
+     "x1": 508.9,
+     "y1": 130.6,
+     "texto": "350 ml\nGRANDE"
+    },
+    {
+     "x0": 478.8,
+     "y0": 110.7,
+     "x1": 552.6,
+     "y1": 130.9,
+     "texto": "470.ml\nGIGANTE"
+    },
+    {
+     "x0": 167.6,
+     "y0": 111.3,
+     "x1": 205.2,
+     "y1": 121.4,
+     "texto": "MEDIANO"
+    },
+    {
+     "x0": 257.8,
+     "y0": 111.3,
+     "x1": 469.1,
+     "y1": 129.8,
+     "texto": "590 ml\nMEDIANO"
+    },
+    {
+     "x0": 521.6,
+     "y0": 119.7,
+     "x1": 548.5,
+     "y1": 129.8,
+     "texto": "590 ml"
+    },
+    {
+     "x0": 47.8,
+     "y0": 134.5,
+     "x1": 165.7,
+     "y1": 281.8,
+     "texto": "Intifraps\nMoca\nVainilla\nCaramel\nChocolate Chip\nCookies and Cream\nMoca Menta\nTentación (Baileys/whisky)"
+    },
+    {
+     "x0": 172.5,
+     "y0": 134.5,
+     "x1": 200.8,
+     "y1": 281.1,
+     "texto": "10.00\n10.00\n10.00\n10.00\n10.00\n10.00\n10.00\n10.00"
+    },
+    {
+     "x0": 216.4,
+     "y0": 134.5,
+     "x1": 244.7,
+     "y1": 281.1,
+     "texto": "12.00\n12.00\n12.00\n12.00\n12.00\n12.00\n12.00\n12.00"
+    },
+    {
+     "x0": 253.7,
+     "y0": 134.6,
+     "x1": 282.0,
+     "y1": 281.1,
+     "texto": "14.00\n14.00\n14.00\n14.00\n14.00\n14.00\n14.00\n14.00"
+    },
+    {
+     "x0": 436.7,
+     "y0": 135.2,
+     "x1": 465.0,
+     "y1": 262.6,
+     "texto": "10.00\n10.00\n10.00\n10.00\n10.00\n10.00\n10.00"
+    },
+    {
+     "x0": 480.6,
+     "y0": 135.2,
+     "x1": 508.9,
+     "y1": 262.6,
+     "texto": "12.00\n12.00\n12.00\n12.00\n12.00\n12.00\n12.00"
+    },
+    {
+     "x0": 517.8,
+     "y0": 135.2,
+     "x1": 546.1,
+     "y1": 262.7,
+     "texto": "14.00\n14.00\n14.00\n14.00\n14.00\n14.00\n14.00"
+    },
+    {
+     "x0": 312.0,
+     "y0": 136.0,
+     "x1": 430.1,
+     "y1": 264.0,
+     "texto": "Afogato\nExpreso\nMenta\nSpice Berry (Cereza)\nRaspberry (Frutos rojos)\nBanana\nMango"
+    },
+    {
+     "x0": 189.9,
+     "y0": 305.7,
+     "x1": 216.0,
+     "y1": 341.2,
+     "texto": "TÉ"
+    },
+    {
+     "x0": 227.6,
+     "y0": 315.0,
+     "x1": 369.7,
+     "y1": 336.8,
+     "texto": "(CALIENTES Y FRÍOS)"
+    },
+    {
+     "x0": 339.9,
+     "y0": 340.3,
+     "x1": 377.5,
+     "y1": 350.4,
+     "texto": "MEDIANO"
+    },
+    {
+     "x0": 345.3,
+     "y0": 340.4,
+     "x1": 418.0,
+     "y1": 360.5,
+     "texto": "350.ml\nGRANDE"
+    },
+    {
+     "x0": 387.9,
+     "y0": 349.4,
+     "x1": 414.8,
+     "y1": 359.5,
+     "texto": "470 ml"
+    },
+    {
+     "x0": 177.3,
+     "y0": 362.6,
+     "x1": 297.4,
+     "y1": 452.3,
+     "texto": "Especial (Frutos secos)\nIce Tea Clásico\nSpiceberry (Cereza)\nPassion Fruit (Maracuya)\nRaspberry (Frutos rojos)"
+    },
+    {
+     "x0": 388.4,
+     "y0": 362.6,
+     "x1": 416.7,
+     "y1": 393.9,
+     "texto": "10.00\n8.00"
+    },
+    {
+     "x0": 343.1,
+     "y0": 382.0,
+     "x1": 365.1,
+     "y1": 452.2,
+     "texto": "6.50\n8.00\n8.00\n8.00"
+    },
+    {
+     "x0": 388.4,
+     "y0": 400.7,
+     "x1": 416.7,
+     "y1": 451.9,
+     "texto": "10.00\n10.00\n10.00"
+    }
+   ],
+   "imagenes": [
+    {
+     "xref": 2561,
+     "ancho": 1675,
+     "alto": 1777,
+     "archivo": "p14_x2561_1675x1777.jpg"
+    }
+   ],
+   "render": "hojas-render/hoja-14.jpg"
+  }
+ ]
+}

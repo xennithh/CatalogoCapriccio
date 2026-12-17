@@ -1,0 +1,1051 @@
+/* ============================================================
+   Capriccio · Carta de comidas — versión impresa A4
+   Paleta: rosa palo (logo de Facebook), crema, vino, oro viejo
+   y acuarelas. Fondo con fotos grandes y tenues de platos,
+   orientadas según el espacio de cada hoja, y marca de agua del
+   logotipo manuscrito.
+   ============================================================ */
+
+@font-face {
+  font-family: "Pinyon";
+  src: url("assets/fuentes/PinyonScript-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Questrial";
+  src: url("assets/fuentes/Questrial.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Cormorant";
+  src: url("assets/fuentes/CormorantGaramond.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Cormorant";
+  src: url("assets/fuentes/CormorantGaramond-Italic.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Cormorant SC";
+  src: url("assets/fuentes/CormorantSC-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Cormorant SC";
+  src: url("assets/fuentes/CormorantSC-Medium.ttf") format("truetype");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Cormorant SC";
+  src: url("assets/fuentes/CormorantSC-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+}
+
+:root {
+  --crema: #fae5ec;
+  --papel: #fffaf5;
+  --tinta: #38232c;
+  --muted: #5a3e4a;
+  --vino: #8a2e44;
+  --vino-osc: #6c2134;
+  --rosa: #c4868f;
+  --oro: #b08a57;
+  --linea: rgba(122, 62, 84, 0.24);
+  --linea-fuerte: rgba(122, 62, 84, 0.4);
+}
+
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: "Questrial", sans-serif;
+  color: var(--tinta);
+  background: #d8d2c8;
+}
+
+.hoja {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: var(--crema);
+  break-after: page;
+  page-break-after: always;
+  color: var(--tinta);
+}
+.hoja:last-child { break-after: auto; page-break-after: auto; }
+
+@media screen {
+  body { padding: 10mm 0 16mm; }
+  .hoja {
+    margin: 0 auto 9mm;
+    box-shadow: 0 4mm 14mm rgba(40, 25, 15, 0.28);
+  }
+}
+
+/* ---------------- Decoración botánica ---------------- */
+.deco {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.deco-ramo { width: 56mm; height: auto; }
+.deco-hojas { width: 42mm; height: auto; }
+
+.izq .deco-hojas { right: -5mm; top: -6mm; transform: scaleX(-1); opacity: 0.8; }
+.der .deco-hojas { left: -5mm; top: -6mm; opacity: 0.8; }
+.izq .deco-ramo { left: -9mm; bottom: -9mm; }
+.der .deco-ramo { right: -9mm; bottom: -9mm; transform: scaleX(-1); }
+
+.flor-suelta { position: absolute; z-index: 0; pointer-events: none; height: auto; }
+
+/* Fotos de platos como fondo grande y tenue de cada hoja */
+.foto-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.foto-fondo img {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;
+}
+
+/* Cada foto nace en la línea central con fundido (sin corte visible) y
+   sangra por el borde exterior de su mitad: .ff-a = mitad izquierda,
+   .ff-b = mitad derecha. */
+.foto-fondo .ff-a { right: 50%; }
+.foto-fondo .ff-b { left: 50%; }
+
+/* Portada: fotos en la franja inferior, sin pasar bajo el texto */
+.portada .ff-a { top: 196mm; width: 142mm; }
+.portada .ff-b { top: 168mm; width: 104mm; }
+
+/* P2 · izquierda: brunch vertical izq, café-libro vertical der */
+.p2 .ff-a { top: 152mm; width: 112mm; }
+.p2 .ff-b { top: 166mm; width: 108mm; }
+
+/* P3 · derecha: cafés vertical izq, pizza vertical der */
+.p3 .ff-a { top: 158mm; width: 104mm; }
+.p3 .ff-b { top: 128mm; width: 112mm; }
+
+/* P4 · izquierda: jugos vertical izq, ensalada vertical der */
+.p4 .ff-a { top: 160mm; width: 112mm; }
+.p4 .ff-b { top: 148mm; width: 108mm; }
+
+/* P5 · derecha: copas vertical izq, postres vertical der */
+.p5 .ff-a { top: 132mm; width: 108mm; }
+.p5 .ff-b { top: 142mm; width: 112mm; }
+
+/* P6 · izquierda: bebidas vertical izq, jugos vertical der */
+.p6 .ff-a { top: 152mm; width: 110mm; }
+.p6 .ff-b { top: 162mm; width: 110mm; }
+
+/* P7 · derecha: café-libro vertical izq, cafés vertical der (grandes) */
+.p7 .ff-a { top: 130mm; width: 140mm; }
+.p7 .ff-b { top: 142mm; width: 140mm; }
+
+/* Contraportada: café-libro vertical izq, postres vertical der */
+.contra .ff-a { top: 160mm; width: 110mm; }
+.contra .ff-b { top: 150mm; width: 110mm; }
+
+/* Marca de agua: logotipo manuscrito en grande, muy suave */
+.marca-agua {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132mm;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  opacity: 0.065;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------------- Cuerpo y rejilla ---------------- */
+.cuerpo-hoja {
+  position: absolute;
+  inset: 13mm 15mm 15mm 15mm;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+.rejilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  flex: 1;
+  min-height: 0;
+}
+.col { min-width: 0; padding-right: 4.6mm; }
+.col + .col {
+  border-left: 0.25pt solid var(--linea);
+  padding-left: 4.6mm;
+  padding-right: 0;
+}
+
+/* ---------------- Cabecera de sección ---------------- */
+.bloque { --pw: 20mm; --n: 1; }
+.bloque + .bloque { margin-top: 6.5mm; }
+
+.cab { margin-bottom: 1.5mm; }
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 1.8mm;
+  margin: 0 0 1.5mm;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 500;
+  font-size: 8.8pt;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--vino);
+  line-height: 1;
+}
+.k-num {
+  font-family: "Pinyon", cursive;
+  font-size: 21pt;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vino);
+  line-height: 0.7;
+  margin-top: -0.6mm;
+}
+.k-line {
+  display: inline-block;
+  width: 6mm;
+  height: 0.35pt;
+  background: var(--oro);
+  margin-right: 0.6mm;
+}
+.cab h2 {
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 600;
+  font-size: 29pt;
+  line-height: 1.0;
+  letter-spacing: 0.03em;
+  color: var(--tinta);
+  margin: 0;
+  text-wrap: balance;
+}
+.cab-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 3.5mm;
+  margin-top: 1.6mm;
+}
+.nota {
+  margin: 0;
+  font-family: "Cormorant", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 9.8pt;
+  line-height: 1.3;
+  letter-spacing: 0.015em;
+  color: var(--muted);
+  max-width: 62mm;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(var(--n), var(--pw));
+  text-align: center;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 500;
+  font-size: 7.4pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vino);
+  flex-shrink: 0;
+  line-height: 1.15;
+  padding-bottom: 0.3mm;
+}
+.cols small {
+  display: block;
+  font-family: "Cormorant", serif;
+  font-style: italic;
+  font-size: 6.4pt;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: var(--muted);
+  margin-top: 0.15mm;
+}
+.filete {
+  position: relative;
+  height: 0;
+  border-top: 0.55pt solid var(--oro);
+  margin-top: 2.2mm;
+  opacity: 0.9;
+}
+.filete::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.75mm;
+  width: 1.5mm;
+  height: 1.5mm;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--oro);
+}
+
+/* ---------------- Lista de platos ---------------- */
+.lista { margin-top: 0.4mm; }
+
+.grupo {
+  display: flex;
+  align-items: center;
+  gap: 2.2mm;
+  margin: 3.4mm 0 0.6mm;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 600;
+  font-size: 12.2pt;
+  letter-spacing: 0.16em;
+  line-height: 1.1;
+  color: var(--vino);
+}
+.grupo::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  border-top: 0.25pt solid var(--linea);
+}
+.g-precio { order: 2; display: inline-flex; align-items: baseline; }
+.g-precio .monto {
+  font-size: 13pt;
+  font-weight: 500;
+  color: var(--vino-osc);
+}
+.g-precio .monto .cur { font-size: 0.46em; opacity: 0.72; }
+.g-precio .monto .dec { font-size: 0.5em; }
+.grupo:first-child { margin-top: 1.5mm; }
+
+.plato {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 2.8mm;
+  padding: 2.1mm 0 2.0mm;
+  border-bottom: 0.25pt dotted rgba(122, 62, 84, 0.2);
+}
+.plato:last-child { border-bottom: 0; }
+
+.plato h3 {
+  margin: 0;
+  font-family: "Cormorant", serif;
+  font-weight: 600;
+  font-size: 13.8pt;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  color: var(--tinta);
+}
+.desc {
+  margin: 0.7mm 0 0;
+  font-family: "Cormorant", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 9pt;
+  line-height: 1.24;
+  letter-spacing: 0.012em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.precios {
+  display: grid;
+  grid-template-columns: repeat(var(--n), var(--pw));
+  text-align: center;
+  padding-top: 0.35mm;
+}
+.precio { display: block; }
+/* Precio: serifa fina del catálogo de tortas (S/ pequeño, número grande) */
+.monto {
+  font-family: "Cormorant", serif;
+  font-weight: 500;
+  font-size: 18pt;
+  line-height: 1;
+  letter-spacing: 0.035em;
+  color: var(--vino-osc);
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.monto .cur {
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-size: 0.48em;
+  font-weight: 500;
+  color: var(--vino);
+  opacity: 0.7;
+  margin-right: 0.9mm;
+  letter-spacing: 0.16em;
+}
+.monto .dec {
+  font-size: 0.52em;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 0.2mm;
+  font-weight: 500;
+}
+.monto.vacio { color: var(--muted); opacity: 0.5; font-weight: 500; }
+
+.plato.extra h3 {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 13.2pt;
+}
+.plato.extra .monto { color: var(--vino); opacity: 0.9; font-size: 15.5pt; }
+.plato.extra .monto .cur { color: var(--vino); opacity: 0.9; }
+
+/* Tarjetas destacadas dentro de su grupo */
+.dock {
+  margin: 2mm 0 1.4mm;
+  padding: 2.8mm 3.4mm 2.4mm;
+  background: rgba(255, 250, 245, 0.62);
+  border: 0.35pt solid rgba(138, 46, 68, 0.3);
+  border-radius: 2mm;
+  position: relative;
+}
+.dock::before {
+  content: "";
+  position: absolute;
+  inset: 1mm;
+  border: 0.3pt solid rgba(176, 138, 87, 0.42);
+  border-radius: 1.2mm;
+  pointer-events: none;
+}
+.dock-kicker {
+  margin: 0 0 1.4mm;
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 600;
+  font-size: 11pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vino);
+  line-height: 1.1;
+}
+.dock-kicker::after {
+  content: "";
+  flex: 1;
+  border-top: 0.25pt solid var(--linea);
+}
+.dock-item + .dock-item { margin-top: 0.8mm; }
+.dock-linea { display: flex; align-items: baseline; }
+.dock-nombre {
+  font-family: "Cormorant", serif;
+  font-weight: 600;
+  font-size: 12.6pt;
+  letter-spacing: 0.015em;
+  color: var(--tinta);
+}
+.dock-puntos {
+  flex: 1;
+  border-bottom: 0.3pt dotted rgba(122, 62, 84, 0.45);
+  margin: 0 1.6mm;
+  transform: translateY(-0.6mm);
+}
+.dock-precio { white-space: nowrap; }
+.dock-precio .monto {
+  font-size: 14.5pt;
+  font-weight: 500;
+  color: var(--vino-osc);
+}
+.dock-precio .monto .cur { font-size: 0.46em; opacity: 0.72; }
+.dock-precio .monto .dec { font-size: 0.5em; }
+.dock-sep { color: var(--rosa); margin: 0 0.6mm; font-size: 9pt; }
+.dock-desc {
+  margin: 0.3mm 0 0;
+  font-family: "Cormorant", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 8.8pt;
+  color: var(--muted);
+}
+
+/* Destacado 12 · Descartables (Para llevar) */
+.dock-llevar {
+  margin-top: 8mm;
+  padding: 6mm 5.6mm 4.8mm;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 250, 245, 0.85), rgba(250, 229, 236, 0.35) 72%),
+    rgba(255, 250, 245, 0.4);
+  border: 0.45pt solid rgba(138, 46, 68, 0.4);
+  border-radius: 2.6mm;
+  position: relative;
+  text-align: center;
+  color: var(--tinta);
+}
+.dock-llevar::before {
+  content: "";
+  position: absolute;
+  inset: 1.3mm;
+  border: 0.3pt solid rgba(176, 138, 87, 0.55);
+  border-radius: 1.8mm;
+  pointer-events: none;
+}
+.dl-num {
+  display: block;
+  font-family: "Pinyon", cursive;
+  font-size: 40pt;
+  line-height: 0.8;
+  color: var(--vino);
+  margin: 0 0 1.8mm;
+}
+.dl-kicker {
+  margin: 0 0 0.8mm;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 600;
+  font-size: 7.4pt;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--vino);
+  line-height: 1;
+}
+.dl-titulo {
+  margin: 0 0 1.1mm;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 600;
+  font-size: 23pt;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--tinta);
+}
+.dl-nota {
+  margin: 0 0 2.6mm;
+  font-family: "Cormorant", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 8.8pt;
+  color: var(--muted);
+}
+.dl-items {
+  list-style: none;
+  margin: 0;
+  padding: 1.8mm 0 0;
+  border-top: 0.35pt solid rgba(176, 138, 87, 0.7);
+  text-align: left;
+}
+.dl-items li {
+  display: flex;
+  align-items: baseline;
+  padding: 1.55mm 0;
+  border-bottom: 0.3pt dotted rgba(122, 62, 84, 0.35);
+}
+.dl-items li:last-child { border-bottom: 0; }
+.dl-nombre {
+  font-family: "Cormorant", serif;
+  font-weight: 600;
+  font-size: 12.8pt;
+  letter-spacing: 0.02em;
+  color: var(--tinta);
+}
+.dl-puntos {
+  flex: 1;
+  border-bottom: 0.3pt dotted rgba(122, 62, 84, 0.45);
+  margin: 0 1.8mm;
+  transform: translateY(-0.6mm);
+}
+.dl-precio { white-space: nowrap; }
+.dl-precio .monto {
+  font-size: 15pt;
+  font-weight: 500;
+  color: var(--vino-osc);
+}
+.dl-precio .monto .cur { font-size: 0.46em; opacity: 0.72; }
+.dl-precio .monto .dec { font-size: 0.5em; }
+.dl-cinta {
+  margin: 3mm 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 1.6mm;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 500;
+  font-size: 6.8pt;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vino);
+  opacity: 0.85;
+  line-height: 1;
+}
+
+/* P5 · la tarjeta de descartables se ancla al pie de la hoja */
+.p5 .rejilla { align-items: stretch; }
+.p5 .col { display: flex; flex-direction: column; }
+.p5 .dock-llevar { margin-top: auto; margin-bottom: 50mm; }
+
+/* Tamaños de columna de precio */
+.p-cols-2 { --pw: 16.5mm; --n: 2; }
+.p-cols-3 { --pw: 15mm; --n: 3; }
+
+/* ---------------- Pie de página ---------------- */
+.pie-hoja {
+  position: absolute;
+  left: 15mm;
+  right: 15mm;
+  bottom: 6mm;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+  color: var(--muted);
+  font-size: 6.6pt;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 2.4mm rgba(250, 229, 236, 1), 0 0 1mm rgba(250, 229, 236, 0.95), 0 0 0.3mm rgba(250, 229, 236, 0.9);
+}
+.p-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.3mm;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.p-logo-mini {
+  display: block;
+  height: 5.2mm;
+  width: auto;
+  margin-top: -1mm;
+}
+.p-legal {
+  flex: 1;
+  text-align: center;
+  font-size: 5.95pt;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  opacity: 0.95;
+}
+.p-folio {
+  font-family: "Cormorant", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 11.2pt;
+  color: var(--vino);
+  line-height: 1;
+  min-width: 5mm;
+  text-align: right;
+}
+
+/* ---------------- Destacados ---------------- */
+.destaque {
+  margin-top: 6.5mm;
+  padding: 4.2mm 4.6mm 3.8mm;
+  background: rgba(255, 250, 245, 0.56);
+  border: 0.35pt solid rgba(138, 46, 68, 0.28);
+  border-radius: 2.6mm;
+  position: relative;
+}
+.destaque::before {
+  content: "";
+  position: absolute;
+  inset: 1.2mm;
+  border: 0.3pt solid rgba(176, 138, 87, 0.45);
+  border-radius: 1.8mm;
+  pointer-events: none;
+}
+.d-kicker {
+  margin: 0 0 1.6mm;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 600;
+  font-size: 12.4pt;
+  letter-spacing: 0.1em;
+  color: var(--vino);
+  line-height: 1;
+}
+.destaque ul { list-style: none; margin: 0; padding: 0; }
+.destaque li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3mm;
+  padding: 2.1mm 0;
+  border-bottom: 0.25pt dotted var(--linea);
+  line-height: 1.35;
+}
+.destaque li:last-child { border-bottom: 0; }
+.d-nombre {
+  font-family: "Cormorant", serif;
+  font-weight: 600;
+  font-size: 12.6pt;
+  color: var(--tinta);
+}
+.d-precio { white-space: nowrap; }
+.d-precio small {
+  font-size: 5.8pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 1mm 0 0.35mm;
+}
+.d-precio { line-height: 1.35; }
+.d-precio .monto { font-size: 12.2pt; line-height: 1.35; }
+.d-nota {
+  margin: 1.8mm 0 0;
+  font-family: "Cormorant", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 8.2pt;
+  line-height: 1.3;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+.destaque.pedido .d-nombre { font-size: 11.3pt; }
+.destaque .d-url {
+  font-family: "Cormorant", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 10.7pt;
+  color: var(--vino);
+  white-space: nowrap;
+}
+
+/* Página 7: el ramo va algo más pequeño para no cargar el folio */
+.p7 .deco-hojas { width: 40mm; }
+/* Hojas más densas (2, 3 y 7): filas algo más juntas para no rozar el pie */
+.p2 .plato { padding: 1.5mm 0 1.4mm; }
+.p4 .plato { padding: 1.5mm 0 1.4mm; }
+.cab-oculta { display: none; }
+
+/* P8 · Intifraps y Tés: fotos tenues, solo de fondo */
+.p8b .ff-a { top: 152mm; width: 106mm; }
+.p8b .ff-b { top: 160mm; width: 106mm; }
+/* P8 · tres columnas: Intifraps | Frappuccino | Tés */
+.p8b .rejilla-3 { grid-template-columns: 1.1fr 1.1fr 1fr; align-items: start; }
+.p8b .col { padding-right: 3.4mm; }
+.p8b .col + .col { padding-left: 3.4mm; }
+.p8b .bloque { --pw: 10.5mm !important; }
+.p8b .monto { font-size: 14.5pt; }
+.p8b .cab h2 { font-size: 26pt; }
+.p8b .cols { font-size: 6.6pt; letter-spacing: 0.12em; }
+.p8b .cols small { font-size: 5.8pt; }
+
+/* Más aire entre el borde superior y el encabezado (hojas 2, 4, 5 y 6) */
+.p2 .cuerpo-hoja, .p4 .cuerpo-hoja, .p6 .cuerpo-hoja { top: 21mm; }
+.p5 .cuerpo-hoja { top: 17mm; }
+
+/* P7 · cafés en una sola columna centrada */
+.p7 .rejilla.una-col { grid-template-columns: 1fr; align-content: center; }
+.p7 .cab h2 { font-size: 34pt; }
+.p7 .rejilla.una-col .col {
+  max-width: 152mm;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+}
+
+/* ---------------- Portada ---------------- */
+.hoja.portada,
+.hoja.contra {
+  background: var(--crema) url("assets/rosa.jpg") center / cover no-repeat;
+  color: var(--tinta);
+}
+.portada .rama-grande {
+  position: absolute;
+  left: -12mm;
+  top: 108mm;
+  width: 106mm;
+  height: auto;
+  transform: scaleX(-1);
+  z-index: 1;
+  pointer-events: none;
+}
+.portada .p-flores {
+  position: absolute;
+  right: -12mm;
+  top: -10mm;
+  width: 94mm;
+  height: auto;
+  z-index: 2;
+}
+.portada .p-amarillas {
+  position: absolute;
+  left: -14mm;
+  bottom: -14mm;
+  width: 86mm;
+  height: auto;
+  z-index: 2;
+}
+.portada .p-colibri {
+  position: absolute;
+  right: 22mm;
+  top: 58mm;
+  width: 31mm;
+  height: auto;
+  transform: rotate(-6deg);
+  z-index: 2;
+}
+.p-texto {
+  position: absolute;
+  left: 20mm;
+  top: 26mm;
+  width: 124mm;
+  z-index: 3;
+}
+.p-over {
+  margin: 0 0 2.4mm 1.2mm;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 500;
+  font-size: 8.6pt;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--vino);
+}
+.p-logo {
+  display: block;
+  width: 104mm;
+  height: auto;
+  margin: 0 0 3.6mm -1.6mm;
+}
+.p-adorno {
+  display: flex;
+  align-items: center;
+  gap: 2.4mm;
+  margin: 0 0 4.2mm 0.6mm;
+}
+.p-adorno span {
+  display: block;
+  width: 17mm;
+  height: 0.4pt;
+  background: linear-gradient(90deg, var(--oro), rgba(176, 138, 87, 0));
+}
+.p-adorno span:last-child { transform: scaleX(-1); }
+.p-flor {
+  display: block;
+  width: 1.7mm;
+  height: 1.7mm;
+  background: var(--vino);
+  transform: rotate(45deg);
+  margin: 0 0.6mm;
+  flex-shrink: 0;
+}
+.p-titulo {
+  margin: 0 0 4.2mm;
+  font-family: "Cormorant", serif;
+  font-weight: 600;
+  font-size: 41pt;
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  color: var(--tinta);
+}
+.p-titulo em { font-style: italic; font-weight: 500; color: var(--vino); }
+.p-bajada {
+  margin: 0 0 5.4mm;
+  font-family: "Cormorant", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 11.5pt;
+  line-height: 1.42;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  max-width: 82mm;
+}
+.p-sello {
+  display: inline-flex;
+  align-items: center;
+  gap: 2mm;
+  border: 0.45pt solid rgba(138, 46, 68, 0.5);
+  background: rgba(255, 250, 245, 0.68);
+  color: var(--vino);
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 500;
+  font-size: 7.4pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 1.8mm 3.6mm 1.5mm;
+  border-radius: 99px;
+  line-height: 1;
+}
+.p-datos {
+  margin: 6.5mm 0 0 1.2mm;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 500;
+  font-size: 7.6pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.p-datos b { color: var(--vino); font-weight: 400; }
+
+/* ---------------- Contraportada ---------------- */
+.contra .c-flores {
+  position: absolute;
+  left: -10mm;
+  top: -10mm;
+  width: 92mm;
+  height: auto;
+  transform: scaleX(-1);
+  z-index: 2;
+}
+.contra .c-amarillas {
+  position: absolute;
+  left: -14mm;
+  bottom: -12mm;
+  width: 88mm;
+  height: auto;
+  z-index: 2;
+}
+.contra .c-colibri {
+  position: absolute;
+  left: 26mm;
+  top: 90mm;
+  width: 36mm;
+  height: auto;
+  transform: rotate(-5deg);
+  z-index: 2;
+}
+.c-marca-agua {
+  position: absolute;
+  left: 2mm;
+  top: 155mm;
+  width: 106mm;
+  height: auto;
+  transform: rotate(-6deg);
+  opacity: 0.06;
+  z-index: 0;
+  pointer-events: none;
+}
+.c-texto {
+  position: absolute;
+  z-index: 3;
+  right: 18mm;
+  top: 26mm;
+  width: 88mm;
+  text-align: right;
+}
+.c-over {
+  margin: 0 0 3.4mm;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 500;
+  font-size: 8pt;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--vino);
+}
+.c-logo {
+  display: block;
+  width: 84mm;
+  height: auto;
+  margin: 0 0 2.6mm auto;
+}
+.c-sub {
+  margin: 0 0 4.6mm;
+  font-family: "Cormorant", serif;
+  font-weight: 600;
+  font-size: 17.5pt;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  color: var(--tinta);
+}
+.c-sub em { font-style: italic; color: var(--vino); }
+.c-bajada {
+  margin: 0 0 5.6mm;
+  font-family: "Cormorant", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 9.8pt;
+  line-height: 1.42;
+  color: var(--muted);
+}
+.c-qr-caja {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2mm;
+  background: var(--papel);
+  border: 0.3pt solid rgba(138, 46, 68, 0.22);
+  padding: 4mm 4mm 3.2mm;
+  border-radius: 3mm;
+  box-shadow: 0 2.4mm 7mm rgba(110, 45, 70, 0.2);
+  outline: 0.35pt solid rgba(176, 138, 87, 0.55);
+  outline-offset: 1.3mm;
+}
+.c-qr-caja img { display: block; width: 33mm; height: 33mm; }
+.c-qr-caja span {
+  font-size: 6pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vino-osc);
+}
+.c-legal {
+  position: absolute;
+  z-index: 3;
+  right: 18mm;
+  bottom: 14mm;
+  width: 86mm;
+  text-align: right;
+  border-top: 0.45pt solid rgba(176, 138, 87, 0.8);
+  padding-top: 3mm;
+}
+.c-legal p {
+  margin: 0 0 1.5mm;
+  font-size: 6.5pt;
+  line-height: 1.48;
+  color: var(--muted);
+  letter-spacing: 0.015em;
+}
+.c-legal p:last-child { margin-bottom: 0; }
+.c-legal .c-firma {
+  margin-top: 3mm;
+  font-family: "Cormorant SC", "Cormorant", serif;
+  font-weight: 500;
+  font-size: 6.6pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--vino);
+}
+
+/* Contraportada: destellos y despedida */
+.c-spark {
+  position: absolute;
+  z-index: 2;
+  font-family: "Cormorant", serif;
+  color: var(--oro);
+  opacity: 0.85;
+  line-height: 1;
+  pointer-events: none;
+}
+.c-gracias {
+  position: absolute;
+  z-index: 3;
+  right: 18mm;
+  top: 152mm;
+  width: 88mm;
+  margin: 0;
+  text-align: right;
+}
+.c-gracias .cg-script {
+  display: block;
+  font-family: "Pinyon", cursive;
+  font-size: 34pt;
+  line-height: 1;
+  color: var(--vino);
+  margin-bottom: 1.6mm;
+}
+.c-gracias em {
+  font-family: "Cormorant", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 9.6pt;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}

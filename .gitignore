@@ -1,0 +1,14 @@
+# Binarios de diseño y copias de seguridad (pesados)
+*.cdr
+Capriccio Arequipa/
+*.idml
+*.ai
+
+# Generados
+__pycache__/
+*.pyc
+build/
+
+# Temporales
+~$*
+*.tmp

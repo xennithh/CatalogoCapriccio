@@ -1,0 +1,546 @@
+# -*- coding: utf-8 -*-
+"""Genera la carta física imprimible de Capriccio (A4, 8 páginas).
+
+Fuente de datos : ..\\carta-comidas-web\\datos.json  (misma que la carta web)
+Decoración      : ..\\fondos\\ (rama de camelias, acuarelas y esquinas) +
+                  ..\\logo-capriccio-fb.jpg (rosa palo, flores y colibrí) +
+                  ..\\logo-capriccio-script.png (logotipo manuscrito)
+Salida          : Carta Capriccio - Impresa A4.pdf  +  carta-impresa.html
+Uso             : py generar_impresa.py [--solo-html]
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from datetime import date
+from html import escape
+from pathlib import Path
+
+import qrcode
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+BASE = Path(r"C:\Users\ALMC-RL\Documents\pcs\carta-impresa")
+DATOS = Path(r"C:\Users\ALMC-RL\Documents\pcs\carta-comidas-web\datos.json")
+ASSETS = BASE / "assets"
+BUILD = BASE / "build"
+HTML_OUT = BASE / "carta-impresa.html"
+PDF_OUT = BASE / "Carta Capriccio - Impresa A4.pdf"
+EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+URL_CARTA = "https://cartacapriccio.web.app/carta-comidas/"
+
+# ------------------------------------------------------------------ datos
+datos = json.loads(DATOS.read_text(encoding="utf-8"))
+marca = datos["marca"]
+CATS = {c["id"]: c for c in datos["categorias"]}
+ANIO = str(date.today().year)
+
+# Destacados de la carta impresa: tarjetas dentro de su grupo.
+# (categoría, grupo) -> (título de la tarjeta, productos que van dentro)
+DOCKS = {
+    ("bebidas", "Frías"): ("Destacado", ["Milkshake Capriccio"]),
+    ("bebidas", "Calientes"): ("Adicionales", ["Adicional chantilly"]),
+    ("helados", "Helados Capriccio · según disponibilidad de sabores"):
+        ("Tamaños", ["1 bola", "2 bolas"]),
+    ("ensaladas", "Acompaña tu mini ensalada con un filete de"):
+        ("Elige tu proteína", ["Lomo", "Pollo", "Hamburguesa"]),
+    ("jugos", "Jugos"): ("Adicionales", ["Adicional leche", "Adicional frozen"]),
+    ("pizzetas", "Ingredientes adicionales"): ("Ingredientes", ["Ingredientes adicionales"]),
+}
+# Grupos que muestran un único precio en la cabecera (sin repetirlo por ítem)
+GRUPO_PRECIO = {("jugos", "Jugos verdes")}
+
+
+# ------------------------------------------------------------------ piezas html
+def money(v, extra: bool = False) -> str:
+    cur = "+ S/" if extra else "S/"
+    if v is None:
+        return '<span class="monto vacio">—</span>'
+    cents = int(round(float(v) * 100))
+    ent, dec = divmod(cents, 100)
+    dec_txt = f'<span class="dec">{dec:02d}</span>' if dec else ""
+    return (f'<span class="monto"><span class="cur">{cur}</span>'
+            f'<span class="ent">{ent}</span>{dec_txt}</span>')
+
+
+def bloque(cat_id: str) -> str:
+    cat = CATS[cat_id]
+    cols = cat.get("cols") or []
+    sub = cat.get("sub") or []
+    n = len(cols) if cols else 1
+    if not cols:
+        estilo, clase = "--pw: 21mm; --n: 1;", "p-simple"
+    elif n == 2:
+        estilo, clase = "--pw: 16.5mm; --n: 2;", "p-cols-2"
+    else:
+        estilo, clase = "--pw: 15mm; --n: 3;", "p-cols-3"
+
+    # kicker: "01 · Del pan ciabatta"
+    kicker = cat.get("kicker", "")
+    num, _, resto = kicker.partition("·")
+    num, resto = num.strip(), resto.strip()
+
+    cols_html = ""
+    if cols:
+        celdas = []
+        for i, c in enumerate(cols):
+            s = f"<small>{escape(sub[i])}</small>" if i < len(sub) else ""
+            celdas.append(f"<span>{escape(c)}{s}</span>")
+        cols_html = f'<div class="cols" aria-hidden="true">{"".join(celdas)}</div>'
+
+    # grupos de la sección (para precios compartidos y tarjetas destacadas)
+    grupo_de, grupos = {}, {}
+    g_actual = None
+    for it in cat["items"]:
+        if it.get("g"):
+            g_actual = it["g"]
+            grupos[g_actual] = []
+        else:
+            grupo_de[it["n"]] = g_actual
+            grupos.setdefault(g_actual, []).append(it)
+
+    precio_grupo = {}
+    for cid, g in GRUPO_PRECIO:
+        if cid != cat_id:
+            continue
+        vals = {round(float(it["p"][0]), 2)
+                for it in grupos.get(g, []) if len(it.get("p") or []) == 1}
+        if len(vals) == 1:
+            precio_grupo[g] = vals.pop()
+
+    docks = {g: cfg for (cid, g), cfg in DOCKS.items() if cid == cat_id}
+    en_dock = {nom for _, noms in docks.values() for nom in noms}
+    por_nombre = {it["n"]: it for it in cat["items"] if not it.get("g")}
+
+    def dock_html(g: str) -> str:
+        titulo, nombres = docks[g]
+        lineas = []
+        for nom in nombres:
+            it = por_nombre.get(nom)
+            if not it:
+                continue
+            extra = bool(it.get("extra"))
+            precios = [v for v in (it.get("p") or []) if v is not None]
+            p = '<span class="dock-sep">·</span>'.join(money(v, extra) for v in precios)
+            desc = f'<p class="dock-desc">{escape(it["d"])}</p>' if it.get("d") else ""
+            lineas.append(
+                '<div class="dock-item">'
+                f'<div class="dock-linea"><span class="dock-nombre">{escape(nom)}</span>'
+                f'<span class="dock-puntos"></span><span class="dock-precio">{p}</span></div>'
+                f"{desc}</div>"
+            )
+        if not lineas:
+            return ""
+        return (f'<aside class="dock"><p class="dock-kicker">{escape(titulo)}</p>'
+                f'{"".join(lineas)}</aside>')
+
+    filas = []
+    g_actual = None
+    for it in cat["items"]:
+        if it.get("g"):
+            if g_actual in docks:
+                filas.append(dock_html(g_actual))
+            g_actual = it["g"]
+            precio = (f'<span class="g-precio">{money(precio_grupo[g_actual])}</span>'
+                      if g_actual in precio_grupo else "")
+            filas.append(f'<p class="grupo">{escape(it["g"])}{precio}</p>')
+            continue
+        if it["n"] in en_dock:
+            continue
+        extra = bool(it.get("extra"))
+        precios = it.get("p") or []
+        if g_actual in precio_grupo:
+            precios_html = ""
+        else:
+            n_item = max(n, len(precios))
+            estilo_item = (f' style="--n: {n_item}; --pw: {min(21 / n_item, 12):g}mm"'
+                           if n_item > n else "")
+            celdas = []
+            for i in range(n_item):
+                v = precios[i] if i < len(precios) else None
+                celdas.append(f'<span class="precio">{money(v, extra)}</span>')
+            precios_html = f'<div class="precios"{estilo_item}>{"".join(celdas)}</div>'
+        desc = f'<p class="desc">{escape(it["d"])}</p>' if it.get("d") else ""
+        clases = "plato extra" if extra else "plato"
+        filas.append(
+            f'<div class="{clases}">'
+            f'<div class="tx"><h3>{escape(it["n"])}</h3>{desc}</div>'
+            f"{precios_html}"
+            f"</div>"
+        )
+    if g_actual in docks:
+        filas.append(dock_html(g_actual))
+
+    return (
+        f'<section class="bloque {clase}" style="{estilo}">'
+        f'<header class="cab">'
+        f'<p class="kicker"><span class="k-num">{escape(num)}</span>'
+        f'<span class="k-line"></span>{escape(resto)}</p>'
+        f'<h2>{escape(cat["nombre"])}</h2>'
+        f'<div class="cab-pie"><p class="nota">{escape(cat.get("nota", ""))}</p>{cols_html}</div>'
+        f'<div class="filete"></div>'
+        f"</header>"
+        f'<div class="lista">{"".join(filas)}</div>'
+        f"</section>"
+    )
+
+
+def bloque_rango(cat_id: str, desde: int, hasta: int, cabecera: bool = True) -> str:
+    """Renderiza solo un tramo de los ítems de una sección (para repartirla
+    entre dos columnas sin repetir la cabecera)."""
+    cat = CATS[cat_id]
+    original = cat["items"]
+    grupo = None
+    for it in original[:desde]:
+        if it.get("g"):
+            grupo = it["g"]
+    items = list(original[desde:hasta])
+    if grupo and (not items or not items[0].get("g")):
+        items.insert(0, {"g": grupo})
+    cat["items"] = items
+    try:
+        html = bloque(cat_id)
+    finally:
+        cat["items"] = original
+    if not cabecera:
+        html = html.replace('<header class="cab">',
+                            '<header class="cab cab-oculta">', 1)
+    return html
+
+
+def pie(folio: int) -> str:
+    return (
+        '<footer class="pie-hoja">'
+        '<span class="p-marca"><img class="p-logo-mini" src="assets/logo-script.png" '
+        'alt="Capriccio"><span>· Carta de comidas</span></span>'
+        f'<span class="p-legal">{escape(datos["legal"])}</span>'
+        f'<span class="p-folio">{folio}</span>'
+        "</footer>"
+    )
+
+
+def fondo_hoja(fotos: tuple[tuple[str, str], ...]) -> str:
+    """Fotos de platos tenues como fondo de la hoja (archivo, clase CSS)."""
+    if not fotos:
+        return ""
+    imgs = "".join(
+        f'<img class="{clase}" src="assets/fotos/{archivo}" alt="">'
+        for archivo, clase in fotos
+    )
+    return f'<div class="foto-fondo" aria-hidden="true">{imgs}</div>'
+
+
+def deco(lado: str, hojas: bool = True, ramo: bool = True, extra: str = "") -> str:
+    partes = []
+    if hojas:
+        partes.append('<img class="deco deco-hojas" src="assets/corner-leaves.png" alt="">')
+    if ramo:
+        partes.append('<img class="deco deco-ramo" src="assets/corner-floral.png" alt="">')
+    if extra:
+        partes.append(extra)
+    return "".join(partes)
+
+
+def hoja(contenido: str, folio: int, lado: str, clases: str = "",
+         decoracion: str = "", fotos: tuple[tuple[str, str], ...] = ()) -> str:
+    return (
+        f'<section class="hoja {lado} {clases}">'
+        f'{fondo_hoja(fotos)}'
+        '<img class="marca-agua" src="assets/logo-script.png" alt="" aria-hidden="true">'
+        f"{decoracion}"
+        f'<div class="cuerpo-hoja">{contenido}</div>'
+        f"{pie(folio)}"
+        f"</section>"
+    )
+
+
+# ------------------------------------------------------------------ páginas
+TOTAL_PLATOS = sum(1 for c in CATS.values() if c["id"] != "llevar"
+                   for it in c["items"] if not it.get("g"))
+TOTAL_SECCIONES = len(CATS)
+
+
+def portada() -> str:
+    return (
+        '<section class="hoja portada">'
+        '<div class="foto-fondo" aria-hidden="true">'
+        '<img class="ff-a" src="assets/fotos/tenue-pancho-villa-h-izq.jpg" alt="">'
+        '<img class="ff-b" src="assets/fotos/tenue-summer-love-v-der.jpg" alt="">'
+        "</div>"
+        '<img class="rama-grande" src="assets/rama-grande.png" alt="">'
+        '<img class="p-flores" src="assets/fb-flores.png" alt="">'
+        '<img class="p-amarillas" src="assets/fb-amarillas.png" alt="">'
+        '<img class="p-colibri" src="assets/fb-colibri.png" alt="">'
+        '<div class="p-texto">'
+        f'<p class="p-over">{escape(marca["ciudad"])} · Perú</p>'
+        '<img class="p-logo" src="assets/logo-script.png" alt="Capriccio">'
+        '<div class="p-adorno"><span></span><i class="p-flor"></i><span></span></div>'
+        '<h1 class="p-titulo">Carta <em>de comidas</em></h1>'
+        f'<p class="p-bajada">{escape(marca["bajada"])}</p>'
+        f'<span class="p-sello">Edición {ANIO} · Carta viva</span>'
+        f'<p class="p-datos"><b>{TOTAL_PLATOS}</b> platos y bebidas · '
+        f'<b>{TOTAL_SECCIONES}</b> secciones</p>'
+        "</div>"
+        "</section>"
+    )
+
+
+def destaque_favoritos() -> str:
+    fav = []
+    for cid in ("especiales", "calientes"):
+        for it in CATS[cid]["items"]:
+            if it.get("tag", "").lower() == "favorito":
+                fav.append((it["n"], it.get("p") or [], CATS[cid].get("cols") or []))
+    lis = []
+    for nombre, precios, cols in fav:
+        partes = []
+        for i, v in enumerate(precios):
+            if v is None:
+                continue
+            et = f"<small>{escape(cols[i])}</small>" if i < len(cols) else ""
+            partes.append(f"{money(v)}{et}")
+        lis.append(f'<li><span class="d-nombre">{escape(nombre)}</span>'
+                   f'<span class="d-precio">{" · ".join(partes)}</span></li>')
+    return (
+        '<aside class="destaque">'
+        '<p class="d-kicker">Los más pedidos</p>'
+        f'<ul>{"".join(lis)}</ul>'
+        '<p class="d-nota">Dos clásicos que nunca fallan, con su precio a la vista.</p>'
+        "</aside>"
+    )
+
+
+def pagina_sandwiches() -> str:
+    contenido = (
+        '<div class="rejilla">'
+        f'<div class="col">{bloque("especiales")}{destaque_favoritos()}</div>'
+        f'<div class="col">{bloque("calientes")}</div>'
+        "</div>"
+    )
+    return hoja(contenido, 2, "izq", "p2", deco("izq"),
+                (("tenue-brunch-v-izq.jpg", "ff-a"),
+                 ("tenue-cafe-libro-v-der.jpg", "ff-b")))
+
+
+def pagina_casa() -> str:
+    n_piqueos = len([it for it in CATS["piqueos"]["items"] if not it.get("g")])
+    mitad = (n_piqueos + 1) // 2
+    contenido = (
+        '<div class="rejilla">'
+        f'<div class="col">{bloque("frios")}{bloque_rango("piqueos", 0, mitad)}</div>'
+        f'<div class="col">{bloque("pizzetas")}'
+        f'{bloque_rango("piqueos", mitad, n_piqueos, cabecera=False)}</div>'
+        "</div>"
+    )
+    return hoja(contenido, 3, "der", "p3", deco("der"),
+                (("tenue-cafes-v-izq.jpg", "ff-a"),
+                 ("tenue-pizza-v-der.jpg", "ff-b")))
+
+
+def pagina_frescas() -> str:
+    contenido = (
+        '<div class="rejilla">'
+        f'<div class="col">{bloque("ensaladas")}</div>'
+        f'<div class="col">{bloque("combos")}</div>'
+        "</div>"
+    )
+    return hoja(contenido, 4, "izq", "p4", deco("izq"),
+                (("tenue-jugos-v-izq.jpg", "ff-a"),
+                 ("tenue-ensalada-v-der.jpg", "ff-b")))
+
+
+def dock_llevar() -> str:
+    """Destacado «12 · Descartables» con los ítems de la sección Para llevar."""
+    cat = CATS.get("llevar")
+    if not cat:
+        return ""
+    filas = []
+    for it in cat["items"]:
+        if it.get("g"):
+            continue
+        precios = [v for v in (it.get("p") or []) if v is not None]
+        p = " · ".join(money(v, bool(it.get("extra"))) for v in precios)
+        filas.append(
+            '<li><span class="dl-nombre">' + escape(it["n"]) + "</span>"
+            '<span class="dl-puntos"></span>'
+            f'<span class="dl-precio">{p}</span></li>'
+        )
+    if not filas:
+        return ""
+    cinta = "".join("<span>· Carta de comidas</span>" for _ in range(3))
+    numero = (cat.get("kicker") or "").partition("·")[0].strip()
+    return (
+        '<aside class="dock-llevar">'
+        f'<span class="dl-num">{escape(numero)}</span>'
+        '<p class="dl-kicker">Descartables</p>'
+        '<h3 class="dl-titulo">Para llevar</h3>'
+        f'<p class="dl-nota">{escape(cat.get("nota", ""))}</p>'
+        f'<ul class="dl-items">{"".join(filas)}</ul>'
+        f'<p class="dl-cinta">{cinta}</p>'
+        "</aside>"
+    )
+
+
+def pagina_dulce() -> str:
+    extra_deco = (
+        '<img class="flor-suelta" src="assets/flor-5.png" alt="" '
+        'style="right:-11mm;top:60mm;width:40mm;opacity:.45;transform:rotate(14deg)">'
+        '<img class="flor-suelta" src="assets/flor-7.png" alt="" '
+        'style="left:44%;top:9mm;width:25mm;opacity:.5;transform:rotate(-24deg)">'
+        '<img class="flor-suelta" src="assets/flor-8.png" alt="" '
+        'style="left:2%;top:2%;width:30mm;opacity:.35;transform:rotate(30deg)">'
+    )
+    contenido = (
+        '<div class="rejilla">'
+        f'<div class="col">{bloque("helados")}</div>'
+        f'<div class="col">{bloque("postres")}{dock_llevar()}</div>'
+        "</div>"
+    )
+    return hoja(contenido, 5, "der", "p5", deco("der", ramo=False, extra=extra_deco),
+                (("tenue-copas-v-izq.jpg", "ff-a"),
+                 ("tenue-postres-v-der.jpg", "ff-b")))
+
+
+def pagina_bebidas() -> str:
+    pedido = (
+        '<aside class="destaque pedido">'
+        '<p class="d-kicker">Carta viva</p>'
+        "<ul>"
+        '<li><span class="d-nombre">Carta web</span>'
+        '<span class="d-precio"><span class="d-url">cartacapriccio.web.app/carta-comidas</span></span></li>'
+        "</ul>"
+        '<p class="d-nota">Fotos, secciones y precios actualizados en tu celular. '
+        "Escanea el QR de la contraportada.</p>"
+        "</aside>"
+    )
+    contenido = (
+        '<div class="rejilla">'
+        f'<div class="col">{bloque("bebidas")}</div>'
+        f'<div class="col">{bloque("jugos")}{pedido}</div>'
+        "</div>"
+    )
+    return hoja(contenido, 6, "izq", "p6", deco("izq"),
+                (("tenue-bebidas-v-izq.jpg", "ff-a"),
+                 ("tenue-jugos-v-der.jpg", "ff-b")))
+
+
+def pagina_cafe() -> str:
+    contenido = (
+        '<div class="rejilla una-col">'
+        f'<div class="col">{bloque("cafes")}</div>'
+        "</div>"
+    )
+    ramo_izq = ('<img class="deco" src="assets/corner-floral.png" alt="" '
+                'style="left:-8mm;bottom:-8mm;width:57mm">')
+    return hoja(contenido, 7, "der", "p7", deco("der", extra=ramo_izq),
+                (("tenue-cafe-libro-v-izq.jpg", "ff-a"),
+                 ("tenue-cafes-v-der.jpg", "ff-b")))
+
+
+def pagina_intifraps() -> str:
+    items = CATS["frappes"]["items"]
+    grupos = [i for i, it in enumerate(items) if it.get("g")]
+    corte = grupos[1] if len(grupos) > 1 else (len(items) + 1) // 2
+    contenido = (
+        '<div class="rejilla rejilla-3">'
+        f'<div class="col">{bloque_rango("frappes", 0, corte)}</div>'
+        f'<div class="col">{bloque_rango("frappes", corte, len(items), cabecera=False)}</div>'
+        f'<div class="col">{bloque("tes")}</div>'
+        "</div>"
+    )
+    return hoja(contenido, 8, "izq", "p8b", deco("izq"),
+                (("tenue-bebidas-v-izq.jpg", "ff-a"),
+                 ("tenue-bebidas-v-der.jpg", "ff-b")))
+
+
+def contraportada() -> str:
+    return (
+        '<section class="hoja contra">'
+        '<div class="foto-fondo" aria-hidden="true">'
+        '<img class="ff-a" src="assets/fotos/tenue-cafe-libro-v-izq.jpg" alt="">'
+        '<img class="ff-b" src="assets/fotos/tenue-postres-v-der.jpg" alt="">'
+        '</div>'
+        '<img class="c-flores" src="assets/fb-flores.png" alt="">'
+        '<img class="c-amarillas" src="assets/fb-amarillas.png" alt="">'
+        '<img class="c-colibri" src="assets/fb-colibri.png" alt="">'
+        '<img class="c-marca-agua" src="assets/logo-script.png" alt="" aria-hidden="true">'
+        '<div class="c-texto">'
+        '<p class="c-over">Carta viva</p>'
+        '<img class="c-logo" src="assets/logo-script.png" alt="Capriccio">'
+        f'<p class="c-sub">Carta de comidas <em>· {escape(marca["ciudad"])}</em></p>'
+        '<p class="c-bajada">Escanea el código y lleva la carta siempre contigo: '
+        'fotos, secciones y precios actualizados en tu celular.</p>'
+        '<div class="c-qr-caja"><img src="assets/qr-carta.png" alt="Código QR de la carta web"><span>cartacapriccio.web.app/carta-comidas</span></div>'
+        '</div>'
+        '<div class="c-legal">'
+        f'<p>{escape(datos["legal"])}</p>'
+        f'<p>{escape(datos["alergia"])}</p>'
+        f'<p class="c-firma">Capriccio · {escape(marca["ciudad"])} · Edición {ANIO}</p>'
+        '</div>'
+        '<span class="c-spark" style="right:13mm; top:118mm; font-size:14pt">✦</span>'
+        '<span class="c-spark" style="right:101mm; top:84mm; font-size:8pt">✦</span>'
+        '<span class="c-spark" style="right:28mm; top:186mm; font-size:9pt">✦</span>'
+        '<span class="c-spark" style="left:74mm; top:212mm; font-size:12pt">✦</span>'
+        '<span class="c-spark" style="left:38mm; top:170mm; font-size:7pt">✦</span>'
+        '<span class="c-spark" style="right:7mm; bottom:86mm; font-size:10pt">✦</span>'
+        '<p class="c-gracias"><span class="cg-script">Gracias</span>'
+        "<em>por compartir la mesa</em></p>"
+        "</section>"
+    )
+def preparar_qr() -> None:
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,
+                       box_size=40, border=2)
+    qr.add_data(URL_CARTA)
+    qr.make(fit=True)
+    img = qr.make_image(fill_color="#4a2a24", back_color="#fffaf2").convert("RGB")
+    img.save(ASSETS / "qr-carta.png")
+    print("QR:", img.size, URL_CARTA)
+
+
+# ------------------------------------------------------------------ main
+def main() -> None:
+    solo_html = "--solo-html" in sys.argv
+    ASSETS.mkdir(exist_ok=True)
+    BUILD.mkdir(exist_ok=True)
+    preparar_qr()
+
+    hojas = [
+        portada(),
+        pagina_sandwiches(),
+        pagina_casa(),
+        pagina_frescas(),
+        pagina_dulce(),
+        pagina_bebidas(),
+        pagina_cafe(),
+        pagina_intifraps(),
+        contraportada(),
+    ]
+    html = (
+        "<!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n"
+        "<title>Capriccio · Carta de comidas — Edición impresa</title>\n"
+        '<link rel="stylesheet" href="estilos-impresion.css">\n'
+        "</head>\n<body>\n" + "\n".join(hojas) + "\n</body>\n</html>\n"
+    )
+    HTML_OUT.write_text(html, encoding="utf-8")
+    print(f"HTML -> {HTML_OUT} ({len(html) / 1024:.0f} KB)")
+
+    if solo_html:
+        return
+    if PDF_OUT.exists():
+        PDF_OUT.unlink()
+    cmd = [EDGE, "--headless=new", "--disable-gpu", "--no-first-run",
+           "--no-default-browser-check", "--no-pdf-header-footer",
+           "--virtual-time-budget=60000", f"--print-to-pdf={PDF_OUT}",
+           HTML_OUT.as_uri()]
+    res = subprocess.run(cmd, capture_output=True, text=True,
+                         encoding="utf-8", errors="replace", timeout=180)
+    print("edge exit:", res.returncode)
+    if res.returncode != 0 or not PDF_OUT.exists():
+        print(res.stderr[-1500:])
+        raise SystemExit("No se generó el PDF")
+    print(f"PDF -> {PDF_OUT} ({PDF_OUT.stat().st_size / 1048576:.2f} MB)")
+
+
+if __name__ == "__main__":
+    main()
