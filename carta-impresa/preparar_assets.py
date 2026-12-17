@@ -18,6 +18,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 PCS = Path(r"C:\Users\ALMC-RL\Documents\pcs")
 FONDOS = PCS / "fondos"
 FOTOS = PCS / "fotos"
+QR_TORTAS = PCS / "QR TORTAS.jpeg"
 BASE = Path(r"C:\Users\ALMC-RL\Documents\pcs\carta-impresa")
 ASSETS = BASE / "assets"
 FOTOS_OUT = ASSETS / "fotos"
@@ -100,7 +101,8 @@ def preparar_fb() -> None:
     fb = Image.open(FB).convert("RGB")
     piezas = {
         "fb-flores.png": ((2300, 0, 3175, 420), 1.55),
-        "fb-amarillas.png": ((0, 760, 860, 1216), 1.50),
+        # toda la mata de flores amarillas, sin cortar los pétalos de arriba
+        "fb-amarillas.png": ((20, 640, 920, 1216), 1.50),
         "fb-colibri.png": ((640, 40, 1000, 380), 2.00),
     }
     for out, (caja, factor) in piezas.items():
@@ -122,6 +124,40 @@ def preparar_flores() -> None:
         up = upscale(cut, 2.2)
         up.save(ASSETS / f"flor-{i}.png", optimize=True)
         print(f"flor-{i}.png", up.size)
+    # nueva acuarela de `fondos`: magnolias crema con brotes amarillos
+    name, out = "FLORS1 (2).png", "flor-magnolias.png"
+    cut = quitar_blanco(Image.open(FONDOS / name), 1.35)
+    up = upscale(cut, 2.2)
+    bbox = up.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox()
+    pad = 12
+    up = up.crop((max(0, bbox[0] - pad), max(0, bbox[1] - pad),
+                  min(up.width, bbox[2] + pad), min(up.height, bbox[3] + pad)))
+    up.save(ASSETS / out, optimize=True)
+    print(out, up.size)
+
+
+def preparar_qr_tortas() -> None:
+    """Recorta el QR de tortas (con su margen de silencio) y lleva su fondo rosa
+    al mismo papel de la carta que el QR de comidas (#fffaf2), para que la
+    tarjeta se vea limpia y ambos códigos combinen."""
+    im = Image.open(QR_TORTAS).convert("RGB")
+    arr = np.asarray(im).astype(np.float32)
+    # fondo rosa claro: mediana de los píxeles claros (ignora marco y módulos)
+    claros = arr[arr.sum(axis=2) > 600]
+    fondo = np.median(claros.reshape(-1, 3), axis=0)
+    dist = np.abs(arr - fondo).sum(axis=2)
+    # ignora el marco fino del borde de la imagen original
+    interior = dist[30:-30, 30:-30] > 90
+    ys, xs = np.where(interior)
+    m = 24
+    x0, x1 = xs.min() + 30, xs.max() + 1 + 30
+    y0, y1 = ys.min() + 30, ys.max() + 1 + 30
+    cut = arr[y0 - m:y1 + m, x0 - m:x1 + m]
+    papel = np.array([255, 250, 242], dtype=np.float32)  # #fffaf2
+    norm = np.clip(cut / fondo * papel, 0, 255).astype(np.uint8)
+    out = Image.fromarray(norm, "RGB")
+    out.save(ASSETS / "qr-tortas.png", optimize=True)
+    print("qr-tortas.png", out.size)
 
 
 def preparar_rama() -> None:
@@ -264,6 +300,7 @@ if __name__ == "__main__":
     preparar_marca()
     preparar_fb()
     preparar_flores()
+    preparar_qr_tortas()
     preparar_rama()
     preparar_fotos()
     preparar_fotos_ai()

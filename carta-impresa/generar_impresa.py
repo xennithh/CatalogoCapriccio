@@ -10,6 +10,7 @@ Uso             : py generar_impresa.py [--solo-html]
 """
 from __future__ import annotations
 
+import copy
 import json
 import subprocess
 import sys
@@ -33,14 +34,53 @@ URL_CARTA = "https://cartacapriccio.web.app/carta-comidas/"
 # ------------------------------------------------------------------ datos
 datos = json.loads(DATOS.read_text(encoding="utf-8"))
 marca = datos["marca"]
-CATS = {c["id"]: c for c in datos["categorias"]}
 ANIO = str(date.today().year)
+
+# Ajustes propios de la edición impresa (no se tocan datos.json ni la web):
+#   · «Mate o Té» (M y G) pasa de Bebidas (11) a Tés (15).
+#   · «Adicional chantilly» pasa de Bebidas (11) a Cafés (13).
+MOVER_IMPRESOS = {
+    "Mate o Té": "tes",
+    "Adicional chantilly": "cafes",
+}
+TEXTO_IMPRESO = {
+    "bebidas": {
+        "kicker": "11 · Frías y batidos",
+        "nota": "Bebidas frescas, milkshakes y limonadas para acompañar.",
+    },
+    "cafes": {
+        "nota": "Café pasado al momento, en tres tamaños.",
+    },
+}
+
+
+def _cats_impresos(categorias: list[dict]) -> dict[str, dict]:
+    cats = {c["id"]: copy.deepcopy(c) for c in categorias}
+    for nombre, destino in MOVER_IMPRESOS.items():
+        movido = None
+        for cat in cats.values():
+            for it in cat["items"]:
+                if not it.get("g") and it["n"] == nombre:
+                    movido = it
+                    break
+            if movido is not None:
+                cat["items"].remove(movido)
+                break
+        if movido is None:
+            raise KeyError(f"No existe el plato a mover: {nombre}")
+        cats[destino]["items"].append(movido)
+    for cid, cambios in TEXTO_IMPRESO.items():
+        cats[cid].update(cambios)
+    return cats
+
+
+CATS = _cats_impresos(datos["categorias"])
 
 # Destacados de la carta impresa: tarjetas dentro de su grupo.
 # (categoría, grupo) -> cómo se presenta la tarjeta y qué productos incluye
 DOCKS = {
     ("bebidas", "Frías"): {"kicker": "Destacado", "items": ["Milkshake Capriccio"]},
-    ("bebidas", "Calientes"): {"kicker": "Adicionales", "items": ["Adicional chantilly"]},
+    ("cafes", None): {"kicker": "Adicionales", "items": ["Adicional chantilly"]},
     ("helados", "Helados Capriccio · según disponibilidad de sabores"): {
         "kicker": "Helados Capriccio",
         "nota": "Según disponibilidad de sabores",
@@ -62,14 +102,15 @@ GRUPO_PRECIO = {("jugos", "Jugos verdes")}
 
 # ------------------------------------------------------------------ piezas html
 def money(v, extra: bool = False) -> str:
+    """Precio en soles con dos decimales: S/ 19.50 (el símbolo va centrado)."""
     cur = "+ S/" if extra else "S/"
     if v is None:
         return '<span class="monto vacio">—</span>'
     cents = int(round(float(v) * 100))
     ent, dec = divmod(cents, 100)
-    dec_txt = f'<span class="dec">{dec:02d}</span>' if dec else ""
     return (f'<span class="monto"><span class="cur">{cur}</span>'
-            f'<span class="ent">{ent}</span>{dec_txt}</span>')
+            f'<span class="ent">{ent}</span>'
+            f'<span class="dec">.{dec:02d}</span></span>')
 
 
 def _num_kicker(cat: dict) -> tuple[str, str]:
@@ -148,7 +189,11 @@ def _partes(cat_id: str) -> list[dict]:
         nonlocal grupo, filas
         if grupo is None and not filas:
             return
-        cfg = docks.get(grupo) if grupo is not None else None
+        cfg = docks.get(grupo)
+        # un grupo que se quedó sin platos (p. ej. tras mover un producto) no se imprime
+        if not filas and cfg is None:
+            grupo, filas = None, []
+            return
         # si todo el grupo vive en su tarjeta, no se repite la banda con el nombre
         titulo = None if (cfg and not filas) else grupo
         partes.append({
@@ -411,7 +456,7 @@ def pagina_casa() -> str:
 def pagina_frescas() -> str:
     contenido = (
         '<div class="rejilla">'
-        f'<div class="col">{bloque("ensaladas")}</div>'
+        f'<div class="col">{bloque("ensaladas", pw=18.4)}</div>'
         f'<div class="col">{bloque("combos")}</div>'
         "</div>"
     )
@@ -464,7 +509,7 @@ def pagina_dulce() -> str:
     contenido = (
         '<div class="rejilla">'
         f'<div class="col">{bloque("helados")}</div>'
-        f'<div class="col">{bloque("postres")}{dock_llevar()}</div>'
+        f'<div class="col">{bloque("postres", pw=18.7)}{dock_llevar()}</div>'
         "</div>"
     )
     return hoja(contenido, 5, "der", "p5", deco("der", ramo=False, extra=extra_deco),
@@ -530,6 +575,7 @@ def contraportada() -> str:
         '</div>'
         '<img class="c-flores" src="assets/fb-flores.png" alt="">'
         '<img class="c-amarillas" src="assets/fb-amarillas.png" alt="">'
+        '<img class="c-magnolias" src="assets/flor-magnolias.png" alt="">'
         '<img class="c-colibri" src="assets/fb-colibri.png" alt="">'
         '<img class="c-marca-agua" src="assets/logo-script.png" alt="" aria-hidden="true">'
         '<div class="c-texto">'
@@ -538,23 +584,36 @@ def contraportada() -> str:
         f'<p class="c-sub">Carta de comidas <em>· {escape(marca["ciudad"])}</em></p>'
         '<p class="c-bajada">Escanea el código y lleva la carta siempre contigo: '
         'fotos, secciones y precios actualizados en tu celular.</p>'
-        '<div class="c-qr-caja"><img src="assets/qr-carta.png" alt="Código QR de la carta web"><span>cartacapriccio.web.app/carta-comidas</span></div>'
+        '<div class="c-qrs">'
+        '<div class="c-qr-caja">'
+        '<img src="assets/qr-carta.png" alt="Código QR de la carta de comidas">'
+        '<p class="c-qr-titulo">Carta de comidas</p>'
+        '<span>cartacapriccio.web.app/carta-comidas</span>'
+        '</div>'
+        '<div class="c-qr-caja">'
+        '<img src="assets/qr-tortas.png" alt="Código QR del catálogo de tortas">'
+        '<p class="c-qr-titulo">Catálogo de tortas</p>'
+        '<span>cartacapriccio.web.app</span>'
+        '</div>'
+        '</div>'
+        '<p class="c-gracias"><span class="cg-script">Gracias</span>'
+        '<em>por compartir la mesa</em></p>'
         '</div>'
         '<div class="c-legal">'
         f'<p>{escape(datos["legal"])}</p>'
         f'<p>{escape(datos["alergia"])}</p>'
         f'<p class="c-firma">Capriccio · {escape(marca["ciudad"])} · Edición {ANIO}</p>'
         '</div>'
-        '<span class="c-spark" style="right:13mm; top:118mm; font-size:14pt">✦</span>'
-        '<span class="c-spark" style="right:101mm; top:84mm; font-size:8pt">✦</span>'
-        '<span class="c-spark" style="right:28mm; top:186mm; font-size:9pt">✦</span>'
-        '<span class="c-spark" style="left:74mm; top:212mm; font-size:12pt">✦</span>'
-        '<span class="c-spark" style="left:38mm; top:170mm; font-size:7pt">✦</span>'
-        '<span class="c-spark" style="right:7mm; bottom:86mm; font-size:10pt">✦</span>'
-        '<p class="c-gracias"><span class="cg-script">Gracias</span>'
-        "<em>por compartir la mesa</em></p>"
-        "</section>"
+        '<span class="c-spark" style="left:19mm; top:26mm; font-size:10pt">✦</span>'
+        '<span class="c-spark" style="right:16mm; top:92mm; font-size:12pt">✦</span>'
+        '<span class="c-spark" style="left:15mm; top:122mm; font-size:8pt">✦</span>'
+        '<span class="c-spark" style="right:21mm; top:188mm; font-size:11pt">✦</span>'
+        '<span class="c-spark" style="left:24mm; top:214mm; font-size:9pt">✦</span>'
+        '<span class="c-spark" style="right:30mm; top:243mm; font-size:8pt">✦</span>'
+        '</section>'
     )
+
+
 def preparar_qr() -> None:
     qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,
                        box_size=40, border=2)
