@@ -135,9 +135,9 @@ body {
 .foto-fondo .ff-a { right: 50%; }
 .foto-fondo .ff-b { left: 50%; }
 
-/* Portada: fotos en la franja inferior, sin pasar bajo el texto */
-.portada .ff-a { top: 196mm; width: 142mm; }
-.portada .ff-b { top: 168mm; width: 104mm; }
+/* Portada: foto del sándwich algo tenue, sangrando por la esquina inferior
+   derecha (fundido hacia el centro y el borde superior ya en la imagen). */
+.portada .ff-portada { right: 0; bottom: 0; width: 162mm; }
 
 /* P2 · izquierda: brunch vertical izq, café-libro vertical der */
 .p2 .ff-a { top: 152mm; width: 112mm; }
@@ -936,7 +936,7 @@ body {
 .p8 .ff-a { top: 152mm; width: 106mm; }
 .p8 .ff-b { top: 160mm; width: 106mm; }
 .p8 .frappes { flex: none; }
-.p8 .tes { margin-top: 10mm; }
+.p8 .tes { margin: 10mm auto 0; max-width: 150mm; }
 .p8 .tes .cab h2 { font-size: 30pt; }
 .p8 .tes .plato { padding: 2.8mm 0 2.7mm; }
 

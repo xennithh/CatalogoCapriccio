@@ -437,8 +437,7 @@ def portada() -> str:
     return (
         '<section class="hoja portada">'
         '<div class="foto-fondo" aria-hidden="true">'
-        '<img class="ff-a" src="assets/fotos/tenue-pancho-villa-h-izq.jpg" alt="">'
-        '<img class="ff-b" src="assets/fotos/tenue-summer-love-v-der.jpg" alt="">'
+        '<img class="ff-portada" src="assets/fotos/portada-sandwich.jpg" alt="">'
         "</div>"
         '<img class="rama-grande" src="assets/rama-grande.png" alt="">'
         '<img class="p-flores" src="assets/fb-flores.png" alt="">'
@@ -579,7 +578,8 @@ def cinta_web() -> str:
         '<p class="cw-kicker">Carta viva</p>'
         '<p class="cw-texto">Carta web '
         '<span class="cw-url">cartacapriccio.web.app/carta-comidas</span></p>'
-        '<p class="cw-nota">Escanea el QR de la contraportada.</p>'
+        '<p class="cw-nota">Secciones y precios actualizados en tu celular · '
+        'Escanea el QR de la contraportada.</p>'
         "</aside>"
     )
 
@@ -636,7 +636,8 @@ def contraportada() -> str:
         '<p class="c-over">Carta viva</p>'
         '<img class="c-logo" src="assets/logo-script.png" alt="Capriccio">'
         f'<p class="c-sub">Carta de comidas <em>· {escape(marca["ciudad"])}</em></p>'
-        '<p class="c-bajada">Escanea el código y lleva la carta siempre contigo.</p>'
+        '<p class="c-bajada">Escanea el código y lleva la carta siempre contigo: '
+        'secciones y precios actualizados en tu celular.</p>'
         '<div class="c-qrs">'
         '<div class="c-qr-caja">'
         '<img src="assets/qr-carta.png" alt="Código QR de la carta de comidas">'

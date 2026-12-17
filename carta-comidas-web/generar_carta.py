@@ -13,7 +13,6 @@ import shutil
 import sys
 from datetime import date
 from pathlib import Path
-from urllib.parse import quote
 
 import numpy as np
 from PIL import Image, ImageEnhance, ImageOps
@@ -24,10 +23,12 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 BASE = Path(r"C:\Users\ALMC-RL\Documents\pcs\carta-comidas-web")
 PCS = BASE.parent
 FOTOS = PCS / "fotos"
+FONDOS = PCS / "fondos"
 IMP = PCS / "carta-impresa" / "assets"
 TENUE_SRC = IMP / "fotos"
 FUENTES = IMP / "fuentes"
 RENDERS = BASE / "extraccion" / "carta30" / "hojas-render"
+QR_SRC = PCS / "grok_1797529928368.png"
 ASSETS = BASE / "assets"
 HOSTING = Path(r"C:\Users\ALMC-RL\Documents\catalogo\web\carta-comidas")
 
@@ -69,6 +70,14 @@ DECO_FUENTES = {
     "magnolias.webp": ("flor-magnolias.png", 480),
     "amarillas.webp": ("fb-amarillas.png", 620),
     "colibri.webp": ("fb-colibri.png", 280),
+}
+
+# Fotos de flores del usuario (pcs\fondos\FLORS*.png) -> WebP con alfa.
+# (FLORS1 (2).png ya es "flor-magnolias.png" en los assets de la impresa.)
+DECO_FLORES = {
+    "flor-azul-corner.webp": ("FLORS.png", 1.32, 470),
+    "flor-azul-ramo.webp": ("FLORS1.png", 1.32, 440),
+    "flor-azul-posy.webp": ("FLORSS.png", 1.32, 350),
 }
 
 # Fondos "tenue" (las mismas fotos lavadas del PDF) por seccion y por tema.
@@ -155,6 +164,17 @@ def preparar_fuentes() -> None:
         print("  fuente:", dst_name, f"{dst.stat().st_size / 1024:.0f} KB")
 
 
+def quitar_blanco(im: Image.Image, gain: float = 1.18) -> Image.Image:
+    """Convierte el fondo blanco de una acuarela en transparencia."""
+    arr = np.asarray(im.convert("RGB")).astype(np.float32)
+    a = (255.0 - arr).max(axis=2) / 255.0
+    a = np.clip(a * gain, 0, 1)
+    col = 255.0 + (arr - 255.0) / np.maximum(a[..., None], 1e-4)
+    col = np.clip(col, 0, 255)
+    rgba = np.dstack([col, a * 255]).astype(np.uint8)
+    return Image.fromarray(rgba, "RGBA")
+
+
 def preparar_deco() -> None:
     dst_dir = ASSETS / "deco"
     dst_dir.mkdir(parents=True, exist_ok=True)
@@ -171,6 +191,38 @@ def preparar_deco() -> None:
         im = im.resize((ancho, alto), Image.LANCZOS)
         im.save(dst, "WEBP", quality=80, method=6)
         print("  deco:", dst_name, im.size, f"{dst.stat().st_size / 1024:.0f} KB")
+    # Flores azules del usuario: fondo blanco -> alfa
+    for dst_name, (src_name, gain, ancho) in DECO_FLORES.items():
+        src = FONDOS / src_name
+        dst = dst_dir / dst_name
+        if not src.exists():
+            print("  falta flor:", src_name)
+            continue
+        if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
+            continue
+        cut = quitar_blanco(Image.open(src), gain)
+        bbox = cut.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox()
+        if bbox:
+            pad = 6
+            cut = cut.crop((max(0, bbox[0] - pad), max(0, bbox[1] - pad),
+                            min(cut.width, bbox[2] + pad), min(cut.height, bbox[3] + pad)))
+        alto = round(cut.height * ancho / cut.width)
+        cut = cut.resize((ancho, alto), Image.LANCZOS)
+        cut.save(dst, "WEBP", quality=82, method=6)
+        print("  flor:", dst_name, cut.size, f"{dst.stat().st_size / 1024:.0f} KB")
+
+
+def preparar_qr_carta() -> None:
+    """QR de la carta web (pcs\\grok_1797529928368.png) como asset del pie."""
+    dst = ASSETS / "qr-carta.png"
+    if not QR_SRC.exists():
+        if not dst.exists():
+            print("  falta QR:", QR_SRC)
+        return
+    if dst.exists() and dst.stat().st_mtime >= QR_SRC.stat().st_mtime:
+        return
+    shutil.copy2(QR_SRC, dst)
+    print("  qr:", dst.name, f"{dst.stat().st_size / 1024:.0f} KB")
 
 
 def _gradiente(lum: np.ndarray, paradas: list[tuple[float, tuple[float, float, float]]]) -> np.ndarray:
@@ -240,6 +292,8 @@ def limpiar_assets() -> None:
     esperados = {f"{clave}.webp" for clave in FOTO_MAP}
     esperados |= {f"fuentes/{dst}" for dst in FUENTES_WEB.values()}
     esperados |= {f"deco/{dst}" for dst in DECO_FUENTES}
+    esperados |= {f"deco/{dst}" for dst in DECO_FLORES}
+    esperados.add("qr-carta.png")
     esperados |= {
         f"tenue/{tema}-{_stem_tenue(src)}.webp" for tema, src in tenues_usados()
     }
@@ -261,6 +315,7 @@ def preparar_assets() -> None:
     preparar_fotos()
     preparar_fuentes()
     preparar_deco()
+    preparar_qr_carta()
     preparar_tenues()
     limpiar_assets()
 
@@ -433,15 +488,11 @@ def main() -> None:
         )
         secciones.append(construir_seccion(cat, i))
 
-    wa_url = "https://wa.me/" + marca["whatsapp"] + "?text=" + quote(marca["wa_texto"], safe="")
-
     html = (BASE / "plantilla.html").read_text(encoding="utf-8")
     reemplazos = {
         "{{TITULO}}": escape(marca["titulo"]),
         "{{CIUDAD}}": escape(marca["ciudad"]),
         "{{BAJADA}}": escape(marca["bajada"]),
-        "{{WA_URL}}": escape(wa_url),
-        "{{WA_DISPLAY}}": escape(marca["wa_display"]),
         "{{LEGAL}}": escape(datos["legal"]),
         "{{ALERGIA}}": escape(datos["alergia"]),
         "{{NAV}}": "\n      ".join(nav),

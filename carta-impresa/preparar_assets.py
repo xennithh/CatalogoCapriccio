@@ -232,6 +232,9 @@ def preparar_fotos_ai() -> None:
 
 
 FONDO_TENUE = (250, 229, 236)  # rosa palo exacto del logo de Facebook
+PORTADA_FOTO = (PCS / "carta-comidas-web" / "extraccion" / "carta30"
+                / "imagenes" / "p02_x190_1076x748.jpg")
+PORTADA_FUERZA = 0.60  # algo tenue, pero bien visible
 TENUE_BASES = {
     "bebidas": "bebidas.jpg",
     "brunch": "brunch.jpg",
@@ -294,6 +297,32 @@ def preparar_tenues() -> None:
         print(f"tenue-{clave}-{{h,v}}-{{izq,der}}.jpg listos")
 
 
+def preparar_portada() -> None:
+    """Foto de portada: sándwich de ciabatta, un poco tenue sobre rosa palo.
+
+    Ocupa la esquina inferior derecha (sangra derecha e inferior) y se funde
+    de forma gradual hacia la línea central y el borde superior."""
+    base = Image.open(PORTADA_FOTO).convert("RGB")
+    W = 1500
+    H = round(W * base.height / base.width)
+    im = base.resize((W, H), Image.LANCZOS)
+    arr = np.asarray(im).astype(np.float32) / 255.0
+    gray = arr.mean(axis=2, keepdims=True)
+    arr = np.clip(gray + (arr - gray) * 0.9, 0, 1)
+    bg = np.array(FONDO_TENUE, dtype=np.float32) / 255.0
+    tenue = bg + (arr - bg) * PORTADA_FUERZA
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    u = xx / (W - 1)
+    v = yy / (H - 1)
+    sx = _smooth(u / 0.30)
+    sy = _smooth(v / 0.34)
+    keep = (sx * sy)[..., None]
+    out = bg + (tenue - bg) * keep
+    img = Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8))
+    img.save(FOTOS_OUT / "portada-sandwich.jpg", "JPEG", quality=90, optimize=True)
+    print("portada-sandwich.jpg", img.size)
+
+
 if __name__ == "__main__":
     ASSETS.mkdir(parents=True, exist_ok=True)
     preparar_rosa()
@@ -305,4 +334,5 @@ if __name__ == "__main__":
     preparar_fotos()
     preparar_fotos_ai()
     preparar_tenues()
+    preparar_portada()
     print("Assets listos en", ASSETS)
