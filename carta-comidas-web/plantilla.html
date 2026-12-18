@@ -58,6 +58,7 @@
       </div>
     </div>
   </div>
+  <div class="cinta-progreso" aria-hidden="true"><span id="cinta-progreso"></span></div>
 </header>
 
 <nav class="chips-movil" id="chips" aria-label="Secciones de la carta">
@@ -148,6 +149,7 @@
         <span class="script">Capriccio</span>
         <p class="pie-bajada">Cocina de casa, hecha al momento.</p>
         <small class="pie-lugar">{{CIUDAD}} · Perú · {{ANIO}}</small>
+        <a class="pie-admin" href="/admin" rel="nofollow">Administración <span aria-hidden="true">→</span></a>
       </div>
       <p class="pie-legal">
         {{LEGAL}}<br>
@@ -156,6 +158,10 @@
     </footer>
   </div>
 </div>
+
+<button type="button" class="volver-arriba" id="volver-arriba" aria-label="Volver al inicio de la carta" title="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6"/><path d="m6 12 6-6 6 6"/></svg>
+</button>
 
 <script src="app.js"></script>
 </body>

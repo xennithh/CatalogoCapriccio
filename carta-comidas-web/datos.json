@@ -25,7 +25,8 @@
             25.0,
             15.0
           ],
-          "tag": "Favorito"
+          "tag": "Favorito",
+          "id": "especiales-pollito-anticuchero"
         },
         {
           "n": "Beef Stroganoff",
@@ -33,28 +34,32 @@
           "p": [
             28.0,
             16.0
-          ]
+          ],
+          "id": "especiales-beef-stroganoff"
         },
         {
           "n": "Pollo Clásico",
           "d": "Filete de pechuga de pollo a la plancha, queso, tomate y lechuga en pan ciabatta.",
           "p": [
             19.5
-          ]
+          ],
+          "id": "especiales-pollo-clasico"
         },
         {
           "n": "Lomo Capriccio",
           "d": "Lomo fileteado, aros de cebolla, tocino, queso y lechuga en pan ciabatta.",
           "p": [
             28.5
-          ]
+          ],
+          "id": "especiales-lomo-capriccio"
         },
         {
           "n": "Lomo Pampero",
           "d": "Lomo fino, rodajas de palta, tomate, chimichurri picantón y queso en pan ciabatta.",
           "p": [
             29.0
-          ]
+          ],
+          "id": "especiales-lomo-pampero"
         },
         {
           "n": "Pancho Villa",
@@ -62,14 +67,16 @@
           "p": [
             29.0,
             17.0
-          ]
+          ],
+          "id": "especiales-pancho-villa"
         },
         {
           "n": "Club Sandwich",
           "d": "Jamón inglés, queso, pollo crocante, tocino, huevo, lechuga, tomate y mayonesa.",
           "p": [
             28.0
-          ]
+          ],
+          "id": "especiales-club-sandwich"
         }
       ]
     },
@@ -88,14 +95,16 @@
           "d": "Servida con lechuga, tomate, aros de cebolla, tocino y queso derretido.",
           "p": [
             27.0
-          ]
+          ],
+          "id": "calientes-hamburguesa-clasica"
         },
         {
           "n": "Hamburguesa Francesa",
           "d": "Servida con lechuga, tomate, champiñones salteados y queso derretido.",
           "p": [
             29.0
-          ]
+          ],
+          "id": "calientes-hamburguesa-francesa"
         },
         {
           "n": "Mozzarella de Aceitunas",
@@ -103,7 +112,8 @@
           "p": [
             28.0,
             17.0
-          ]
+          ],
+          "id": "calientes-mozzarella-de-aceitunas"
         },
         {
           "n": "Mozzarella de Pollo",
@@ -111,7 +121,8 @@
           "p": [
             22.0,
             16.0
-          ]
+          ],
+          "id": "calientes-mozzarella-de-pollo"
         },
         {
           "n": "Mozzarella Especial",
@@ -119,7 +130,8 @@
           "p": [
             25.0,
             17.0
-          ]
+          ],
+          "id": "calientes-mozzarella-especial"
         },
         {
           "n": "Lomo Saltado",
@@ -128,35 +140,40 @@
             32.0,
             20.0
           ],
-          "tag": "Favorito"
+          "tag": "Favorito",
+          "id": "calientes-lomo-saltado"
         },
         {
           "n": "Pollo Crocante",
           "d": "Espinaca, tocino frito, pollo crocante y pasas con mayonesa de la casa y curry, servido en pan pita.",
           "p": [
             24.0
-          ]
+          ],
+          "id": "calientes-pollo-crocante"
         },
         {
           "n": "Mixto Completo",
           "d": "Jamón, queso y huevo en pan de molde.",
           "p": [
             18.0
-          ]
+          ],
+          "id": "calientes-mixto-completo"
         },
         {
           "n": "Mixto Caliente",
           "d": "Servido en pan de molde, mantequilla, jamón y queso derretido.",
           "p": [
             17.0
-          ]
+          ],
+          "id": "calientes-mixto-caliente"
         },
         {
           "n": "Croissant Jamón y Queso",
           "d": "Croissant de mantequilla con jamón y queso fundido.",
           "p": [
             17.0
-          ]
+          ],
+          "id": "calientes-croissant-jamon-y-queso"
         }
       ]
     },
@@ -178,7 +195,8 @@
           "d": "Pechuga de pollo, pecanas y mayonesa.",
           "p": [
             19.0
-          ]
+          ],
+          "id": "frios-croissant-de-pollo"
         },
         {
           "n": "Sándwich de Pollo y Apio",
@@ -186,7 +204,8 @@
           "p": [
             13.0,
             9.0
-          ]
+          ],
+          "id": "frios-sandwich-de-pollo-y-apio"
         },
         {
           "n": "Triples",
@@ -194,7 +213,8 @@
           "p": [
             13.0,
             10.0
-          ]
+          ],
+          "id": "frios-triples"
         },
         {
           "g": "Especialidades de la casa"
@@ -204,21 +224,24 @@
           "d": "Finas capas de crepes con pollo, palta, jamón y queso.",
           "p": [
             20.0
-          ]
+          ],
+          "id": "frios-timbal"
         },
         {
           "n": "Crepe Stroganoff",
           "d": "Crepe relleno de lomo fino y champiñones.",
           "p": [
             30.0
-          ]
+          ],
+          "id": "frios-crepe-stroganoff"
         },
         {
           "n": "Crepe de Pollo",
           "d": "Crepe relleno de pollo jugoso y champiñones salteados.",
           "p": [
             24.0
-          ]
+          ],
+          "id": "frios-crepe-de-pollo"
         }
       ]
     },
@@ -238,28 +261,32 @@
           "d": "Jamón, mozzarella, parmesano y tomate.",
           "p": [
             24.0
-          ]
+          ],
+          "id": "pizzetas-jamon"
         },
         {
           "n": "Jamón y Champiñones",
           "d": "Tomate, mozzarella, champiñones y jamón.",
           "p": [
             26.5
-          ]
+          ],
+          "id": "pizzetas-jamon-y-champinones"
         },
         {
           "n": "Jamón, Cebolla y Tocino",
           "d": "Jamón, cebolla, tocino y mozzarella.",
           "p": [
             24.0
-          ]
+          ],
+          "id": "pizzetas-jamon-cebolla-y-tocino"
         },
         {
           "n": "Hawaiana",
           "d": "Piña, jamón y mozzarella.",
           "p": [
             24.0
-          ]
+          ],
+          "id": "pizzetas-hawaiana"
         },
         {
           "g": "Ingredientes adicionales"
@@ -270,7 +297,8 @@
           "p": [
             3.0
           ],
-          "extra": true
+          "extra": true,
+          "id": "pizzetas-ingredientes-adicionales"
         },
         {
           "g": "Lasagna"
@@ -281,7 +309,8 @@
           "p": [
             25.0
           ],
-          "tag": "De la casa"
+          "tag": "De la casa",
+          "id": "pizzetas-lasagna-capriccio"
         }
       ]
     },
@@ -297,42 +326,48 @@
           "d": "Con jamón y queso.",
           "p": [
             20.0
-          ]
+          ],
+          "id": "piqueos-champinones-rellenas"
         },
         {
           "n": "Bolitas de Yuca",
           "d": "Rellenas con queso mantecoso y servidas con salsa huancaína y guacamole.",
           "p": [
             19.5
-          ]
+          ],
+          "id": "piqueos-bolitas-de-yuca"
         },
         {
           "n": "Tequeños",
           "d": "Masa de wantán rellena de queso, servido con salsa huancaína y guacamole.",
           "p": [
             20.0
-          ]
+          ],
+          "id": "piqueos-tequenos"
         },
         {
           "n": "Rollitos de Pollo",
           "d": "Rellenos con jamón y queso.",
           "p": [
             30.0
-          ]
+          ],
+          "id": "piqueos-rollitos-de-pollo"
         },
         {
           "n": "Piqueo Mini Sandwich",
           "d": "Para 2 personas: triple, pollo y jamón con queso.",
           "p": [
             32.5
-          ]
+          ],
+          "id": "piqueos-piqueo-mini-sandwich"
         },
         {
           "n": "Piqueo Mixto",
           "d": "Para 2 personas: bolitas de yuca, rollitos de pollo y tequeños.",
           "p": [
             34.0
-          ]
+          ],
+          "id": "piqueos-piqueo-mixto"
         }
       ]
     },
@@ -353,7 +388,8 @@
           "p": [
             32.0,
             20.0
-          ]
+          ],
+          "id": "ensaladas-mediterranea"
         },
         {
           "n": "Hawaiana",
@@ -361,7 +397,8 @@
           "p": [
             30.0,
             20.0
-          ]
+          ],
+          "id": "ensaladas-hawaiana"
         },
         {
           "n": "Vegetariana",
@@ -369,7 +406,8 @@
           "p": [
             27.0,
             20.0
-          ]
+          ],
+          "id": "ensaladas-vegetariana"
         },
         {
           "n": "Cobb",
@@ -377,7 +415,8 @@
           "p": [
             32.0,
             21.0
-          ]
+          ],
+          "id": "ensaladas-cobb"
         },
         {
           "n": "Cesar",
@@ -385,7 +424,8 @@
           "p": [
             28.0,
             20.0
-          ]
+          ],
+          "id": "ensaladas-cesar"
         },
         {
           "n": "Suiza",
@@ -393,7 +433,8 @@
           "p": [
             28.0,
             20.0
-          ]
+          ],
+          "id": "ensaladas-suiza"
         },
         {
           "g": "Acompaña tu mini ensalada con un filete de"
@@ -402,19 +443,22 @@
           "n": "Lomo",
           "p": [
             24.0
-          ]
+          ],
+          "id": "ensaladas-lomo"
         },
         {
           "n": "Pollo",
           "p": [
             12.0
-          ]
+          ],
+          "id": "ensaladas-pollo"
         },
         {
           "n": "Hamburguesa",
           "p": [
             10.0
-          ]
+          ],
+          "id": "ensaladas-hamburguesa"
         }
       ]
     },
@@ -431,63 +475,72 @@
           "d": "Porción de torta + 01 gaseosa personal.",
           "p": [
             13.0
-          ]
+          ],
+          "id": "combos-combo-dely"
         },
         {
           "n": "Súper Combo",
           "d": "Miniplet + porción de torta + 01 gaseosa personal.",
           "p": [
             23.0
-          ]
+          ],
+          "id": "combos-super-combo"
         },
         {
           "n": "Combo Diet",
           "d": "1/2 ensalada vegetariana + 1/2 ensalada de frutas + 01 agua sin gas.",
           "p": [
             34.0
-          ]
+          ],
+          "id": "combos-combo-diet"
         },
         {
           "n": "Combo Club",
           "d": "Club sandwich + 01 gaseosa personal.",
           "p": [
             30.0
-          ]
+          ],
+          "id": "combos-combo-club"
         },
         {
           "n": "Combo Piqueo",
           "d": "1 piqueo mixto o 1 piqueo mini sandwich + 1 gaseosa personal.",
           "p": [
             33.0
-          ]
+          ],
+          "id": "combos-combo-piqueo"
         },
         {
           "n": "Combo Café",
           "d": "Porción de torta + café chico americano, capuccino, latte o mate.",
           "p": [
             17.0
-          ]
+          ],
+          "id": "combos-combo-cafe"
         },
         {
           "n": "Súper Combo Café",
           "d": "Miniplet + porción de torta + café chico: americano, capuccino, latte o mate.",
           "p": [
             28.0
-          ]
+          ],
+          "id": "combos-super-combo-cafe"
         },
         {
           "n": "Combo Club Café",
           "d": "Club sandwich + 2 cafés chicos: americanos, capuccino, latte o mate.",
           "p": [
             41.0
-          ]
+          ],
+          "id": "combos-combo-club-cafe"
         },
         {
           "n": "Combo Piqueo Café",
           "d": "1 piqueo mixto o 1 piqueo minisandwich + 2 cafés chicos: americano, capuccino, latte o mate.",
           "p": [
             47.0
-          ]
+          ],
+          "id": "combos-combo-piqueo-cafe"
         }
       ]
     },
@@ -504,28 +557,32 @@
           "d": "Crepe relleno de helado de vainilla, fudge y crema chantilly.",
           "p": [
             16.0
-          ]
+          ],
+          "id": "helados-crepe-souchard"
         },
         {
           "n": "Helado Crocante",
           "d": "Merengue amelcochado con pecanas, manzanas cocidas, helados de vainilla y fudge.",
           "p": [
             16.0
-          ]
+          ],
+          "id": "helados-helado-crocante"
         },
         {
           "n": "Sundae de Chocolate",
           "d": "Copa de helado de vainilla cubierto con fudge y crema chantilly.",
           "p": [
             16.0
-          ]
+          ],
+          "id": "helados-sundae-de-chocolate"
         },
         {
           "n": "Sundae de Oreo",
           "d": "Helado de vainilla, galleta Oreo en trozos, fudge y crema chantilly.",
           "p": [
             18.0
-          ]
+          ],
+          "id": "helados-sundae-de-oreo"
         },
         {
           "n": "Copa Éxtasis",
@@ -533,7 +590,8 @@
           "p": [
             15.0
           ],
-          "tag": "Recomendado"
+          "tag": "Recomendado",
+          "id": "helados-copa-extasis"
         },
         {
           "g": "Helados Capriccio · según disponibilidad de sabores"
@@ -542,13 +600,15 @@
           "n": "1 bola",
           "p": [
             7.5
-          ]
+          ],
+          "id": "helados-1-bola"
         },
         {
           "n": "2 bolas",
           "p": [
             11.0
-          ]
+          ],
+          "id": "helados-2-bolas"
         }
       ]
     },
@@ -569,27 +629,31 @@
           "p": [
             18.0,
             12.0
-          ]
+          ],
+          "id": "postres-ensalada-de-frutas"
         },
         {
           "n": "Ensalada de Fruta Light",
           "d": "Frutas de estación bañadas con yogurt, salpicado con granola.",
           "p": [
             19.0
-          ]
+          ],
+          "id": "postres-ensalada-de-fruta-light"
         },
         {
           "n": "Crepe Carolina",
           "d": "Crepes rellenos de crema pastelera y durazno al Grand Marnier y praliné.",
           "p": [
             21.0
-          ]
+          ],
+          "id": "postres-crepe-carolina"
         },
         {
           "n": "Porción de Tostadas",
           "p": [
             7.0
-          ]
+          ],
+          "id": "postres-porcion-de-tostadas"
         }
       ]
     },
@@ -605,21 +669,24 @@
           "p": [
             1
           ],
-          "extra": true
+          "extra": true,
+          "id": "llevar-costo-de-vaso"
         },
         {
           "n": "Costo de taper",
           "p": [
             1
           ],
-          "extra": true
+          "extra": true,
+          "id": "llevar-costo-de-taper"
         },
         {
           "n": "Bolsa de papel",
           "p": [
             1
           ],
-          "extra": true
+          "extra": true,
+          "id": "llevar-bolsa-de-papel"
         }
       ]
     },
@@ -638,37 +705,43 @@
           "n": "Gaseosa Personal",
           "p": [
             4.0
-          ]
+          ],
+          "id": "bebidas-gaseosa-personal"
         },
         {
           "n": "Milkshake",
           "p": [
             16.0
-          ]
+          ],
+          "id": "bebidas-milkshake"
         },
         {
           "n": "Milkshake Oreo",
           "p": [
             18.0
-          ]
+          ],
+          "id": "bebidas-milkshake-oreo"
         },
         {
           "n": "Agua Mineral",
           "p": [
             3.5
-          ]
+          ],
+          "id": "bebidas-agua-mineral"
         },
         {
           "n": "Limonada",
           "p": [
             9.0
-          ]
+          ],
+          "id": "bebidas-limonada"
         },
         {
           "n": "Limonada Frozen",
           "p": [
             12.0
-          ]
+          ],
+          "id": "bebidas-limonada-frozen"
         },
         {
           "n": "Milkshake Capriccio",
@@ -676,7 +749,8 @@
           "p": [
             18.0
           ],
-          "tag": "De la casa"
+          "tag": "De la casa",
+          "id": "bebidas-milkshake-capriccio"
         }
       ]
     },
@@ -695,57 +769,66 @@
           "n": "Fresa",
           "p": [
             11.0
-          ]
+          ],
+          "id": "jugos-fresa"
         },
         {
           "n": "Piña",
           "p": [
             11.0
-          ]
+          ],
+          "id": "jugos-pina"
         },
         {
           "n": "Papaya",
           "p": [
             12.0
-          ]
+          ],
+          "id": "jugos-papaya"
         },
         {
           "n": "Fresa con Leche",
           "p": [
             13.0
-          ]
+          ],
+          "id": "jugos-fresa-con-leche"
         },
         {
           "n": "Chirimoya",
           "p": [
             13.0
-          ]
+          ],
+          "id": "jugos-chirimoya"
         },
         {
           "n": "Surtido",
           "p": [
             12.0
-          ]
+          ],
+          "id": "jugos-surtido"
         },
         {
           "n": "Zumo de Naranja",
           "p": [
             13.0
-          ]
+          ],
+          "id": "jugos-zumo-de-naranja"
         },
         {
           "n": "Adicional leche",
           "p": [
             2.0
           ],
-          "extra": true
+          "extra": true,
+          "id": "jugos-adicional-leche"
         },
         {
           "n": "Adicional frozen",
           "p": [
             2.0
           ],
-          "extra": true
+          "extra": true,
+          "id": "jugos-adicional-frozen"
         },
         {
           "g": "Jugos verdes"
@@ -755,28 +838,32 @@
           "d": "La combinación perfecta de espinaca, piña y manzana verde.",
           "p": [
             12.0
-          ]
+          ],
+          "id": "jugos-green-day"
         },
         {
           "n": "Summer Love",
           "d": "Albahaca, fresa y maracuyá.",
           "p": [
             12.0
-          ]
+          ],
+          "id": "jugos-summer-love"
         },
         {
           "n": "Elixir Energizante",
           "d": "Naranja, kiwi y zanahoria.",
           "p": [
             12.0
-          ]
+          ],
+          "id": "jugos-elixir-energizante"
         },
         {
           "n": "Citrus",
           "d": "Apio, piña y naranja.",
           "p": [
             12.0
-          ]
+          ],
+          "id": "jugos-citrus"
         }
       ]
     },
@@ -802,14 +889,16 @@
           "p": [
             4.5,
             6.0
-          ]
+          ],
+          "id": "cafes-expreso"
         },
         {
           "n": "Expreso Especial",
           "p": [
             5.0,
             6.5
-          ]
+          ],
+          "id": "cafes-expreso-especial"
         },
         {
           "n": "Americano",
@@ -817,7 +906,8 @@
             7.0,
             9.0,
             10.0
-          ]
+          ],
+          "id": "cafes-americano"
         },
         {
           "n": "Capuccino",
@@ -825,7 +915,8 @@
             9.0,
             11.0,
             12.0
-          ]
+          ],
+          "id": "cafes-capuccino"
         },
         {
           "n": "Intikoffee",
@@ -833,7 +924,8 @@
             10.0,
             13.0,
             15.0
-          ]
+          ],
+          "id": "cafes-intikoffee"
         },
         {
           "n": "Café Latte",
@@ -841,7 +933,8 @@
             9.0,
             12.0,
             15.0
-          ]
+          ],
+          "id": "cafes-cafe-latte"
         },
         {
           "n": "Vainilla Coffee",
@@ -849,7 +942,8 @@
             10.0,
             12.0,
             15.0
-          ]
+          ],
+          "id": "cafes-vainilla-coffee"
         },
         {
           "n": "Caramel Macciato",
@@ -857,7 +951,8 @@
             10.0,
             12.0,
             15.0
-          ]
+          ],
+          "id": "cafes-caramel-macciato"
         },
         {
           "n": "Café Moca",
@@ -865,7 +960,8 @@
             10.0,
             12.0,
             15.0
-          ]
+          ],
+          "id": "cafes-cafe-moca"
         },
         {
           "n": "Café Menta",
@@ -873,7 +969,8 @@
             10.0,
             12.0,
             15.0
-          ]
+          ],
+          "id": "cafes-cafe-menta"
         },
         {
           "n": "Café Irlandés",
@@ -881,7 +978,8 @@
             10.0,
             12.0,
             15.0
-          ]
+          ],
+          "id": "cafes-cafe-irlandes"
         },
         {
           "n": "Café Peruano",
@@ -889,7 +987,8 @@
             10.0,
             12.0,
             15.0
-          ]
+          ],
+          "id": "cafes-cafe-peruano"
         },
         {
           "n": "Café con Baileys",
@@ -897,7 +996,8 @@
             10.0,
             12.0,
             15.0
-          ]
+          ],
+          "id": "cafes-cafe-con-baileys"
         },
         {
           "n": "Café Spice Berry Latte",
@@ -905,7 +1005,8 @@
             10.0,
             12.0,
             15.0
-          ]
+          ],
+          "id": "cafes-cafe-spice-berry-latte"
         },
         {
           "n": "Café Raspberry Latte",
@@ -913,7 +1014,8 @@
             10.0,
             12.0,
             15.0
-          ]
+          ],
+          "id": "cafes-cafe-raspberry-latte"
         },
         {
           "n": "Chocolate Caliente",
@@ -921,14 +1023,16 @@
             10.0,
             12.0,
             15.0
-          ]
+          ],
+          "id": "cafes-chocolate-caliente"
         },
         {
           "n": "Adicional chantilly",
           "p": [
             2.0
           ],
-          "extra": true
+          "extra": true,
+          "id": "cafes-adicional-chantilly"
         }
       ]
     },
@@ -958,7 +1062,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-moca"
         },
         {
           "n": "Vainilla",
@@ -966,7 +1071,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-vainilla"
         },
         {
           "n": "Caramel",
@@ -974,7 +1080,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-caramel"
         },
         {
           "n": "Chocolate Chip",
@@ -982,7 +1089,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-chocolate-chip"
         },
         {
           "n": "Cookies and Cream",
@@ -990,7 +1098,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-cookies-and-cream"
         },
         {
           "n": "Moca Menta",
@@ -998,7 +1107,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-moca-menta"
         },
         {
           "n": "Tentación (Baileys/whisky)",
@@ -1006,7 +1116,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-tentacion-baileys-whisky"
         },
         {
           "g": "Frappuccino"
@@ -1017,7 +1128,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-afogato"
         },
         {
           "n": "Expreso",
@@ -1025,7 +1137,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-expreso"
         },
         {
           "n": "Menta",
@@ -1033,7 +1146,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-menta"
         },
         {
           "n": "Raspberry (Frutos rojos)",
@@ -1041,7 +1155,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-raspberry-frutos-rojos"
         },
         {
           "n": "Banana",
@@ -1049,7 +1164,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-banana"
         },
         {
           "n": "Mango",
@@ -1057,7 +1173,8 @@
             12.0,
             14.0,
             16.0
-          ]
+          ],
+          "id": "frappes-mango"
         },
         {
           "n": "Strawberry (Fresa)",
@@ -1065,7 +1182,8 @@
             12,
             14,
             16
-          ]
+          ],
+          "id": "frappes-strawberry-fresa"
         }
       ]
     },
@@ -1089,35 +1207,40 @@
             null,
             12.0
           ],
-          "tag": "Caliente"
+          "tag": "Caliente",
+          "id": "tes-especial-frutos-secos"
         },
         {
           "n": "Ice Tea Clásico",
           "p": [
             8.5,
             10.0
-          ]
+          ],
+          "id": "tes-ice-tea-clasico"
         },
         {
           "n": "Passion Fruit (Maracuyá)",
           "p": [
             10.0,
             12.0
-          ]
+          ],
+          "id": "tes-passion-fruit-maracuya"
         },
         {
           "n": "Raspberry (Frutos rojos)",
           "p": [
             10.0,
             12.0
-          ]
+          ],
+          "id": "tes-raspberry-frutos-rojos"
         },
         {
           "n": "Strawberry (Fresa)",
           "p": [
             10,
             12
-          ]
+          ],
+          "id": "tes-strawberry-fresa"
         },
         {
           "n": "Mate o Té",
@@ -1130,7 +1253,8 @@
               "Grande",
               5.0
             ]
-          ]
+          ],
+          "id": "tes-mate-o-te"
         }
       ]
     }

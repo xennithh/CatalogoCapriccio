@@ -376,8 +376,9 @@ def construir_seccion(cat: dict, indice: int) -> str:
             precios_html = f'<div class="precios">{"".join(celdas)}</div>'
             clases = "plato"
 
+        item_id = escape(it.get("id") or "")
         cuerpo.append(
-            f'<article class="{clases}">'
+            f'<article class="{clases}" data-item="{item_id}">'
             f'<div class="plato-txt"><div class="fila-nom"><h3>{escape(it["n"])}{tag}</h3>'
             f'<span class="guia" aria-hidden="true"></span></div>{desc}</div>'
             f"{precios_html}</article>"
@@ -499,7 +500,7 @@ def main() -> None:
     if HOSTING.parent.exists():
         HOSTING.mkdir(parents=True, exist_ok=True)
         shutil.copy2(salida, HOSTING / "index.html")
-        for f in ("estilos.css", "app.js"):
+        for f in ("estilos.css", "app.js", "datos.json"):
             shutil.copy2(BASE / f, HOSTING / f)
         dst_assets = HOSTING / "assets"
         if dst_assets.exists():

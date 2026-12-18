@@ -18,7 +18,9 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-from PIL import Image, ImageChops
+from PIL import Image
+
+import numpy as np
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -670,39 +672,34 @@ def contraportada() -> str:
 
 
 def preparar_qr() -> None:
-    """QR de comidas enviado por el cliente, con margen de silencio para impresión.
+    """Prepara el QR de comidas con el mismo estilo que el de tortas.
 
-    La imagen original viene recortada al borde del símbolo: se le añaden cuatro
-    módulos de margen del mismo color de fondo para que escanee bien en papel.
+    La imagen del cliente trae un marco decorativo en el borde y un fondo rosa
+    más frío. Se recorta solo el símbolo (con su margen de silencio), se lleva
+    el fondo al papel de la carta (#fffaf5) y así ambos QR se ven igual de
+    limpios y grandes dentro de sus tarjetas.
     """
     if not QR_COMIDAS.exists():
         raise FileNotFoundError(f"Falta el QR de comidas: {QR_COMIDAS}")
     im = Image.open(QR_COMIDAS).convert("RGB")
-    colores = im.getcolors(im.width * im.height) or [(0, (255, 255, 255))]
-    fondo = max(colores)[1]
-    dif = ImageChops.difference(im, Image.new("RGB", im.size, fondo)).convert("L")
-    mascara = dif.point(lambda v: 255 if v > 60 else 0)
-    caja = mascara.getbbox() or (0, 0, im.width, im.height)
-    # Tamaño de módulo: el tramo más corto de un módulo en las filas altas del
-    # símbolo (se descartan el marco decorativo del borde y el logo central).
-    tramos: list[int] = []
-    tope = min(caja[3], caja[1] + 200)
-    for y in range(caja[1], tope, 5):
-        fila = mascara.crop((0, y, im.width, y + 1)).tobytes()
-        largo = 0
-        for v in fila + b"\x00":
-            if v:
-                largo += 1
-            elif largo:
-                if 5 <= largo <= im.width // 2:
-                    tramos.append(largo)
-                largo = 0
-    modulo = float(min(tramos)) if tramos else im.width / 45
-    margen = int(round(4 * modulo))
-    lienzo = Image.new("RGB", (im.width + 2 * margen, im.height + 2 * margen), fondo)
-    lienzo.paste(im, (margen, margen))
-    lienzo.save(ASSETS / "qr-carta.png", optimize=True)
-    print("QR:", lienzo.size, f"módulo {modulo:.2f}px · margen {margen}px")
+    arr = np.asarray(im).astype(np.float32)
+    # fondo rosa claro: mediana de los píxeles claros (ignora marco y módulos)
+    claros = arr[arr.sum(axis=2) > 600]
+    fondo = np.median(claros.reshape(-1, 3), axis=0)
+    dist = np.abs(arr - fondo).sum(axis=2)
+    # ignora el marco fino del borde (está a menos de 10 px del borde)
+    borde = 60
+    interior = dist[borde:-borde, borde:-borde] > 90
+    ys, xs = np.where(interior)
+    m = 24  # mismo margen de silencio que qr-tortas.png (0.8 módulos)
+    x0, x1 = xs.min() + borde, xs.max() + 1 + borde
+    y0, y1 = ys.min() + borde, ys.max() + 1 + borde
+    cut = arr[y0 - m:y1 + m, x0 - m:x1 + m]
+    papel = np.array([255, 250, 245], dtype=np.float32)  # #fffaf5
+    norm = np.clip(cut / fondo * papel, 0, 255).astype(np.uint8)
+    out = Image.fromarray(norm, "RGB")
+    out.save(ASSETS / "qr-carta.png", optimize=True)
+    print("QR:", out.size, f"símbolo {x1 - x0}px · margen {m}px")
 
 
 # ------------------------------------------------------------------ main

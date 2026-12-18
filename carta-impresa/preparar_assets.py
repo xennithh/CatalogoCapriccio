@@ -138,7 +138,7 @@ def preparar_flores() -> None:
 
 def preparar_qr_tortas() -> None:
     """Recorta el QR de tortas (con su margen de silencio) y lleva su fondo rosa
-    al mismo papel de la carta que el QR de comidas (#fffaf2), para que la
+    al mismo papel de la carta que el QR de comidas (#fffaf5), para que la
     tarjeta se vea limpia y ambos códigos combinen."""
     im = Image.open(QR_TORTAS).convert("RGB")
     arr = np.asarray(im).astype(np.float32)
@@ -153,7 +153,7 @@ def preparar_qr_tortas() -> None:
     x0, x1 = xs.min() + 30, xs.max() + 1 + 30
     y0, y1 = ys.min() + 30, ys.max() + 1 + 30
     cut = arr[y0 - m:y1 + m, x0 - m:x1 + m]
-    papel = np.array([255, 250, 242], dtype=np.float32)  # #fffaf2
+    papel = np.array([255, 250, 245], dtype=np.float32)  # #fffaf5
     norm = np.clip(cut / fondo * papel, 0, 255).astype(np.uint8)
     out = Image.fromarray(norm, "RGB")
     out.save(ASSETS / "qr-tortas.png", optimize=True)
